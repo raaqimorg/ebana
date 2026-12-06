@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="الصفحة غير موجودة" description="لم نجد هذه الصفحة.">
+  <main id="content" class="missing">
+    <h1>الصفحة غير موجودة</h1>
+    <p>لم نجد هذه الصفحة.</p>
+    <a href="/">العودة إلى فهرس الكتاب</a>
+  </main>
+</Base>
+
+<style>
+  .missing {
+    max-inline-size: var(--width-reading);
+    margin-inline: auto;
+    padding: var(--space-24) var(--space-4);
+  }
+
+  p {
+    margin: 0 0 var(--space-4);
+    color: var(--color-ink-muted);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target);
+  }
+</style>

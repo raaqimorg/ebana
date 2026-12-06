@@ -1,0 +1,73 @@
+# Content
+
+This is the standard for the book in `content/`. The build enforces each rule marked **(build)**: `src/content.config.ts` checks the frontmatter, and `src/lib/outline.ts` checks the folders.
+
+## The book
+
+`content/index.md` describes the book **(build)**:
+
+```markdown
+---
+title: النحو الصغير
+author: سليمان العيوني
+subject: النحو
+description: دراسة مبسطة في قواعد النحو العربي.
+---
+
+The introduction, shown on the home page above the outline.
+```
+
+All four fields are required, and no other field is allowed **(build)**.
+
+## Parts and pages
+
+A folder in `content/` is a part (or a chapter, or a section: any level that holds others), and a Markdown file is a page.
+
+- Every name starts with its order, a dash, then its link: `2-al-kalam`, `1-al-mubtada-wa-al-khabar.md` **(build)**. Use Latin digits, and lowercase Latin words joined by dashes, transliterated from the Arabic title.
+- Siblings never share a number or a link **(build)**.
+- Every folder has an `index.md` with its `title` **(build)**, and holds at least one page **(build)**.
+- A folder's `index.md` may have a body. Its page shows the body above the outline of what it holds.
+
+A page's frontmatter has a `title` and an optional `description` for search engines, and nothing else **(build)**:
+
+```markdown
+---
+title: كان وأخواتها
+---
+
+## أنواعها
+
+...
+```
+
+The layout prints the title as the page's heading, so the body starts at `##`.
+
+## What goes in
+
+The book is the map, not the limit. A page explains its topic so a student can understand it and use it.
+
+- Keep the book's structure. A folder is a division the author made, in the author's order. Keep every title, every topic, and the order of the book's sub-topics on a page.
+- Keep the author's terms.
+- Explain beyond the book. Add what a student needs to use the topic, inside the page's topic: examples, a worked إعراب, a comparison, a common mistake.
+- Write in your own words, in clear modern Arabic. Never copy the book's text or a source's text.
+- One page is one topic a student can read in a sitting.
+
+### Sources
+
+- Every fact needs two independent sources. A fact is a rule, a definition, a sign, a condition, an exception, a term, or the إعراب of an example. A count ("seven words"), a gloss of a term, a test question, and a framing sentence ("students often get this wrong") are facts too.
+- What the book says is a fact too. The book counts as one source, so each fact from it needs a second one.
+- Independent means two different works by different authors. These count as one source: the same book on two websites, two pages of one site, a commentary and the text it explains, and a page that copies another.
+- A source counts only when you have opened it and read the sentence that states the fact. Never write from memory.
+- A fact with one source stays off the page. If that leaves a topic thin, keep it thin.
+- Prefer an example that a source gives. Analyze an example of your own only by a rule that two sources state.
+
+### The shape of a page
+
+1. An opening paragraph before the first heading: a plain definition of the topic.
+2. The book's sub-topics as `##` headings, in the book's order. Under each: the rule, then examples.
+3. A worked إعراب in a table: the word, its role, its sign.
+4. Where it helps: a small comparison table, and the mistakes students make.
+5. `## خلاصة`: the page in a few lines.
+6. `## المصادر`: the sources the page used. Each line gives the author, the title as a link to the passage, and the section.
+
+Use the Markdown the reading style covers: `##` and `###` headings, paragraphs, lists, bold, block quotes, and tables.

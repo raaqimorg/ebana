@@ -1,0 +1,89 @@
+---
+import { getEntry, render } from 'astro:content';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Neighbours from '../components/Neighbours.astro';
+import Outline from '../components/Outline.astro';
+import OutlineViews from '../components/OutlineViews.astro';
+import Book from '../layouts/Book.astro';
+import { loadBook, type Book as BookData } from '../lib/book';
+import { allNodes, countLeaves, neighbours, trail, type OutlineNode } from '../lib/outline';
+import { SITE, pageCount } from '../lib/site';
+import { articleData, breadcrumbData } from '../lib/structured-data';
+
+export const getStaticPaths = async () => {
+  const book = await loadBook();
+  return allNodes(book.outline).map((node) => ({
+    params: { path: node.href.slice(1, -1) },
+    props: { book, node },
+  }));
+};
+
+type Props = { book: BookData; node: OutlineNode };
+
+const { book, node } = Astro.props;
+const entry = await getEntry('sections', node.id);
+if (entry === undefined) throw new Error(`${node.id} is missing from the sections collection`);
+const { Content } = await render(entry);
+const isPage = node.children.length === 0;
+const hasBody = (entry.body ?? '').trim().length > 0;
+const bookTitle = book.entry.data.title;
+const path = trail(book.outline, node.id);
+const crumbs = [
+  { title: SITE.name, href: '/' },
+  ...path.map(({ title, href }) => ({ title, href })),
+];
+const description =
+  entry.data.description ?? `${node.title}، من كتاب ${bookTitle} لـ${book.entry.data.author}.`;
+---
+
+<Book
+  book={book}
+  current={node.id}
+  title={node.title}
+  description={description}
+  type={isPage ? 'article' : 'website'}
+  structuredData={[
+    ...(isPage ? [articleData(book, node.title, node.href)] : []),
+    breadcrumbData(crumbs),
+  ]}
+>
+  <Breadcrumbs crumbs={crumbs} />
+  <article>
+    <header class="page-head">
+      <h1>{node.title}</h1>
+      {!isPage && <p>{pageCount(countLeaves(node.children))}</p>}
+    </header>
+    {hasBody && (
+      <div class="prose">
+        <Content />
+      </div>
+    )}
+    {!isPage && (
+      <OutlineViews label="المحتويات">
+        <Outline nodes={node.children} />
+      </OutlineViews>
+    )}
+  </article>
+  {isPage && <Neighbours {...neighbours(book.outline, node.id)} />}
+</Book>
+
+<style>
+  .page-head {
+    margin-block-end: var(--space-8);
+  }
+
+  h1 {
+    margin: 0;
+  }
+
+  .page-head p {
+    margin: 0;
+    color: var(--color-ink-muted);
+  }
+
+  .page-head + :global(.outline-views) {
+    margin-block-start: 0;
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+</style>

@@ -1,0 +1,132 @@
+---
+import BookNav from '../components/BookNav.astro';
+import type { Book } from '../lib/book';
+import Base from './Base.astro';
+
+type Props = {
+  book: Book;
+  current?: string;
+  title?: string;
+  description: string;
+  type?: 'website' | 'article' | 'book';
+  structuredData?: readonly object[];
+};
+
+const { book, current, ...base } = Astro.props;
+---
+
+<Base {...base}>
+  <main class="book">
+    <div class="book-layout">
+      <details class="book-toc">
+        <summary>فهرس الكتاب</summary>
+        <BookNav book={book} current={current} />
+      </details>
+      <div id="content" class="book-main">
+        <slot />
+      </div>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .book-layout {
+    display: grid;
+    gap: var(--space-6);
+    align-content: start;
+    inline-size: 100%;
+    max-inline-size: var(--width-page);
+    margin-inline: auto;
+    padding: var(--space-6) var(--space-4) var(--space-24);
+  }
+
+  .book-toc {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+
+  .book-toc > summary {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    min-block-size: calc(var(--target) + var(--space-2));
+    padding-inline: var(--space-5);
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .book-toc > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .book-toc > summary::after {
+    content: '';
+    flex: none;
+    inline-size: 1rem;
+    block-size: 1rem;
+    margin-inline-start: auto;
+    background: var(--color-ink-muted);
+    mask: var(--chevron) center / contain no-repeat;
+    transition: rotate 200ms var(--ease);
+  }
+
+  .book-toc[open] > summary::after {
+    rotate: 180deg;
+  }
+
+  .book-toc > summary:hover {
+    color: var(--color-accent);
+  }
+
+  .book-toc[open] > summary {
+    border-block-end: 1px solid var(--color-line);
+  }
+
+  .book-main {
+    min-inline-size: 0;
+    max-inline-size: var(--width-reading);
+  }
+
+  @media (width < 60rem) {
+    .book-toc:not([open]) > :global(nav) {
+      display: none;
+    }
+  }
+
+  @media (width >= 60rem) {
+    .book-layout {
+      grid-template-columns: var(--width-nav) minmax(0, 1fr);
+      gap: var(--space-16);
+      padding-block-start: var(--space-12);
+    }
+
+    .book-toc {
+      position: sticky;
+      inset-block-start: calc(var(--target) + var(--space-12));
+      align-self: start;
+      max-block-size: calc(100dvh - var(--target) - var(--space-16));
+      overflow-y: auto;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      scrollbar-width: thin;
+    }
+
+    .book-toc > summary {
+      display: none;
+    }
+
+    .book-toc::details-content {
+      content-visibility: visible;
+      display: block;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .book-toc > summary::after {
+      transition: none;
+    }
+  }
+</style>

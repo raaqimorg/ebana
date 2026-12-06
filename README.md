@@ -1,0 +1,109 @@
+<h1 align="center">Sibawayh <sub dir="rtl">سيبويه</sub></h1>
+
+<p align="center" dir="rtl"><b>النحو العربي مشجرًا</b></p>
+<p align="center">Arabic grammar as a tree, on the outline of the book النحو الصغير</p>
+
+<p align="center">
+  <a href="https://github.com/raaqimorg/sibawayh/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/raaqimorg/sibawayh/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-blue.svg"></a>
+</p>
+
+[sibawayh.raaqim.org](https://sibawayh.raaqim.org) is a study site for Arabic grammar. It takes its outline from النحو الصغير by سليمان العيوني, a short book of Arabic grammar. Like most grammar books, the book is a tree: parts hold chapters, and chapters hold sections. The site shows that shape, so a student always sees where a topic sits in the whole.
+
+The book is the map, not the subject. Each page explains its topic beyond the book, with examples and a worked إعراب, and every fact on it is confirmed by two independent sources, which the page lists. It has no accounts and no tracking, and it makes no third-party request.
+
+## What it does
+
+- **Shows the whole book at once.** The home page has the book's introduction and its outline.
+- **Draws the outline four ways.** Switch views without JavaScript:
+
+  | View   | Shows                       |
+  | ------ | --------------------------- |
+  | سلسلة  | the outline as nested links |
+  | تفرع   | the outline drawn in text   |
+  | أظرف   | nested boxes, one per part  |
+  | مصفوفة | every page as a card        |
+
+- **Explains every chapter.** Each chapter has a page that explains it and lists its sources, with the path back to its part and links to the pages before and after it.
+- **Reads in Arabic.** Every page is right to left, with Arabic-Indic digits. The interface is set in IBM Plex Sans Arabic, and the text you read in KFGQPC Naskh.
+
+## How it works
+
+The book lives in [`content/`](content). Every folder is a part or a chapter, and every Markdown file is a page:
+
+```text
+content/
+├── index.md                      the book: title, author, subject, introduction
+├── 1-al-kalimah/
+│   ├── index.md                  the part's title
+│   ├── 1-anwa-al-kalimah.md      a page
+│   └── 2-al-nakirah-wa-al-marifah.md
+└── 2-al-kalam/
+    ├── index.md
+    └── 2-al-jumlah-al-ismiyyah/
+        ├── index.md
+        └── 1-al-mubtada-wa-al-khabar.md
+```
+
+The number before each name sets the order, and the rest becomes the link: `2-al-kalam/2-al-jumlah-al-ismiyyah/` is `/al-kalam/al-jumlah-al-ismiyyah/`. The build refuses a folder with no title, two entries with one number, or a name it cannot turn into a link. [`docs/content.md`](docs/content.md) is the full standard.
+
+Astro builds the site to static HTML and CSS. It has no server, no client framework, and no client script.
+
+| Path                                             | What it holds                                                       |
+| ------------------------------------------------ | ------------------------------------------------------------------- |
+| [`content/`](content)                            | The book, one folder per part, one Markdown file per page           |
+| [`src/content.config.ts`](src/content.config.ts) | The collections and their frontmatter schemas                       |
+| [`src/lib/outline.ts`](src/lib/outline.ts)       | Builds the outline from the folders, and refuses a malformed one    |
+| [`src/lib/book.ts`](src/lib/book.ts)             | Loads the book and its outline for the pages                        |
+| [`src/lib/site.ts`](src/lib/site.ts)             | The site's name, tagline, address, and repository, and page counts  |
+| [`src/fonts/`](src/fonts)                        | KFGQPC Naskh, unchanged, under its own license ([`NOTICE`](NOTICE)) |
+| [`src/components/`](src/components)              | The outline views, the navigation, the header, and the footer       |
+| [`src/pages/`](src/pages)                        | The home page, a page per part and chapter, `404`, robots, sitemap  |
+| [`scripts/check/`](scripts/check)                | The git guards for the commit email and forbidden terms             |
+
+## Develop
+
+You need [Bun](https://bun.sh) 1.4 or later.
+
+```bash
+git clone https://github.com/raaqimorg/sibawayh.git
+cd sibawayh
+bun install      # also turns on the git hooks
+bun run dev      # http://localhost:4321
+```
+
+## Contributing
+
+Report a mistake on a page (a wrong rule, a missing case, a typo) with the [Content correction](https://github.com/raaqimorg/sibawayh/issues/new?template=content-correction.yml) form, and a problem with the site with the [Bug report](https://github.com/raaqimorg/sibawayh/issues/new?template=bug-report.yml) form. To change the site or a page:
+
+1. Open an issue.
+2. Fork the repo, and branch off `main`.
+3. Run `bun run ci`.
+4. Open a pull request into `main`, with `Closes #<issue>` in its description.
+
+[`CONTRIBUTING.md`](.github/CONTRIBUTING.md) gives the full steps. An AI agent follows [`AGENTS.md`](AGENTS.md), and never writes a page from memory.
+
+<details>
+<summary><b>What <code>bun run ci</code> checks</b></summary>
+<br>
+
+It runs the format check (oxfmt, and Prettier for `.astro`), the lint (oxlint with type information), the type check (`astro check`), the unit tests (Vitest), the script tests (Bun), and the build.
+
+The pre-commit hook checks the commit identity, the forbidden terms, and the format. The pre-push hook runs the lint and the tests. GitHub Actions runs `bun run ci` and gitleaks on every push and pull request.
+
+</details>
+
+## Contact
+
+[Raaqim](https://raaqim.org) maintains Sibawayh. Raaqim builds Arabic and Islamic digital projects.
+
+| For                                                             | Use                                                                                                             |
+| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| A mistake on a page                                             | The [Content correction](https://github.com/raaqimorg/sibawayh/issues/new?template=content-correction.yml) form |
+| A problem with the site                                         | The [Bug report](https://github.com/raaqimorg/sibawayh/issues/new?template=bug-report.yml) form                 |
+| A security report, kept private ([policy](.github/SECURITY.md)) | **Report a vulnerability** on the repository's Security tab                                                     |
+| Anything else                                                   | contact@raaqim.org                                                                                              |
+
+## License
+
+The code is [MIT](LICENSE). The book belongs to its author, and the pages here are study notes that follow its outline. IBM Plex Sans Arabic is under the SIL Open Font License 1.1. The code of conduct is in [`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md).

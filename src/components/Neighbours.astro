@@ -1,0 +1,75 @@
+---
+import type { Neighbours } from '../lib/outline';
+
+type Props = Neighbours;
+
+const { previous, next } = Astro.props;
+---
+
+<nav class="neighbours" aria-label="الصفحات المجاورة">
+  {previous !== undefined && (
+    <a class="previous" href={previous.href} rel="prev">
+      <span>السابق</span>
+      {previous.title}
+    </a>
+  )}
+  {next !== undefined && (
+    <a class="next" href={next.href} rel="next">
+      <span>التالي</span>
+      {next.title}
+    </a>
+  )}
+</nav>
+
+<style>
+  .neighbours {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-block-start: var(--space-16);
+    padding-block-start: var(--space-8);
+    border-block-start: 1px solid var(--color-line);
+  }
+
+  a {
+    display: grid;
+    gap: var(--space-1);
+    align-content: center;
+    min-block-size: calc(var(--target) * 2);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    color: var(--color-ink);
+    font-weight: 600;
+    line-height: var(--leading-tight);
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: var(--color-surface);
+    color: var(--color-accent-strong);
+  }
+
+  a:active {
+    background: var(--color-panel);
+  }
+
+  span {
+    color: var(--color-ink-muted);
+    font-size: var(--text-small);
+    font-weight: 400;
+  }
+
+  .previous span::before {
+    content: '→ ';
+  }
+
+  .next {
+    grid-column: 2;
+    text-align: end;
+  }
+
+  .next span::after {
+    content: ' ←';
+  }
+</style>

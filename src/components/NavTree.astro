@@ -1,0 +1,29 @@
+---
+import type { OutlineNode } from '../lib/outline';
+
+type Props = {
+  nodes: readonly OutlineNode[];
+  current: string | undefined;
+};
+
+const { nodes, current } = Astro.props;
+const holds = (node: OutlineNode): boolean =>
+  current !== undefined && (current === node.id || current.startsWith(`${node.id}/`));
+---
+
+<ul>
+  {nodes.map((node) => (
+    <li>
+      {node.children.length > 0 ? (
+        <details open={holds(node)}>
+          <summary>{node.title}</summary>
+          <Astro.self nodes={node.children} current={current} />
+        </details>
+      ) : (
+        <a href={node.href} aria-current={current === node.id ? 'page' : undefined}>
+          {node.title}
+        </a>
+      )}
+    </li>
+  ))}
+</ul>

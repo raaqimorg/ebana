@@ -1,0 +1,25 @@
+name: Content correction
+description: A page has a mistake, an unsourced fact, or leaves out something the book says
+labels: ["📖 content"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The link to the page on the site.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Correction
+      description: What the page says, and what it should say.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source
+      description: Where the book says it, such as the page or the section.
+    validations:
+      required: true
