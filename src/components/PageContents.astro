@@ -1,0 +1,61 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+type Props = {
+  headings: readonly MarkdownHeading[];
+};
+
+const { headings } = Astro.props;
+---
+
+<nav class="page-contents" aria-labelledby="page-contents-title">
+  <p id="page-contents-title">في هذه الصفحة</p>
+  <ul>
+    {headings.map((heading) => (
+      <li>
+        <a href={`#${heading.slug}`}>{heading.text}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .page-contents {
+    font-size: var(--text-small);
+    line-height: var(--leading-tight);
+  }
+
+  p {
+    margin: 0 0 var(--space-2);
+    padding-inline: var(--space-3);
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    border-inline-start: 1px solid var(--color-line);
+    list-style: none;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--target);
+    margin-inline-start: -1px;
+    padding-inline: var(--space-3);
+    border-inline-start: 1px solid transparent;
+    color: var(--color-ink-muted);
+    text-decoration: none;
+  }
+
+  a:hover {
+    border-inline-start-color: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  a:active {
+    color: var(--color-accent-strong);
+  }
+</style>

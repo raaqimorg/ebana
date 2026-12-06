@@ -46,7 +46,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   </head>
   <body>
     <SkipLink />
-    <SiteHeader />
+    <SiteHeader>
+      <slot name="header" />
+    </SiteHeader>
     <slot />
     <SiteFooter />
   </body>

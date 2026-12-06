@@ -1,11 +1,19 @@
 ---
+import { loadBook } from '../lib/book';
 import { SITE } from '../lib/site';
+
+const book = await loadBook();
+const { title, author } = book.entry.data;
 ---
 
 <footer class="site-footer">
   <div class="site-footer-inner">
-    <p>مشروع غير ربحي مفتوح المصدر. حقوق الكتاب محفوظة لمؤلفه.</p>
-    <a href={SITE.repository}>الشيفرة المصدرية</a>
+    <p>
+      على ترتيب «{title}» ل{author}
+    </p>
+    <a href={SITE.repository} lang="en" dir="ltr">
+      GitHub
+    </a>
   </div>
 </footer>
 
@@ -18,13 +26,12 @@ import { SITE } from '../lib/site';
 
   .site-footer-inner {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-8);
+    gap: var(--space-4);
     align-items: center;
     justify-content: space-between;
     max-inline-size: var(--width-page);
     margin-inline: auto;
-    padding: var(--space-8) var(--space-4);
+    padding: var(--space-4) var(--space-5);
   }
 
   p {

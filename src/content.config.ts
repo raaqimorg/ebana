@@ -12,8 +12,6 @@ const book = defineCollection({
   schema: z.strictObject({
     title: z.string().min(1),
     author: z.string().min(1),
-    subject: z.string().min(1),
-    description: z.string().min(1),
   }),
 });
 

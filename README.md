@@ -1,6 +1,5 @@
 <h1 align="center">Sibawayh <sub dir="rtl">سيبويه</sub></h1>
 
-<p align="center" dir="rtl"><b>النحو العربي مشجرًا</b></p>
 <p align="center">Arabic grammar as a tree, on the outline of the book النحو الصغير</p>
 
 <p align="center">
@@ -14,16 +13,8 @@ The book is the map, not the subject. Each page explains its topic beyond the bo
 
 ## What it does
 
-- **Shows the whole book at once.** The home page has the book's introduction and its outline.
-- **Draws the outline four ways.** Switch views without JavaScript:
-
-  | View   | Shows                       |
-  | ------ | --------------------------- |
-  | سلسلة  | the outline as nested links |
-  | تفرع   | the outline drawn in text   |
-  | أظرف   | nested boxes, one per part  |
-  | مصفوفة | every page as a card        |
-
+- **Gets out of the way.** The landing page is a headline, one line, one button, and one parsed sentence read from a lesson.
+- **Teaches in order.** Each chapter page says where it sits in the book ("الدرس ٦ من ١٦"), lists its sections, ends with a recap and practice questions whose answers open on a tap, and links to the pages before and after it. No JavaScript.
 - **Explains every chapter.** Each chapter has a page that explains it and lists its sources, with the path back to its part and links to the pages before and after it.
 - **Reads in Arabic.** Every page is right to left, with Arabic-Indic digits. The interface is set in IBM Plex Sans Arabic, and the text you read in KFGQPC Naskh.
 
@@ -33,7 +24,7 @@ The book lives in [`content/`](content). Every folder is a part or a chapter, an
 
 ```text
 content/
-├── index.md                      the book: title, author, subject, introduction
+├── index.md                      the outline's source: title, author
 ├── 1-al-kalimah/
 │   ├── index.md                  the part's title
 │   ├── 1-anwa-al-kalimah.md      a page
@@ -57,7 +48,7 @@ Astro builds the site to static HTML and CSS. It has no server, no client framew
 | [`src/lib/book.ts`](src/lib/book.ts)             | Loads the book and its outline for the pages                        |
 | [`src/lib/site.ts`](src/lib/site.ts)             | The site's name, tagline, address, and repository, and page counts  |
 | [`src/fonts/`](src/fonts)                        | KFGQPC Naskh, unchanged, under its own license ([`NOTICE`](NOTICE)) |
-| [`src/components/`](src/components)              | The outline views, the navigation, the header, and the footer       |
+| [`src/components/`](src/components)              | The outline, the navigation, the header, and the footer             |
 | [`src/pages/`](src/pages)                        | The home page, a page per part and chapter, `404`, robots, sitemap  |
 | [`scripts/check/`](scripts/check)                | The git guards for the commit email and forbidden terms             |
 

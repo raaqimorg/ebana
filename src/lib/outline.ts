@@ -106,12 +106,3 @@ export const neighbours = (nodes: readonly OutlineNode[], id: string): Neighbour
   if (index === -1) return { previous: undefined, next: undefined };
   return { previous: reading[index - 1], next: reading[index + 1] };
 };
-
-export const asciiTree = (nodes: readonly OutlineNode[], indent = ''): string =>
-  nodes
-    .map((node, index) => {
-      const isLast = index === nodes.length - 1;
-      const line = `${indent}${isLast ? '┘── ' : '┤── '}${node.title}\n`;
-      return line + asciiTree(node.children, `${indent}${isLast ? '    ' : '│   '}`);
-    })
-    .join('');

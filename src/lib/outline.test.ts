@@ -1,13 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  asciiTree,
-  buildOutline,
-  countLeaves,
-  neighbours,
-  parseSegment,
-  trail,
-  type Page,
-} from './outline';
+import { buildOutline, countLeaves, neighbours, parseSegment, trail, type Page } from './outline';
 
 const page = (id: string, title: string, isFolder = false): Page => ({ id, title, isFolder });
 
@@ -102,21 +94,5 @@ describe('reading', () => {
       'الكلام',
       'الجملة الاسمية',
     ]);
-  });
-});
-
-describe('asciiTree', () => {
-  it('draws branches that open toward right-to-left text', () => {
-    expect(asciiTree(buildOutline(PAGES))).toBe(
-      [
-        '┤── الكلمة',
-        '│   ┤── الاسم',
-        '│   ┘── الحرف',
-        '┘── الكلام',
-        '    ┤── الجملة الفعلية',
-        '    ┘── الجملة الاسمية',
-        '',
-      ].join('\n')
-    );
   });
 });

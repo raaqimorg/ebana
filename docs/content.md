@@ -4,20 +4,16 @@ This is the standard for the book in `content/`. The build enforces each rule ma
 
 ## The book
 
-`content/index.md` describes the book **(build)**:
+`content/index.md` names the book whose outline the site follows **(build)**. The site takes only the outline, never the book's text, and the footer credits it on every page:
 
 ```markdown
 ---
 title: النحو الصغير
 author: سليمان العيوني
-subject: النحو
-description: دراسة مبسطة في قواعد النحو العربي.
 ---
-
-The introduction, shown on the home page above the outline.
 ```
 
-All four fields are required, and no other field is allowed **(build)**.
+Both fields are required, and no other field is allowed **(build)**. It has no body.
 
 ## Parts and pages
 
@@ -28,7 +24,7 @@ A folder in `content/` is a part (or a chapter, or a section: any level that hol
 - Every folder has an `index.md` with its `title` **(build)**, and holds at least one page **(build)**.
 - A folder's `index.md` may have a body. Its page shows the body above the outline of what it holds.
 
-A page's frontmatter has a `title` and an optional `description` for search engines, and nothing else **(build)**:
+A page's frontmatter has a `title` and an optional `description` for search engines, and nothing else **(build)**. Without a `description`, the page's opening paragraph is its description:
 
 ```markdown
 ---
@@ -67,7 +63,21 @@ The book is the map, not the limit. A page explains its topic so a student can u
 2. The book's sub-topics as `##` headings, in the book's order. Under each: the rule, then examples.
 3. A worked إعراب in a table: the word, its role, its sign.
 4. Where it helps: a small comparison table, and the mistakes students make.
-5. `## خلاصة`: the page in a few lines.
-6. `## المصادر`: the sources the page used. Each line gives the author, the title as a link to the passage, and the section.
+5. `## خلاصة`: the page in a few lines, as a list. The site shows it as a recap box.
+6. `## تدرّب`: a few questions, each a `<details>` whose `<summary>` is the question and whose body is the answer. A question applies a rule the page states to an example a source gives, or to your own example by that rule. Its answer adds no fact the page does not already state and source.
+7. `## المصادر`: the sources the page used. Each line gives the author, the title as a link to the passage, and the section.
 
-Use the Markdown the reading style covers: `##` and `###` headings, paragraphs, lists, bold, block quotes, and tables.
+The landing page shows the first row of the first table of المبتدأ والخبر, so that table must keep five columns (the sentence, the subject, its إعراب, the predicate, its إعراب), or the build fails **(build)**.
+
+Use the Markdown the reading style covers: `##` and `###` headings, paragraphs, lists, bold, block quotes, tables, and the `<details>` questions under `## تدرّب`:
+
+```markdown
+## تدرّب
+
+<details>
+<summary>في «صار الماء جليدا»: ما اسم صار، وما خبرها؟</summary>
+
+«الماء» اسم صار، مرفوع، وعلامة رفعه الضمة. و«جليدا» خبرها، منصوب، وعلامة نصبه الفتحة.
+
+</details>
+```

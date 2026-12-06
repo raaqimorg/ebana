@@ -16,20 +16,91 @@ const { book, current, ...base } = Astro.props;
 ---
 
 <Base {...base}>
+  <details class="menu" slot="header">
+    <summary>الفهرس</summary>
+    <div class="menu-panel">
+      <BookNav book={book} current={current} />
+    </div>
+  </details>
   <main class="book">
     <div class="book-layout">
-      <details class="book-toc">
-        <summary>فهرس الكتاب</summary>
+      <div class="sidebar">
         <BookNav book={book} current={current} />
-      </details>
+      </div>
       <div id="content" class="book-main">
         <slot />
       </div>
+      {Astro.slots.has('aside') && (
+        <div class="book-aside">
+          <slot name="aside" />
+        </div>
+      )}
     </div>
   </main>
 </Base>
 
 <style>
+  .menu > summary {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    min-block-size: var(--target);
+    padding-inline: var(--space-4);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-full);
+    font-size: var(--text-small);
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .menu > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .menu > summary::after {
+    content: '';
+    flex: none;
+    inline-size: 0.875rem;
+    block-size: 0.875rem;
+    background: var(--color-ink-muted);
+    mask: var(--chevron) center / contain no-repeat;
+    transition: rotate 200ms var(--ease);
+  }
+
+  .menu[open] > summary::after {
+    rotate: 180deg;
+  }
+
+  .menu > summary:hover {
+    border-color: var(--color-line-strong);
+  }
+
+  .menu > summary:active {
+    background: var(--color-panel);
+  }
+
+  .menu[open] > summary {
+    border-color: var(--color-accent);
+    color: var(--color-accent-strong);
+  }
+
+  .menu-panel {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 100%;
+    block-size: calc(100dvh - var(--target) - var(--space-4) - 1px);
+    padding: var(--space-2) var(--space-2) var(--space-6);
+    overflow-y: auto;
+    border-block-end: 1px solid var(--color-line);
+    background: var(--color-page);
+    overscroll-behavior: contain;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
   .book-layout {
     display: grid;
     gap: var(--space-6);
@@ -37,51 +108,7 @@ const { book, current, ...base } = Astro.props;
     inline-size: 100%;
     max-inline-size: var(--width-page);
     margin-inline: auto;
-    padding: var(--space-6) var(--space-4) var(--space-24);
-  }
-
-  .book-toc {
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius);
-    background: var(--color-surface);
-  }
-
-  .book-toc > summary {
-    display: flex;
-    gap: var(--space-2);
-    align-items: center;
-    min-block-size: calc(var(--target) + var(--space-2));
-    padding-inline: var(--space-5);
-    font-weight: 600;
-    list-style: none;
-    cursor: pointer;
-  }
-
-  .book-toc > summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .book-toc > summary::after {
-    content: '';
-    flex: none;
-    inline-size: 1rem;
-    block-size: 1rem;
-    margin-inline-start: auto;
-    background: var(--color-ink-muted);
-    mask: var(--chevron) center / contain no-repeat;
-    transition: rotate 200ms var(--ease);
-  }
-
-  .book-toc[open] > summary::after {
-    rotate: 180deg;
-  }
-
-  .book-toc > summary:hover {
-    color: var(--color-accent);
-  }
-
-  .book-toc[open] > summary {
-    border-block-end: 1px solid var(--color-line);
+    padding: var(--space-8) var(--space-5) var(--space-24);
   }
 
   .book-main {
@@ -89,43 +116,47 @@ const { book, current, ...base } = Astro.props;
     max-inline-size: var(--width-reading);
   }
 
-  @media (width < 60rem) {
-    .book-toc:not([open]) > :global(nav) {
-      display: none;
-    }
+  .book-aside {
+    display: none;
   }
 
   @media (width >= 60rem) {
+    .menu {
+      display: none;
+    }
+
     .book-layout {
       grid-template-columns: var(--width-nav) minmax(0, 1fr);
       gap: var(--space-16);
       padding-block-start: var(--space-12);
     }
 
-    .book-toc {
+    .sidebar {
       position: sticky;
       inset-block-start: calc(var(--target) + var(--space-12));
+      display: block;
       align-self: start;
       max-block-size: calc(100dvh - var(--target) - var(--space-16));
       overflow-y: auto;
-      border: 0;
-      border-radius: 0;
-      background: none;
       scrollbar-width: thin;
     }
+  }
 
-    .book-toc > summary {
-      display: none;
+  @media (width >= 80rem) {
+    .book-layout {
+      grid-template-columns: var(--width-nav) minmax(0, var(--width-reading)) var(--width-aside);
     }
 
-    .book-toc::details-content {
-      content-visibility: visible;
+    .book-aside {
+      position: sticky;
+      inset-block-start: calc(var(--target) + var(--space-12));
       display: block;
+      align-self: start;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .book-toc > summary::after {
+    .menu > summary::after {
       transition: none;
     }
   }

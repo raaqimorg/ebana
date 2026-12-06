@@ -24,10 +24,10 @@
   --color-ink-muted: light-dark(#5a5f6b, #9ba0ab);
   --color-line: light-dark(#e3e5ea, #24262d);
   --color-line-strong: light-dark(#c6c9d1, #393c46);
-  --color-accent: light-dark(#2747e6, #2fe0b0);
-  --color-accent-strong: light-dark(#1a32b5, #93f2d8);
-  --color-accent-soft: light-dark(#ebeffe, #0e2722);
-  --color-on-accent: light-dark(#ffffff, #04120e);
+  --color-accent: light-dark(#be185d, #f472b6);
+  --color-accent-strong: light-dark(#9d174d, #f9a8d4);
+  --color-accent-soft: light-dark(#fdf2f8, #2a1220);
+  --color-on-accent: light-dark(#ffffff, #1a0a12);
 
   --font-ui: "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-content: "KFGQPC Naskh", "IBM Plex Sans Arabic", serif;
@@ -37,6 +37,8 @@
   --text-reading: 1.1875rem;
   --text-title-3: 1.25rem;
   --text-title-2: clamp(1.5rem, 3.5vw, 2rem);
+  --text-display: clamp(2.5rem, 6vw, 4.25rem);
+  --text-example: clamp(2.25rem, 5vw, 3rem);
   --text-title-1: clamp(2rem, 5vw, 2.75rem);
 
   --leading-tight: 1.4;
@@ -64,7 +66,8 @@
 
   --width-reading: 44rem;
   --width-nav: 16rem;
-  --width-page: 76rem;
+  --width-page: 84rem;
+  --width-aside: 12rem;
 }
 
 @media (pointer: coarse), (width < 60rem) {
@@ -78,7 +81,7 @@
     --color-ink-muted: light-dark(#33363d, #d3d6dc);
     --color-line: light-dark(#8a8e98, #6f7380);
     --color-line-strong: light-dark(#585c66, #a2a6b0);
-    --color-accent: light-dark(#1a32b5, #93f2d8);
+    --color-accent: light-dark(#9d174d, #f9a8d4);
   }
 }
 
@@ -236,4 +239,111 @@ a:hover {
 .prose th {
   border-block-end-color: var(--color-line-strong);
   font-weight: 600;
+}
+
+.prose h2[id="خلاصة"] {
+  margin-block-end: 0;
+  padding: var(--space-5) var(--space-6) var(--space-3);
+  border-start-start-radius: var(--radius);
+  border-start-end-radius: var(--radius);
+  background: var(--color-accent-soft);
+  font-size: var(--text-title-3);
+}
+
+.prose h2[id="خلاصة"] + ul {
+  margin: 0;
+  padding: 0 var(--space-6) var(--space-5) calc(var(--space-6) * 2);
+  border-end-start-radius: var(--radius);
+  border-end-end-radius: var(--radius);
+  background: var(--color-accent-soft);
+}
+
+.prose h2[id="خلاصة"] + ul > li:last-child {
+  margin-block-end: 0;
+}
+
+.prose h2[id="المصادر"] {
+  font-size: var(--text-title-3);
+}
+
+.prose h2[id="المصادر"] + ul {
+  color: var(--color-ink-muted);
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  line-height: 1.8;
+}
+
+.prose h2[id="المصادر"] + ul li::marker {
+  color: var(--color-line-strong);
+}
+
+.prose details {
+  counter-increment: exercise;
+  margin-block-end: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.prose details > summary {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  min-block-size: var(--target);
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: var(--leading-tight);
+  list-style: none;
+  cursor: pointer;
+}
+
+.prose details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose details > summary::before {
+  content: counter(exercise, arabic-indic);
+  flex: none;
+  color: var(--color-accent-strong);
+  font-weight: 700;
+}
+
+.prose details > summary::after {
+  content: "";
+  flex: none;
+  align-self: center;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  margin-inline-start: auto;
+  background: var(--color-ink-muted);
+  mask: var(--chevron) center / contain no-repeat;
+  transition: rotate 200ms var(--ease);
+}
+
+.prose details[open] > summary::after {
+  rotate: 180deg;
+}
+
+.prose details > summary:hover {
+  color: var(--color-accent-strong);
+}
+
+.prose details > summary:active {
+  background: var(--color-surface);
+}
+
+.prose details[open] {
+  border-color: var(--color-accent);
+}
+
+.prose details > :not(summary) {
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prose details > summary::after {
+    transition: none;
+  }
 }

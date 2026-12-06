@@ -2,12 +2,14 @@
 import { getEntry, render } from 'astro:content';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Neighbours from '../components/Neighbours.astro';
-import Outline from '../components/Outline.astro';
-import OutlineViews from '../components/OutlineViews.astro';
+import OutlineTree from '../components/OutlineTree.astro';
+import PageContents from '../components/PageContents.astro';
+import StartLink from '../components/StartLink.astro';
 import Book from '../layouts/Book.astro';
 import { loadBook, type Book as BookData } from '../lib/book';
-import { allNodes, countLeaves, neighbours, trail, type OutlineNode } from '../lib/outline';
-import { SITE, pageCount } from '../lib/site';
+import { allNodes, countLeaves, leaves, neighbours, trail, type OutlineNode } from '../lib/outline';
+import { SITE, lessonPosition, pageCount } from '../lib/site';
+import { excerpt } from '../lib/markdown';
 import { articleData, breadcrumbData } from '../lib/structured-data';
 
 export const getStaticPaths = async () => {
@@ -23,17 +25,22 @@ type Props = { book: BookData; node: OutlineNode };
 const { book, node } = Astro.props;
 const entry = await getEntry('sections', node.id);
 if (entry === undefined) throw new Error(`${node.id} is missing from the sections collection`);
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 const isPage = node.children.length === 0;
 const hasBody = (entry.body ?? '').trim().length > 0;
-const bookTitle = book.entry.data.title;
 const path = trail(book.outline, node.id);
 const crumbs = [
   { title: SITE.name, href: '/' },
   ...path.map(({ title, href }) => ({ title, href })),
 ];
 const description =
-  entry.data.description ?? `${node.title}، من كتاب ${bookTitle} لـ${book.entry.data.author}.`;
+  entry.data.description ??
+  excerpt(entry.body ?? '') ??
+  `${node.title}: ${pageCount(countLeaves(node.children))} في النحو العربي.`;
+const lessons = leaves(book.outline);
+const position = lessons.findIndex((lesson) => lesson.id === node.id) + 1;
+const firstLesson = leaves(node.children)[0];
+const sections = headings.filter((heading) => heading.depth === 2);
 ---
 
 <Book
@@ -43,28 +50,36 @@ const description =
   description={description}
   type={isPage ? 'article' : 'website'}
   structuredData={[
-    ...(isPage ? [articleData(book, node.title, node.href)] : []),
+    ...(isPage ? [articleData(node.title, node.href, description)] : []),
     breadcrumbData(crumbs),
   ]}
 >
   <Breadcrumbs crumbs={crumbs} />
   <article>
     <header class="page-head">
+      {isPage && <p class="eyebrow">{lessonPosition(position, lessons.length)}</p>}
       <h1>{node.title}</h1>
-      {!isPage && <p>{pageCount(countLeaves(node.children))}</p>}
+      {!isPage && <p class="count">{pageCount(countLeaves(node.children))}</p>}
     </header>
     {hasBody && (
       <div class="prose">
         <Content />
       </div>
     )}
+    {firstLesson !== undefined && (
+      <p class="cta">
+        <StartLink href={firstLesson.href}>ابدأ القراءة</StartLink>
+      </p>
+    )}
     {!isPage && (
-      <OutlineViews label="المحتويات">
-        <Outline nodes={node.children} />
-      </OutlineViews>
+      <section class="contents" aria-labelledby="contents-title">
+        <h2 id="contents-title">المحتويات</h2>
+        <OutlineTree nodes={node.children} />
+      </section>
     )}
   </article>
   {isPage && <Neighbours {...neighbours(book.outline, node.id)} />}
+  {sections.length >= 3 && <PageContents headings={sections} slot="aside" />}
 </Book>
 
 <style>
@@ -76,14 +91,36 @@ const description =
     margin: 0;
   }
 
-  .page-head p {
+  .eyebrow {
+    margin: 0 0 var(--space-2);
+    color: var(--color-accent-strong);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+
+  .count {
     margin: 0;
     color: var(--color-ink-muted);
   }
 
-  .page-head + :global(.outline-views) {
-    margin-block-start: 0;
-    padding-block-start: 0;
-    border-block-start: 0;
+  .cta {
+    margin-block: var(--space-8) 0;
+  }
+
+  .contents {
+    margin-block-start: var(--space-12);
+    padding-block-start: var(--space-8);
+    border-block-start: 1px solid var(--color-line);
+  }
+
+  .contents h2 {
+    margin: 0 0 var(--space-4);
+    font-size: var(--text-title-3);
+  }
+
+  @media (width >= 60rem) {
+    .contents {
+      display: none;
+    }
   }
 </style>

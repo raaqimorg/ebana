@@ -71,4 +71,10 @@ const { crumbs } = Astro.props;
     color: var(--color-ink);
     font-weight: 500;
   }
+
+  @media (width >= 60rem) {
+    .breadcrumbs {
+      display: none;
+    }
+  }
 </style>

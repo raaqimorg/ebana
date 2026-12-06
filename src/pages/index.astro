@@ -1,138 +1,139 @@
 ---
-import { render } from 'astro:content';
-import Outline from '../components/Outline.astro';
-import OutlineViews from '../components/OutlineViews.astro';
-import Book from '../layouts/Book.astro';
+import { getCollection } from 'astro:content';
+import StartLink from '../components/StartLink.astro';
+import Base from '../layouts/Base.astro';
 import { loadBook } from '../lib/book';
-import { countLeaves, leaves } from '../lib/outline';
-import { SITE, pageCount } from '../lib/site';
-import { bookData } from '../lib/structured-data';
+import { tables } from '../lib/markdown';
+import { leaves } from '../lib/outline';
+import { lessonCount } from '../lib/site';
+import { siteData } from '../lib/structured-data';
+
+const FEATURED = '/al-kalam/al-jumlah-al-ismiyyah/al-mubtada-wa-al-khabar/';
 
 const book = await loadBook();
-const { title, author, description } = book.entry.data;
-const { Content } = await render(book.entry);
-const firstPage = leaves(book.outline)[0];
+const lessons = leaves(book.outline);
+const firstLesson = lessons[0];
+const firstPart = book.outline[0];
+const lastPart = book.outline.at(-1);
+const span =
+  firstPart !== undefined && lastPart !== undefined && firstPart !== lastPart
+    ? `من ${firstPart.title} إلى ${lastPart.title}، في ${lessonCount(lessons.length)}.`
+    : `في ${lessonCount(lessons.length)}.`;
+const description = `تعلّم النحو العربي ${span}`;
+
+const featured = lessons.find((lesson) => lesson.href === FEATURED);
+const entries = await getCollection('sections');
+const body = entries.find((entry) => entry.id === featured?.id)?.body ?? '';
+const [example] = tables(body);
+const [row] = example?.rows ?? [];
+if (example === undefined || row === undefined || example.header.length !== 5 || row.length !== 5) {
+  throw new Error(
+    `${FEATURED} must open with a table of: the sentence, its subject and parsing, its predicate and parsing`
+  );
+}
+const words = [
+  { word: row[1], role: example.header[1] },
+  { word: row[3], role: example.header[3] },
+];
 ---
 
-<Book book={book} description={description} type="book" structuredData={[bookData(book)]}>
-  <header class="book-head">
-    <h1>{SITE.name}</h1>
-    <p class="tagline">{SITE.tagline}</p>
-    <p class="source">
-      على ترتيب «{title}» ل{author}
-    </p>
-    {firstPage !== undefined && (
-      <a class="start" href={firstPage.href}>
-        ابدأ القراءة
-        <span aria-hidden="true">←</span>
-      </a>
+<Base description={description} structuredData={[siteData(description)]}>
+  <main id="content" class="landing">
+    <h1>تعلّم النحو العربي</h1>
+    <p class="lead">{span}</p>
+    {firstLesson !== undefined && (
+      <p class="action">
+        <StartLink href={firstLesson.href}>ابدأ القراءة</StartLink>
+      </p>
     )}
-  </header>
-
-  <section class="intro" aria-labelledby="intro-title">
-    <h2 id="intro-title">عن الكتاب</h2>
-    <div class="prose">
-      <Content />
-    </div>
-  </section>
-
-  <OutlineViews label="فهرس الكتاب">
-    {book.outline.map((part) => (
-      <section class="part">
-        <h3>
-          <a href={part.href}>{part.title}</a>
-          <span>{pageCount(countLeaves([part]))}</span>
-        </h3>
-        {part.children.length > 0 && <Outline nodes={part.children} />}
-      </section>
-    ))}
-  </OutlineViews>
-</Book>
+    <ol class="example" aria-label={row[0]}>
+      {words.map((item) => (
+        <li>
+          <span class="word">{item.word}</span>
+          <span class="role">{item.role}</span>
+        </li>
+      ))}
+    </ol>
+  </main>
+</Base>
 
 <style>
-  .book-head {
-    margin-block-end: var(--space-12);
-  }
-
-  .book-head h1,
-  .book-head p {
-    margin: 0;
-  }
-
-  .tagline {
-    color: var(--color-ink);
-    font-size: var(--text-title-3);
-    font-weight: 500;
-  }
-
-  .source {
-    color: var(--color-ink-muted);
-  }
-
-  .start {
-    display: inline-flex;
-    gap: var(--space-2);
-    align-items: center;
-    min-block-size: var(--target);
-    margin-block-start: var(--space-6);
-    padding-inline: var(--space-5);
-    border-radius: var(--radius-full);
-    background: var(--color-accent);
-    color: var(--color-on-accent);
-    font-weight: 600;
-    text-decoration: none;
-  }
-
-  .start:hover {
-    background: var(--color-accent-strong);
-    color: var(--color-on-accent);
-  }
-
-  .start:active {
-    background: var(--color-ink);
-    color: var(--color-page);
-  }
-
-  .intro h2 {
-    margin: 0 0 var(--space-5);
-    font-size: var(--text-title-2);
-  }
-
-  .part {
+  .landing {
     display: grid;
-    gap: var(--space-3);
+    justify-items: center;
+    inline-size: 100%;
+    max-inline-size: var(--width-reading);
+    margin-inline: auto;
+    padding: var(--space-24) var(--space-5);
+    text-align: center;
   }
 
-  .part h3 {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-3);
-    align-items: baseline;
+  h1 {
     margin: 0;
+    font-family: var(--font-content);
+    font-size: var(--text-display);
+    line-height: 1.25;
+  }
+
+  .lead {
+    margin: var(--space-3) 0 0;
+    color: var(--color-ink-muted);
     font-size: var(--text-title-3);
   }
 
-  .part h3 a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: var(--target);
-    min-inline-size: var(--target);
-    color: var(--color-ink);
-    text-decoration: none;
+  .action {
+    margin: var(--space-8) 0 0;
   }
 
-  .part h3 a:hover {
-    color: var(--color-accent-strong);
-    text-decoration: underline;
+  .example {
+    display: flex;
+    gap: var(--space-12);
+    justify-content: center;
+    margin: var(--space-16) 0 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .part h3 a:active {
-    color: var(--color-accent);
+  .example li {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: center;
+    animation: rise 500ms var(--ease) 400ms backwards;
   }
 
-  .part h3 span {
+  .example li:last-child {
+    animation-delay: 800ms;
+  }
+
+  .word {
+    padding-block-end: var(--space-2);
+    border-block-end: 3px solid var(--color-accent);
+    font-family: var(--font-content);
+    font-size: var(--text-example);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .example li:last-child .word {
+    border-block-end-color: var(--color-ink);
+  }
+
+  .role {
     color: var(--color-ink-muted);
     font-size: var(--text-small);
-    font-weight: 400;
+    font-weight: 600;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 var(--space-2);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .example li {
+      animation: none;
+    }
   }
 </style>

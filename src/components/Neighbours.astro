@@ -66,7 +66,13 @@ const { previous, next } = Astro.props;
 
   .next {
     grid-column: 2;
+    border-color: var(--color-accent);
     text-align: end;
+  }
+
+  .next span {
+    color: var(--color-accent-strong);
+    font-weight: 600;
   }
 
   .next span::after {

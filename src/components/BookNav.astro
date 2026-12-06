@@ -10,14 +10,7 @@ type Props = {
 const { book, current } = Astro.props;
 ---
 
-<nav class="book-nav" aria-label="فهرس الكتاب">
-  <ul>
-    <li>
-      <a href="/" aria-current={current === undefined ? 'page' : undefined}>
-        المقدمة
-      </a>
-    </li>
-  </ul>
+<nav class="book-nav" aria-label="الفهرس">
   <NavTree nodes={book.outline} current={current} />
 </nav>
 
