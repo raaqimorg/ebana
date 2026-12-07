@@ -4,7 +4,7 @@ import LessonPath from '../components/LessonPath.astro';
 import Book from '../layouts/Book.astro';
 import { loadBook } from '../lib/book';
 import { countLeaves, leaves } from '../lib/outline';
-import { lessonCount } from '../lib/site';
+import { lessonCount, SITE } from '../lib/site';
 import { siteData } from '../lib/structured-data';
 
 const book = await loadBook();
@@ -15,7 +15,7 @@ const span =
   firstPart !== undefined && lastPart !== undefined && firstPart !== lastPart
     ? `من ${firstPart.title} إلى ${lastPart.title}، في ${lessonCount(lessons.length)}.`
     : `في ${lessonCount(lessons.length)}.`;
-const description = `تعلم النحو العربي ${span}`;
+const description = `${SITE.tagline} ${span}`;
 ---
 
 <Book
@@ -25,7 +25,7 @@ const description = `تعلم النحو العربي ${span}`;
   sidebar={false}
 >
   <header class="page-head">
-    <h1>تعلم النحو العربي</h1>
+    <h1>{SITE.tagline}</h1>
   </header>
   <HeroCard
     lessons={lessons}

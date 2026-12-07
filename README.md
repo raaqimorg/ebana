@@ -1,21 +1,20 @@
 <h1 align="center">Ebana <sub dir="rtl">إبانة</sub></h1>
 
-<p align="center">Arabic grammar as a tree, on the outline of the book النحو الصغير</p>
+<p align="center">Learn Arabic grammar lesson by lesson, on the outline of the book النحو الصغير</p>
 
 <p align="center">
   <a href="https://github.com/raaqimorg/ebana/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/raaqimorg/ebana/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-blue.svg"></a>
 </p>
 
-[ebana.raaqim.org](https://ebana.raaqim.org) is a study site for Arabic grammar. It takes its outline from النحو الصغير by سليمان العيوني, a short book of Arabic grammar. Like most grammar books, the book is a tree: parts hold chapters, and chapters hold sections. The site shows that shape, so a student always sees where a topic sits in the whole.
+[ebana.raaqim.org](https://ebana.raaqim.org) is a study site for Arabic grammar. It takes its outline from النحو الصغير by سليمان العيوني, a short book of Arabic grammar, and lays it out as one numbered path of 16 lessons in two parts, الكلمة and الكلام. A label on the path names the chapter where it changes, so a student always sees where a lesson sits in the book.
 
 The book is the map, not the subject. Each page explains its topic beyond the book, with examples and a worked إعراب, and every fact on it is confirmed by two independent sources, which the page lists. It has no accounts and no tracking, and it makes no third-party request. It keeps four values in your browser's local storage: the last lesson you opened, so the book's page can offer to continue, the lessons you marked as finished, so the outline can show your progress, how you marked each practice question, so a lesson can show what you wanted to review, and the theme you picked, if you picked one. None of them leaves your device.
 
 ## What it does
 
-- **Gets out of the way.** No landing page: the site opens on the book's contents, under one card that offers the lesson to read now (the first one, the one you stopped at, or the next one). A part's page opens the same way for its own lessons. Nothing is fixed to the edges of the screen: a lesson page links back to the contents from its header, and its sections fold open under its title.
-- **Teaches in order.** Each chapter page says where it sits in the book ("الدرس ٦ من ١٦"), lists its sections, ends with a recap and practice questions whose answers open on a tap, and links to the pages before and after it. Under an open answer you can mark the question as answered or as one to review, and the path tags a lesson that holds a question to review. The book's page lists the lessons as one numbered path, part by part, with each lesson's reading time, and a label names the chapter where it changes. A part's page shows the same path for its own lessons. At a lesson's end one button marks it finished: a stamp confirms it, and names the part or the book when that lesson completes one, the next lesson's card takes the lead, and you can undo it. The path shows what you finished and where you are. Under the card, links lead to the lesson before, to the lesson's row in the book's contents, and to the form for reporting a mistake in the lesson. It works with scripts off.
-- **Explains every chapter.** Each chapter has a page that explains it and lists its sources, with a link back to its part and links to the pages before and after it.
+- **Gets out of the way.** No landing page: the site opens on the book's page, a headline, one card that offers the lesson to read now (the first one, the one you stopped at, or the next one) with its reading time, and the book's contents as one numbered path. A part's page opens the same way for its own lessons. Nothing is fixed to the edges of the screen: a lesson links back to its row in the contents from its header, and its sections fold open under its title (on a wide screen they sit beside it).
+- **Teaches in order.** Each lesson says where it sits in the book ("الدرس ٦ من ١٦"), lists its sections, explains its topic with examples and a worked إعراب, and ends with a recap, practice questions whose answers open on a tap, and its sources. Under an open answer you can mark the question as answered or as one to review, and the path tags a lesson that holds a question to review. At a lesson's end one button marks it finished: a stamp confirms it, and names the part or the book when that lesson completes one, the next lesson's card takes the lead, and you can undo it. The path shows what you finished and where you are. Under the card, links lead to the lesson before and to the lesson's row in the book's contents. It works with scripts off.
 - **Reads in Arabic.** Every page is right to left, with Arabic-Indic digits. The interface is set in IBM Plex Sans Arabic and follows your device's text size, and the text you read is set in KFGQPC Uthman Taha Naskh. The site serves both fonts itself. It follows your device's light or dark setting, and a button in the header switches between automatic, light, and dark.
 
 ## How it works
@@ -46,7 +45,7 @@ Astro builds the site to static HTML and CSS, with six small scripts on top: eve
 | [`src/content.config.ts`](src/content.config.ts) | The collections and their frontmatter schemas                                           |
 | [`src/lib/outline.ts`](src/lib/outline.ts)       | Builds the outline from the folders, and refuses a malformed one                        |
 | [`src/lib/book.ts`](src/lib/book.ts)             | Loads the book and its outline for the pages                                            |
-| [`src/lib/site.ts`](src/lib/site.ts)             | The site's name, address, and repository, and the Arabic count labels                   |
+| [`src/lib/site.ts`](src/lib/site.ts)             | The site's name, tagline, address, and repository, and the Arabic count labels          |
 | [`src/styles/`](src/styles)                      | The design system: tokens, primitives, lesson text ([`docs/design.md`](docs/design.md)) |
 | [`src/lib/tables.ts`](src/lib/tables.ts)         | Picks each table's form (grid, stacked rows, or worked إعراب) at build time             |
 | [`src/lib/reading.ts`](src/lib/reading.ts)       | Remembers the last lesson, the finished ones, the practice marks, and the theme         |
@@ -54,7 +53,7 @@ Astro builds the site to static HTML and CSS, with six small scripts on top: eve
 | [`src/lib/icons.ts`](src/lib/icons.ts)           | The site's icons, from Lucide, as build-time data                                       |
 | [`src/fonts/`](src/fonts)                        | KFGQPC Naskh, unchanged, under its own license ([`NOTICE`](NOTICE))                     |
 | [`src/components/`](src/components)              | The lesson path, the hero card, the lesson's sections, the lesson's end, and so on      |
-| [`src/pages/`](src/pages)                        | The home page, a page per part and chapter, `404`, robots, sitemap                      |
+| [`src/pages/`](src/pages)                        | The book's page, a page per part, chapter, and lesson, `404`, robots, sitemap           |
 | [`scripts/check/`](scripts/check)                | The git guards for the commit email and forbidden terms                                 |
 
 ## Develop

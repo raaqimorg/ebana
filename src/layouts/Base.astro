@@ -30,7 +30,7 @@ const {
   frame = 'column',
   lesson,
 } = Astro.props;
-const fullTitle = title === undefined ? SITE.name : `${title} | ${SITE.name}`;
+const fullTitle = title === undefined ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
 
