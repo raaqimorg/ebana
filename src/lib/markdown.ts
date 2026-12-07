@@ -2,6 +2,7 @@ const NOT_PROSE = /^(?:#|\||-\s|\*\s|<|>|\d+\.\s)/u;
 const LINK = /\[([^\]]+)\]\([^)]*\)/gu;
 const TAG = /<[^>]+>/gu;
 const LETTER = /\p{L}/u;
+const QUESTION = /<details[\s>]/gu;
 
 export const WORDS_PER_MINUTE = 150;
 
@@ -30,3 +31,5 @@ export const wordCount = (markdown: string): number =>
 
 export const readingMinutes = (markdown: string): number =>
   Math.max(1, Math.round(wordCount(markdown) / WORDS_PER_MINUTE));
+
+export const questionTotal = (markdown: string): number => [...markdown.matchAll(QUESTION)].length;

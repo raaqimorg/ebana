@@ -83,8 +83,9 @@ Use the Markdown the reading style covers: `##` and `###` headings, paragraphs, 
 ### What the site reads from a page
 
 - The three closing headings must read exactly `خلاصة`, `تدرّب`, and `المصادر`, at level 2, each followed directly by its list or its questions. The site finds them by that text.
-- A heading that starts with `إعراب ` (with the space) gets the worked-إعراب icon. A table whose last header cell is `إعرابها` is drawn as a worked table.
-- A paragraph that starts with `**نحو:**` is drawn as an example. The same lead-in later in a paragraph is not.
+- A table whose last header cell is `إعرابها` is drawn as a worked table.
+- The recap is drawn as a card. The sources are drawn closed, under a row that shows their count and opens on a tap.
+- A paragraph that starts with `**نحو:**` is drawn as an example. The same lead-in later in a paragraph is drawn as a small label, and the paragraph stays a paragraph.
 - The site prints a reading time from the page's word count. Nothing in the frontmatter sets it.
 
-A table wider than the screen scrolls sideways, and the site keeps a cell of 16 characters or fewer on one line. The edge of a table that hides more columns fades out.
+On a narrow screen a wide table is drawn as stacked rows: the first cell is the row's title, and every other cell carries its column's header. A worked table is drawn word by word, with each sentence as a group heading. Nothing scrolls sideways. Leave a first-column cell empty to continue the group above it.

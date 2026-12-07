@@ -1,15 +1,19 @@
 ---
-import StartLink from '../components/StartLink.astro';
+import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
 ---
 
 <Base title="الصفحة غير موجودة" description="لم نجد هذه الصفحة.">
   <main id="content" class="missing">
+    <p class="code" aria-hidden="true">
+      ٤٠٤
+    </p>
     <h1>الصفحة غير موجودة</h1>
     <p>لم نجد هذه الصفحة.</p>
-    <p class="cta">
-      <StartLink href="/" label="العودة إلى الصفحة الرئيسية" back />
-    </p>
+    <a class="button" href="/">
+      <Icon name="back" />
+      العودة إلى الفهرس
+    </a>
   </main>
 </Base>
 
@@ -17,19 +21,74 @@ import Base from '../layouts/Base.astro';
   .missing {
     display: grid;
     align-content: center;
+    justify-items: center;
     inline-size: 100%;
     min-block-size: 60dvh;
-    max-inline-size: var(--width-reading);
+    max-inline-size: calc(var(--width-frame) + 2 * var(--gutter));
     margin-inline: auto;
-    padding: var(--space-16) var(--space-5);
+    padding: var(--space-16) var(--gutter);
+    text-align: center;
+  }
+
+  h1 {
+    font-size: var(--text-title-2);
+    line-height: var(--leading-tight);
   }
 
   p {
-    margin: 0 0 var(--space-4);
-    color: var(--color-ink-muted);
+    margin: var(--space-2) 0 0;
+    color: var(--color-ink-soft);
   }
 
-  .cta {
-    margin: var(--space-4) 0 0;
+  .code {
+    margin: 0 0 var(--space-2);
+    font-size: min(3.75rem, 96px);
+    font-weight: 800;
+    line-height: var(--leading-title);
+  }
+
+  .button {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    min-block-size: 56px;
+    max-inline-size: 22rem;
+    margin-block-start: var(--space-8);
+    padding: var(--space-2) var(--space-5);
+    border-radius: var(--radius-full);
+    background: var(--color-action-fill);
+    color: var(--color-on-action);
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      background var(--motion-press),
+      scale var(--motion-press) var(--ease);
+  }
+
+  .button:hover,
+  .button:active {
+    background: var(--color-action-fill-pressed);
+  }
+
+  .button:active {
+    scale: 0.98;
+  }
+
+  .button:focus-visible {
+    outline-color: var(--color-on-action);
+    outline-offset: -5px;
+    border-radius: var(--radius-full);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .button {
+      transition: background var(--motion-press);
+    }
+
+    .button:active {
+      scale: none;
+    }
   }
 </style>

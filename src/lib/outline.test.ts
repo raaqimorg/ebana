@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { buildOutline, countLeaves, neighbours, parseSegment, trail, type Page } from './outline';
+import {
+  buildOutline,
+  countLeaves,
+  groupTrail,
+  neighbours,
+  parseSegment,
+  trail,
+  type Page,
+} from './outline';
 
 const page = (id: string, title: string, isFolder = false): Page => ({ id, title, isFolder });
 
@@ -94,5 +102,46 @@ describe('reading', () => {
       'الكلام',
       'الجملة الاسمية',
     ]);
+  });
+});
+
+describe('groupTrail', () => {
+  const outline = buildOutline([
+    page('1-kalam', 'الكلام', true),
+    page('1-kalam/1-fil', 'الجملة الفعلية'),
+    page('1-kalam/2-ismiyyah', 'الجملة الاسمية', true),
+    page('1-kalam/2-ismiyyah/1-mubtada', 'المبتدأ والخبر'),
+    page('1-kalam/3-mukammilat', 'مكملات الجملتين', true),
+    page('1-kalam/3-mukammilat/1-mansubat', 'المكملات المنصوبات', true),
+    page('1-kalam/3-mukammilat/1-mansubat/1-mafail', 'المفاعيل'),
+  ]);
+  const titles = (id: string): string[] => groupTrail(outline, id).map((node) => node.title);
+
+  it('is empty for a lesson directly under its part', () => {
+    expect(titles('1-kalam/1-fil')).toEqual([]);
+  });
+
+  it('names the chapter of a lesson one level down', () => {
+    expect(titles('1-kalam/2-ismiyyah/1-mubtada')).toEqual(['الجملة الاسمية']);
+  });
+
+  it('names the chapter, then the section, of a lesson two levels down', () => {
+    expect(titles('1-kalam/3-mukammilat/1-mansubat/1-mafail')).toEqual([
+      'مكملات الجملتين',
+      'المكملات المنصوبات',
+    ]);
+  });
+
+  it('starts below the folder it is asked from', () => {
+    const chapter = outline[0]?.children[2];
+    expect(chapter).toBeDefined();
+    if (chapter === undefined) return;
+    expect(
+      groupTrail([chapter], '1-kalam/3-mukammilat/1-mansubat/1-mafail').map((node) => node.title)
+    ).toEqual(['المكملات المنصوبات']);
+  });
+
+  it('is empty for a page the outline does not hold', () => {
+    expect(titles('9-missing')).toEqual([]);
   });
 });

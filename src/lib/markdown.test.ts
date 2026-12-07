@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { excerpt, opening, readingMinutes, wordCount } from './markdown';
+import { excerpt, opening, questionTotal, readingMinutes, wordCount } from './markdown';
 
 describe('excerpt', () => {
   it('takes the opening paragraph and drops its Markdown', () => {
@@ -57,5 +57,23 @@ describe('readingMinutes', () => {
     ['كلمة '.repeat(1529), 10],
   ])('reads %# in %i minutes', (markdown, minutes) => {
     expect(readingMinutes(markdown)).toBe(minutes);
+  });
+});
+
+describe('questionTotal', () => {
+  const question = '<details>\n<summary>ما هو؟</summary>\n\nجواب.\n\n</details>\n';
+
+  it('counts the questions on a page', () => {
+    expect(questionTotal(`## تدرّب\n\n${question}\n${question}`)).toBe(2);
+  });
+
+  it('counts a question whose tag carries an attribute', () => {
+    expect(questionTotal('<details open>\n<summary>ما هو؟</summary>\n\nجواب.\n\n</details>')).toBe(
+      1
+    );
+  });
+
+  it('counts nothing on a page with no questions', () => {
+    expect(questionTotal('## خلاصة\n\n- بند عن details\n')).toBe(0);
   });
 });

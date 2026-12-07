@@ -1,16 +1,23 @@
 ---
 import { getEntry, render } from 'astro:content';
-import Dock from '../components/Dock.astro';
+import HeroCard from '../components/HeroCard.astro';
 import Icon from '../components/Icon.astro';
 import LessonEnd from '../components/LessonEnd.astro';
-import OutlineTree from '../components/OutlineTree.astro';
-import PageContents from '../components/PageContents.astro';
-import StartLink from '../components/StartLink.astro';
+import LessonMap from '../components/LessonMap.astro';
+import LessonPath from '../components/LessonPath.astro';
 import Book from '../layouts/Book.astro';
+import { blockKind } from '../lib/blocks';
 import { loadBook, type Book as BookData } from '../lib/book';
+import { excerpt, questionTotal } from '../lib/markdown';
 import { allNodes, countLeaves, leaves, neighbours, trail, type OutlineNode } from '../lib/outline';
-import { SITE, lessonCount, lessonPosition, minuteCount } from '../lib/site';
-import { excerpt } from '../lib/markdown';
+import {
+  SITE,
+  lessonCount,
+  lessonPosition,
+  minuteCount,
+  questionCount,
+  sectionCount,
+} from '../lib/site';
 import { articleData, breadcrumbData } from '../lib/structured-data';
 
 export const getStaticPaths = async () => {
@@ -27,8 +34,9 @@ const { book, node } = Astro.props;
 const entry = await getEntry('sections', node.id);
 if (entry === undefined) throw new Error(`${node.id} is missing from the sections collection`);
 const { Content, headings } = await render(entry);
+const body = entry.body ?? '';
 const isPage = node.children.length === 0;
-const hasBody = (entry.body ?? '').trim().length > 0;
+const hasBody = body.trim().length > 0;
 const path = trail(book.outline, node.id);
 const parent = path.at(-2);
 const crumbs = [
@@ -37,25 +45,20 @@ const crumbs = [
 ];
 const description =
   entry.data.description ??
-  excerpt(entry.body ?? '') ??
+  excerpt(body) ??
   `${node.title}: ${lessonCount(countLeaves(node.children))} في النحو العربي.`;
 const lessons = leaves(book.outline);
 const position = lessons.findIndex((lesson) => lesson.id === node.id) + 1;
-const firstLesson = leaves(node.children)[0];
+const partLessons = leaves(node.children);
 const sections = headings.filter((heading) => heading.depth === 2);
+const steps = sections.filter((heading) => blockKind(heading.text) === undefined).length;
+const questions = questionTotal(body);
 const note = book.notes.get(node.id);
-const { next } = neighbours(book.outline, node.id);
-
-type Forward = { href: string; label: string; title: string; rel?: string };
-
-const forward = ((): Forward | undefined => {
-  if (isPage) {
-    if (next === undefined) return undefined;
-    return { href: next.href, label: 'التالي', title: next.title, rel: 'next' };
-  }
-  if (firstLesson === undefined) return undefined;
-  return { href: firstLesson.href, label: 'ابدأ القراءة', title: firstLesson.title };
-})();
+const meta = [
+  ...(note === undefined ? [] : [minuteCount(note.minutes)]),
+  ...(steps === 0 ? [] : [sectionCount(steps)]),
+  ...(questions === 0 ? [] : [questionCount(questions)]),
+].join(' · ');
 ---
 
 <Book
@@ -69,38 +72,43 @@ const forward = ((): Forward | undefined => {
     breadcrumbData(crumbs),
   ]}
   reading={isPage}
+  lesson={isPage ? position : undefined}
 >
   <article data-lesson={isPage ? node.href : undefined}>
     <header class="page-head">
       <p class="eyebrow">
-        {parent !== undefined && <a href={parent.href}>{parent.title}</a>}
+        {parent !== undefined && (
+          <a href={parent.href}>
+            <Icon name="up" />
+            {parent.title}
+          </a>
+        )}
         <span>
           {isPage
             ? lessonPosition(position, lessons.length)
             : lessonCount(countLeaves(node.children))}
         </span>
-        {isPage && note !== undefined && (
-          <span class="minutes">
-            <Icon name="minutes" />
-            {minuteCount(note.minutes)}
-          </span>
-        )}
       </p>
       <h1>{node.title}</h1>
+      {isPage && <p class="meta">{meta}</p>}
     </header>
+    {isPage && sections.length > 0 && <LessonMap headings={sections} />}
     {hasBody && (
       <div class="prose">
         <Content />
       </div>
     )}
-    {firstLesson !== undefined && (
-      <p class="cta">
-        <StartLink href={firstLesson.href} label="ابدأ القراءة" title={firstLesson.title} />
-      </p>
+    {!isPage && (
+      <HeroCard
+        lessons={partLessons}
+        all={lessons}
+        notes={book.notes}
+        doneLabel="أتممت هذه الدروس كلها"
+      />
     )}
     {!isPage && (
       <section class="contents" aria-label="الدروس">
-        <OutlineTree nodes={node.children} lessons={lessons} notes={book.notes} />
+        <LessonPath part={node} lessons={lessons} notes={book.notes} />
       </section>
     )}
   </article>
@@ -109,7 +117,7 @@ const forward = ((): Forward | undefined => {
       <div class="judge" role="group" aria-label="هل أصبت؟">
         <span aria-hidden="true">هل أصبت؟</span>
         <button type="button" value="right" aria-pressed="false">
-          <Icon name="finished" />
+          <Icon name="check" />
           أصبت
         </button>
         <button type="button" value="review" aria-pressed="false">
@@ -127,15 +135,7 @@ const forward = ((): Forward | undefined => {
       notes={book.notes}
     />
   )}
-  {sections.length >= 3 && <PageContents headings={sections} slot="aside" />}
-  <Dock
-    slot="dock"
-    book={book}
-    current={node.id}
-    menu
-    headings={isPage && sections.length >= 3 ? sections : []}
-    forward={forward}
-  />
+  {isPage && sections.length > 0 && <LessonMap headings={sections} aside slot="aside" />}
 </Book>
 
 <script>
@@ -146,7 +146,9 @@ const forward = ((): Forward | undefined => {
 
   const template = document.querySelector<HTMLTemplateElement>('#judge');
   if (template !== null) {
-    for (const question of document.querySelectorAll<HTMLDetailsElement>('.prose details')) {
+    for (const question of document.querySelectorAll<HTMLDetailsElement>(
+      '.prose details:not(.block)'
+    )) {
       question.append(template.content.cloneNode(true));
       const buttons = [...question.querySelectorAll<HTMLButtonElement>('.judge button')];
       for (const button of buttons) {
@@ -165,52 +167,42 @@ const forward = ((): Forward | undefined => {
 
 <style>
   .page-head {
-    margin-block-end: var(--space-8);
-  }
-
-  h1 {
-    margin: 0;
+    margin-block: var(--space-2) var(--space-6);
   }
 
   .eyebrow {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-1) var(--space-3);
+    gap: 0 var(--space-3);
     align-items: center;
-    margin: 0 0 var(--space-1);
-    color: var(--color-ink-muted);
+    min-block-size: var(--target);
+    margin: 0;
+    color: var(--color-ink-soft);
     font-size: var(--text-small);
+    font-weight: 600;
   }
 
   .eyebrow a {
     display: inline-flex;
+    gap: var(--space-1);
     align-items: center;
     min-block-size: var(--target);
-    margin-inline: calc(-1 * var(--space-2));
-    padding-inline: var(--space-2);
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
   }
 
-  .eyebrow span {
-    display: inline-flex;
-    gap: var(--space-1);
-    align-items: center;
-  }
-
-  .cta {
-    display: none;
-    margin-block: var(--space-8) 0;
-  }
-
-  @media (width >= 60rem) {
-    .cta {
-      display: block;
-      max-inline-size: 22rem;
-    }
+  .meta {
+    margin: var(--space-2) 0 0;
+    color: var(--color-ink-soft);
+    font-size: var(--text-small);
+    font-weight: 600;
   }
 
   .contents {
+    margin-block-start: var(--space-6);
+  }
+
+  article > :global(.hero-card) {
     margin-block-start: var(--space-6);
   }
 </style>

@@ -1,5 +1,5 @@
 ---
-import OutlineTree from '../components/OutlineTree.astro';
+import LessonPath from '../components/LessonPath.astro';
 import type { Book } from '../lib/book';
 import { leaves } from '../lib/outline';
 import Base from './Base.astro';
@@ -13,115 +13,88 @@ type Props = {
   structuredData?: readonly object[];
   reading?: boolean;
   sidebar?: boolean;
+  lesson?: number | undefined;
 };
 
 const { book, current, sidebar = true, ...base } = Astro.props;
 const lessons = leaves(book.outline);
+const hasAside = Astro.slots.has('aside');
+const wide = hasAside ? 'lesson' : 'sidebar';
 ---
 
-<Base {...base}>
+<Base {...base} frame={sidebar ? wide : 'book'}>
   <main class="book">
-    <div class:list={['book-layout', { 'has-sidebar': sidebar }]}>
+    <div class:list={['book-layout', { 'has-sidebar': sidebar, 'has-aside': hasAside }]}>
       {sidebar && (
         <nav class="sidebar" aria-label="الفهرس">
-          <OutlineTree nodes={book.outline} lessons={lessons} current={current} compact />
+          {book.outline.map((part) => (
+            <>
+              {part.children.length > 0 && (
+                <a
+                  class="part"
+                  href={part.href}
+                  aria-current={current === part.id ? 'page' : undefined}
+                >
+                  {part.title}
+                </a>
+              )}
+              <LessonPath part={part} lessons={lessons} current={current} compact />
+            </>
+          ))}
         </nav>
       )}
       <div id="content" class="book-main">
         <slot />
       </div>
-      {Astro.slots.has('aside') && (
+      {hasAside && (
         <div class="book-aside">
           <slot name="aside" />
         </div>
       )}
     </div>
   </main>
-  <slot name="dock" />
 </Base>
 
-<script>
-  import { finishedLessons, lastLesson } from '../lib/reading';
-  import { arabicNumber } from '../lib/site';
-
-  const open = (): Storage => localStorage;
-  const stored = finishedLessons(open);
-
-  if (stored !== undefined) {
-    const finished = new Set(stored);
-    const last = lastLesson(open);
-    let lastTitle: string | undefined;
-
-    for (const row of document.querySelectorAll<HTMLAnchorElement>('a.lesson')) {
-      const href = row.getAttribute('href');
-      const state = row.querySelector('.state');
-      if (href === last) lastTitle = row.querySelector('.title')?.textContent ?? undefined;
-      if (href !== null && finished.has(href)) {
-        row.classList.add('done');
-        state?.replaceChildren('أتممته');
-      } else if (href === last) {
-        row.classList.add('here');
-        state?.replaceChildren('وصلت إلى هنا');
-      }
-    }
-
-    let count = 0;
-    for (const segment of document.querySelectorAll<HTMLElement>('.segments [data-lesson]')) {
-      const done = finished.has(segment.dataset['lesson'] ?? '');
-      segment.classList.toggle('done', done);
-      if (done && segment.closest('[data-progress]') !== null) count += 1;
-    }
-
-    const card = document.querySelector<HTMLElement>('[data-progress]');
-    if (card !== null && (count > 0 || lastTitle !== undefined)) {
-      card.querySelector('[data-count]')?.replaceChildren(arabicNumber(count));
-      const here = card.querySelector<HTMLElement>('[data-here]');
-      if (here !== null && lastTitle !== undefined) {
-        here.querySelector('[data-here-title]')?.replaceChildren(lastTitle);
-        here.hidden = false;
-      }
-      card.hidden = false;
-    }
-
-    if (last !== undefined && lastTitle !== undefined) {
-      for (const link of document.querySelectorAll<HTMLAnchorElement>('a[data-continue]')) {
-        link.href = last;
-        link.querySelector('small')?.replaceChildren('تابع القراءة');
-        link.querySelector('b')?.replaceChildren(lastTitle);
-      }
-    }
-  }
-</script>
-
 <style>
-  .sidebar {
-    display: none;
-    font-size: var(--text-small);
-  }
-
   .book-layout {
     display: grid;
-    gap: var(--space-6);
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
     inline-size: 100%;
-    max-inline-size: var(--width-page);
+    max-inline-size: calc(var(--width-frame) + 2 * var(--gutter));
     margin-inline: auto;
-    padding: var(--space-4) var(--space-5) var(--space-12);
+    padding: var(--space-2) var(--gutter) var(--space-12);
   }
 
-  .book-main {
-    min-inline-size: 0;
-    max-inline-size: var(--width-reading);
-  }
-
+  .sidebar,
   .book-aside {
     display: none;
+  }
+
+  .part {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--target);
+    margin-block-start: var(--space-4);
+    color: var(--color-ink);
+    font-size: var(--text-body);
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .part:first-child {
+    margin-block-start: 0;
+  }
+
+  .part[aria-current='page'],
+  .part:active {
+    color: var(--color-action);
   }
 
   @media (width >= 60rem) {
     .book-layout {
       gap: var(--space-16);
-      padding: var(--space-12) var(--space-5) var(--space-16);
+      padding-block: var(--space-8) var(--space-16);
     }
 
     .book-layout.has-sidebar {
@@ -137,13 +110,14 @@ const lessons = leaves(book.outline);
       margin-inline: calc(-1 * var(--space-3));
       padding-inline: var(--space-3);
       overflow-y: auto;
+      font-size: var(--text-small);
       scrollbar-width: thin;
     }
   }
 
   @media (width >= 80rem) {
-    .book-layout.has-sidebar {
-      grid-template-columns: var(--width-nav) minmax(0, var(--width-reading)) var(--width-aside);
+    .book-layout.has-aside {
+      grid-template-columns: var(--width-nav) minmax(0, 1fr) var(--width-aside);
     }
 
     .book-aside {
@@ -151,6 +125,13 @@ const lessons = leaves(book.outline);
       inset-block-start: var(--space-8);
       display: block;
       align-self: start;
+    }
+  }
+
+  @media print {
+    .sidebar,
+    .book-aside {
+      display: none;
     }
   }
 </style>

@@ -5,6 +5,7 @@ import {
   finishedLessons,
   lastLesson,
   rememberLesson,
+  resumeLesson,
   setFinished,
 } from './reading';
 
@@ -137,5 +138,51 @@ describe('setFinished', () => {
     finishedLessons(() => storage);
     const keys = new Set(Array.from({ length: storage.length }, (_, index) => storage.key(index)));
     expect(keys).toEqual(new Set([FINISHED_KEY, LESSON_KEY]));
+  });
+});
+
+describe('resumeLesson', () => {
+  const lessons = ['/a/', '/b/', '/c/'];
+
+  it('starts at the first lesson when nothing is stored', () => {
+    expect(resumeLesson(lessons, undefined, [])).toEqual({ state: 'start', href: '/a/' });
+  });
+
+  it('continues the last lesson opened while it is unfinished', () => {
+    expect(resumeLesson(lessons, '/b/', ['/a/'])).toEqual({ state: 'continue', href: '/b/' });
+  });
+
+  it('offers the first unfinished lesson after a finished last lesson', () => {
+    expect(resumeLesson(lessons, '/a/', ['/a/'])).toEqual({ state: 'next', href: '/b/' });
+  });
+
+  it('goes back to an earlier unfinished lesson when none is left after the last', () => {
+    expect(resumeLesson(lessons, '/c/', ['/b/', '/c/'])).toEqual({ state: 'next', href: '/a/' });
+  });
+
+  it('offers a review from the start when every lesson is finished', () => {
+    expect(resumeLesson(lessons, '/c/', ['/c/', '/a/', '/b/'])).toEqual({
+      state: 'done',
+      href: '/a/',
+    });
+  });
+
+  it('ignores finished paths it does not know', () => {
+    expect(resumeLesson(lessons, undefined, ['/x/', '/y/', '/z/'])).toEqual({
+      state: 'start',
+      href: '/a/',
+    });
+  });
+
+  it('starts at the first lesson when the last one opened is elsewhere', () => {
+    expect(resumeLesson(lessons, '/x/', [])).toEqual({ state: 'start', href: '/a/' });
+  });
+
+  it('offers the first unfinished lesson when the last one opened is elsewhere', () => {
+    expect(resumeLesson(lessons, '/x/', ['/a/'])).toEqual({ state: 'next', href: '/b/' });
+  });
+
+  it('has nothing to offer in a book with no lessons', () => {
+    expect(resumeLesson([], '/a/', ['/a/'])).toBeUndefined();
   });
 });

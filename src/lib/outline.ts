@@ -100,6 +100,9 @@ export const trail = (nodes: readonly OutlineNode[], id: string): OutlineNode[] 
   return [];
 };
 
+export const groupTrail = (nodes: readonly OutlineNode[], id: string): OutlineNode[] =>
+  trail(nodes, id).slice(1, -1);
+
 export const neighbours = (nodes: readonly OutlineNode[], id: string): Neighbours => {
   const reading = leaves(nodes);
   const index = reading.findIndex((node) => node.id === id);

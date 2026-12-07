@@ -1,0 +1,141 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { blockKind } from '../lib/blocks';
+import { arabicNumber } from '../lib/site';
+import Icon from './Icon.astro';
+
+type Props = {
+  headings: readonly MarkdownHeading[];
+  aside?: boolean | undefined;
+};
+
+const { headings, aside = false } = Astro.props;
+
+let step = 0;
+const rows = headings.map((heading) => {
+  const kind = blockKind(heading.text);
+  if (kind === undefined) step += 1;
+  return { heading, kind, number: arabicNumber(step) };
+});
+const Frame = aside ? 'div' : 'details';
+const Title = aside ? 'p' : 'summary';
+---
+
+<Frame class:list={['lesson-map', { aside }]}>
+  <Title class="title">في هذا الدرس</Title>
+  <nav aria-label="أقسام الدرس">
+    <ol>
+      {rows.map(({ heading, kind, number }) => (
+        <li>
+          <a href={`#${heading.slug}`}>
+            <span class="chip">{kind === undefined ? number : <Icon name={kind} />}</span>
+            {heading.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+</Frame>
+
+<style>
+  .lesson-map {
+    margin-block-end: var(--space-6);
+    border-block: 1px solid var(--color-line);
+  }
+
+  .title {
+    font-weight: 700;
+  }
+
+  summary {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: 48px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '';
+    flex: none;
+    inline-size: min(1.25rem, 28px);
+    block-size: min(1.25rem, 28px);
+    background: var(--color-ink-soft);
+    mask: var(--icon-chevron-down) center / contain no-repeat;
+    transition: rotate var(--motion-reveal) var(--ease);
+  }
+
+  [open] > summary::after {
+    rotate: 180deg;
+  }
+
+  ol {
+    margin: 0;
+    padding: 0 0 var(--space-2);
+    list-style: none;
+  }
+
+  a {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    min-block-size: var(--target);
+    padding-block: var(--space-1);
+    color: var(--color-ink);
+    font-weight: 600;
+    line-height: var(--leading-tight);
+    text-decoration: none;
+  }
+
+  a:active {
+    color: var(--color-action);
+  }
+
+  .chip {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: clamp(28px, 1.65rem, 44px);
+    block-size: clamp(28px, 1.65rem, 44px);
+    border-radius: 50%;
+    background: var(--color-sunk);
+    color: var(--color-ink-soft);
+    font-size: var(--text-caption);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .aside {
+    margin: 0;
+    border: 0;
+    font-size: var(--text-small);
+  }
+
+  .aside .title {
+    margin: 0 0 var(--space-2);
+  }
+
+  @media (width >= 80rem) {
+    details.lesson-map {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    summary::after {
+      transition: none;
+    }
+  }
+
+  @media print {
+    .lesson-map {
+      display: none;
+    }
+  }
+</style>

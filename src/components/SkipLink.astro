@@ -12,21 +12,22 @@
     align-items: center;
     min-block-size: var(--target);
     padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius-small);
-    background: var(--color-accent-fill);
-    color: var(--color-on-accent);
+    border-radius: var(--radius-full);
+    background: var(--color-action-fill);
+    color: var(--color-on-action);
     font-weight: 700;
     text-decoration: none;
     transform: translateY(-200%);
   }
 
-  .skip-link:hover {
-    background: var(--color-accent-fill-pressed);
-    color: var(--color-on-accent);
+  .skip-link:hover,
+  .skip-link:active {
+    background: var(--color-action-fill-pressed);
   }
 
-  .skip-link:active {
-    transform: translateY(1px);
+  .skip-link:focus-visible {
+    outline-color: var(--color-on-action);
+    outline-offset: -5px;
   }
 
   .skip-link:focus-visible:not(:active) {

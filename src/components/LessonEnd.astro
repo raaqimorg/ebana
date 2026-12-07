@@ -18,10 +18,10 @@ const note = next === undefined ? undefined : notes.get(next.id);
 <nav class="lesson-end" aria-label="نهاية الدرس">
   <div class="finish" data-finish={lesson.href} hidden>
     <span class="seal" aria-hidden="true">
-      <Icon name="finished" />
+      <Icon name="check" />
     </span>
     <button type="button" aria-pressed="false">
-      <Icon name="finish" />
+      <Icon name="check" />
       أتممت الدرس
     </button>
   </div>
@@ -72,6 +72,9 @@ const note = next === undefined ? undefined : notes.get(next.id);
       button.setAttribute('aria-pressed', String(done));
       segment?.classList.toggle('done', done);
     };
+    for (const item of document.querySelectorAll<HTMLElement>('.lesson-end .segments span')) {
+      item.classList.toggle('done', stored.includes(item.dataset['lesson'] ?? ''));
+    }
     paint(stored.includes(lesson), false);
     block.hidden = false;
     button.addEventListener('click', () => {
@@ -114,7 +117,6 @@ const note = next === undefined ? undefined : notes.get(next.id);
   .seal :global(.icon) {
     inline-size: 32px;
     block-size: 32px;
-    stroke-width: 2.5;
   }
 
   .finish.done .seal {

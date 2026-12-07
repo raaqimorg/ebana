@@ -1,17 +1,14 @@
 ---
-import Dock from '../components/Dock.astro';
-import OutlineTree from '../components/OutlineTree.astro';
-import ProgressCard from '../components/ProgressCard.astro';
-import StartLink from '../components/StartLink.astro';
+import HeroCard from '../components/HeroCard.astro';
+import LessonPath from '../components/LessonPath.astro';
 import Book from '../layouts/Book.astro';
 import { loadBook } from '../lib/book';
-import { leaves } from '../lib/outline';
+import { countLeaves, leaves } from '../lib/outline';
 import { lessonCount } from '../lib/site';
 import { siteData } from '../lib/structured-data';
 
 const book = await loadBook();
 const lessons = leaves(book.outline);
-const firstLesson = lessons[0];
 const firstPart = book.outline[0];
 const lastPart = book.outline.at(-1);
 const span =
@@ -29,84 +26,66 @@ const description = `تعلّم النحو العربي ${span}`;
 >
   <header class="page-head">
     <h1>تعلّم النحو العربي</h1>
-    <p class="count">{span}</p>
-    {firstLesson !== undefined && (
-      <p class="cta">
-        <StartLink
-          href={firstLesson.href}
-          label="ابدأ القراءة"
-          title={firstLesson.title}
-          continues
-        />
-      </p>
-    )}
+    <p>{span}</p>
   </header>
-  <ProgressCard lessons={lessons} />
+  <HeroCard
+    lessons={lessons}
+    all={lessons}
+    notes={book.notes}
+    doneLabel="أتممت الدروس كلها"
+    progress
+    tall
+  />
   {book.outline.map((part) => (
     <section
       class="part"
+      data-part
       aria-labelledby={part.children.length > 0 ? `part-${part.id}` : undefined}
       aria-label={part.children.length > 0 ? undefined : part.title}
     >
       {part.children.length > 0 && (
-        <h2 id={`part-${part.id}`}>
-          <a href={part.href}>{part.title}</a>
-        </h2>
+        <div class="part-head">
+          <h2 id={`part-${part.id}`}>
+            <a href={part.href}>{part.title}</a>
+          </h2>
+          <span data-count>{lessonCount(countLeaves([part]))}</span>
+        </div>
       )}
-      <OutlineTree nodes={part.children.length > 0 ? part.children : [part]} lessons={lessons} />
+      <LessonPath part={part} lessons={lessons} notes={book.notes} anchors />
     </section>
   ))}
-  <Dock
-    slot="dock"
-    book={book}
-    menu={false}
-    headings={[]}
-    forward={
-      firstLesson === undefined
-        ? undefined
-        : {
-            href: firstLesson.href,
-            label: 'ابدأ القراءة',
-            title: firstLesson.title,
-            continues: true,
-          }
-    }
-  />
 </Book>
 
 <style>
   .page-head {
-    padding-block: var(--space-6) 0;
+    margin-block: var(--space-4) var(--space-6);
   }
 
-  .count {
-    margin: var(--space-2) 0 0;
-    color: var(--color-ink-muted);
-  }
-
-  .cta {
-    display: none;
-    margin: var(--space-6) 0 0;
-  }
-
-  @media (width >= 60rem) {
-    .cta {
-      display: block;
-      max-inline-size: 22rem;
-    }
+  .page-head p {
+    margin: var(--space-1) 0 0;
+    color: var(--color-ink-soft);
+    font-size: var(--text-small);
   }
 
   .part {
-    margin-block-start: var(--space-10);
+    margin-block-start: var(--space-8);
   }
 
-  .part h2 {
+  .part-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    align-items: baseline;
+    justify-content: space-between;
     margin-block-end: var(--space-1);
-    font-size: var(--text-title-3);
-    font-weight: 700;
   }
 
-  .part h2 a {
+  .part-head h2 {
+    font-size: var(--text-title-2);
+    font-weight: 800;
+  }
+
+  .part-head a {
     display: inline-flex;
     align-items: center;
     min-block-size: var(--target);
@@ -114,8 +93,13 @@ const description = `تعلّم النحو العربي ${span}`;
     text-decoration: none;
   }
 
-  .part h2 a:hover,
-  .part h2 a:active {
-    color: var(--color-accent-strong);
+  .part-head a:active {
+    color: var(--color-action);
+  }
+
+  .part-head span {
+    color: var(--color-ink-soft);
+    font-size: var(--text-small);
+    font-weight: 600;
   }
 </style>

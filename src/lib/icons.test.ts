@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { Check, ChevronDown, ChevronLeft } from 'lucide';
+import { Check, ChevronDown } from 'lucide';
 import { describe, expect, it } from 'vitest';
 import { ICONS, iconElement } from './icons';
 
@@ -9,11 +9,25 @@ describe('ICONS', () => {
   it.each(Object.entries(ICONS))('draws %s with at least one shape', (_, icon) => {
     expect(icon.length).toBeGreaterThan(0);
   });
+
+  it('holds the nine icons the site uses', () => {
+    expect(Object.keys(ICONS)).toEqual([
+      'forward',
+      'back',
+      'up',
+      'index',
+      'check',
+      'review',
+      'recap',
+      'practice',
+      'sources',
+    ]);
+  });
 });
 
 describe('iconElement', () => {
   it('prints an icon as an svg element', () => {
-    const element = iconElement('finished');
+    const element = iconElement('check');
     expect(element).toMatchObject({ type: 'element', tagName: 'svg' });
     expect(element.children).toEqual([
       expect.objectContaining({ tagName: 'path', properties: { d: 'M20 6 9 17l-5-5' } }),
@@ -27,7 +41,6 @@ describe('the icons in the stylesheet', () => {
   it.each([
     ['check', Check],
     ['chevron down', ChevronDown],
-    ['chevron left', ChevronLeft],
   ])('draws the %s as Lucide does', (_, icon) => {
     const path = pathOf(icon);
     expect(typeof path).toBe('string');
@@ -37,6 +50,5 @@ describe('the icons in the stylesheet', () => {
   it('holds the paths it should', () => {
     expect(pathOf(Check)).toBe('M20 6 9 17l-5-5');
     expect(pathOf(ChevronDown)).toBe('m6 9 6 6 6-6');
-    expect(pathOf(ChevronLeft)).toBe('m15 18-6-6 6-6');
   });
 });

@@ -1,0 +1,319 @@
+---
+import type { Note } from '../lib/book';
+import { groupTrail, leaves, type OutlineNode } from '../lib/outline';
+import { arabicNumber, lessonPosition, minuteCount } from '../lib/site';
+
+type Props = {
+  part: OutlineNode;
+  lessons: readonly OutlineNode[];
+  notes?: ReadonlyMap<string, Note> | undefined;
+  current?: string | undefined;
+  compact?: boolean | undefined;
+  anchors?: boolean | undefined;
+};
+
+const { part, lessons, notes, current, compact = false, anchors = false } = Astro.props;
+
+let before = '';
+const rows = leaves([part]).map((lesson) => {
+  const groups = groupTrail([part], lesson.id);
+  const key = groups.map((group) => group.id).join(' ');
+  const changed = key !== before;
+  before = key;
+  const note = notes?.get(lesson.id);
+  const number = lessons.findIndex((item) => item.id === lesson.id) + 1;
+  const position = lessonPosition(number, lessons.length);
+  const minutes = note === undefined ? undefined : minuteCount(note.minutes);
+  return {
+    lesson,
+    number,
+    minutes,
+    meta: minutes === undefined ? position : `${position} · ${minutes}`,
+    label: changed ? groups : [],
+    apart: changed && groups.length === 0,
+  };
+});
+---
+
+<ol class:list={['lesson-path', { compact }]}>
+  {rows.map(({ lesson, number, minutes, meta, label, apart }) => (
+    <>
+      {label.length > 0 && (
+        <li class="group">
+          {label.map((group, index) => (
+            <>
+              {index > 0 && <span aria-hidden="true">·</span>}
+              <a href={group.href} aria-current={current === group.id ? 'page' : undefined}>
+                {group.title}
+              </a>
+            </>
+          ))}
+        </li>
+      )}
+      <li class:list={{ apart }} id={anchors ? `lesson-${String(number)}` : undefined}>
+        <a
+          class="lesson"
+          href={lesson.href}
+          aria-current={current === lesson.id ? 'page' : undefined}
+          data-meta={compact ? undefined : meta}
+        >
+          <span class="stop">{arabicNumber(number)}</span>
+          <span class="title">{lesson.title}</span>
+          {minutes !== undefined && <span class="minutes">{minutes}</span>}
+          <span class="state" />
+        </a>
+      </li>
+    </>
+  ))}
+</ol>
+
+<script>
+  import { finishedLessons, lastLesson } from '../lib/reading';
+  import { arabicNumber } from '../lib/site';
+
+  const open = (): Storage => localStorage;
+  const stored = finishedLessons(open);
+
+  if (stored !== undefined) {
+    const finished = new Set(stored);
+    const last = lastLesson(open);
+
+    for (const path of document.querySelectorAll('.lesson-path')) {
+      const rows = path.querySelectorAll<HTMLAnchorElement>('a.lesson');
+      let done = 0;
+      for (const row of rows) {
+        const href = row.getAttribute('href');
+        if (href !== null && finished.has(href)) {
+          done += 1;
+          row.classList.add('done');
+          row.querySelector('.state')?.replaceChildren('أتممته');
+        } else if (href === last) {
+          row.classList.add('here');
+          row.querySelector('.state')?.replaceChildren('أنت هنا');
+        }
+      }
+      if (done > 0) {
+        path
+          .closest('[data-part]')
+          ?.querySelector('[data-count]')
+          ?.replaceChildren(`${arabicNumber(done)} من ${arabicNumber(rows.length)}`);
+      }
+    }
+  }
+</script>
+
+<style>
+  .lesson-path {
+    --stop: clamp(40px, 2.35rem, 56px);
+
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    container: path / inline-size;
+  }
+
+  .lesson-path.compact {
+    --stop: clamp(32px, 1.9rem, 44px);
+  }
+
+  .lesson-path::before {
+    content: '';
+    position: absolute;
+    inset-block: var(--space-5);
+    inset-inline-start: calc(var(--stop) / 2 - 1px);
+    inline-size: 2px;
+    background: var(--color-line);
+  }
+
+  li {
+    position: relative;
+  }
+
+  .apart {
+    margin-block-start: var(--space-3);
+  }
+
+  .group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-2);
+    align-items: center;
+    min-block-size: var(--target);
+    color: var(--color-ink-soft);
+    font-size: var(--text-small);
+    font-weight: 700;
+  }
+
+  .group > * {
+    background: var(--color-page);
+  }
+
+  .group a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .group a:active {
+    color: var(--color-action);
+  }
+
+  .lesson {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    grid-template-columns: var(--stop) minmax(0, 1fr) auto;
+    gap: 0 var(--space-3);
+    align-items: center;
+    min-block-size: 60px;
+    padding-block: var(--space-2);
+    border-radius: var(--radius);
+    color: var(--color-ink);
+    line-height: var(--leading-tight);
+    text-decoration: none;
+  }
+
+  .compact .lesson {
+    min-block-size: 48px;
+    padding-block: var(--space-1);
+  }
+
+  li:target {
+    scroll-margin-block: 96px;
+  }
+
+  .stop {
+    display: grid;
+    grid-row: 1 / -1;
+    place-items: center;
+    inline-size: var(--stop);
+    block-size: var(--stop);
+    border: 2px solid var(--color-edge);
+    border-radius: 50%;
+    background: var(--color-page);
+    color: var(--color-ink-soft);
+    font-size: var(--text-body);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    transition: scale var(--motion-press) var(--ease);
+  }
+
+  .compact .stop {
+    font-size: var(--text-small);
+  }
+
+  .title {
+    grid-column: 2;
+    font-weight: 600;
+  }
+
+  .minutes {
+    grid-row: 1 / -1;
+    grid-column: 3;
+    color: var(--color-ink-soft);
+    font-size: var(--text-caption);
+    font-weight: 600;
+    line-height: var(--leading-caption);
+  }
+
+  .state {
+    grid-row: 2;
+    grid-column: 2;
+    font-size: var(--text-caption);
+    font-weight: 600;
+    line-height: var(--leading-caption);
+  }
+
+  .state:empty {
+    display: none;
+  }
+
+  .lesson:active .stop {
+    scale: 0.94;
+  }
+
+  .lesson:active .title {
+    color: var(--color-action);
+  }
+
+  .lesson.here .stop,
+  li:target .stop {
+    border-color: var(--color-action);
+    box-shadow: 0 0 0 4px var(--color-action-soft);
+    color: var(--color-action);
+  }
+
+  .lesson.here .state {
+    color: var(--color-action);
+  }
+
+  .lesson.done .stop {
+    border-color: var(--color-action-fill);
+    background: var(--color-action-fill);
+    color: var(--color-on-action);
+  }
+
+  .lesson.done .minutes {
+    display: none;
+  }
+
+  .lesson.done .state {
+    grid-row: 1 / -1;
+    grid-column: 3;
+    inline-size: min(1.25rem, 28px);
+    block-size: min(1.25rem, 28px);
+    overflow: hidden;
+    background: var(--color-action);
+    color: transparent;
+    mask: var(--icon-check) center / contain no-repeat;
+  }
+
+  .lesson[aria-current='page'] .title {
+    color: var(--color-action);
+    font-weight: 700;
+  }
+
+  .lesson[aria-current='page']:not(.done) .stop {
+    border-color: var(--color-action);
+    color: var(--color-action);
+  }
+
+  @container path (width < 18rem) {
+    .lesson {
+      grid-template-rows: auto auto auto;
+      align-content: center;
+    }
+
+    .minutes {
+      grid-row: 2;
+      grid-column: 2;
+    }
+
+    .state {
+      grid-row: 3;
+    }
+
+    .lesson.done .state {
+      grid-row: 2;
+      grid-column: 2;
+    }
+  }
+
+  @media (prefers-contrast: more) {
+    .lesson.done .stop {
+      border-color: var(--color-ink);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stop {
+      transition: none;
+    }
+
+    .lesson:active .stop {
+      scale: none;
+    }
+  }
+</style>

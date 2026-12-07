@@ -1,50 +1,78 @@
 ---
 import { SITE } from '../lib/site';
 import Emblem from './Emblem.astro';
+import Icon from './Icon.astro';
+
+type Props = { lesson?: number | undefined };
+
+const { lesson } = Astro.props;
+const isBook = Astro.url.pathname === '/';
 ---
 
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>
+    <a class="brand" href="/" aria-current={isBook ? 'page' : undefined}>
       <Emblem size={28} />
       {SITE.name}
     </a>
+    {!isBook && (
+      <a class="index" href={lesson === undefined ? '/' : `/#lesson-${String(lesson)}`}>
+        <Icon name="index" />
+        الفهرس
+      </a>
+    )}
   </div>
 </header>
 
 <style>
   .site-header-inner {
     display: flex;
-    gap: var(--space-4);
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
     align-items: center;
     justify-content: space-between;
-    max-inline-size: var(--width-page);
+    min-block-size: 56px;
+    max-inline-size: calc(var(--width-frame) + 2 * var(--gutter));
     margin-inline: auto;
-    padding: calc(var(--strip-size) + var(--space-2)) var(--space-5) var(--space-2);
+    padding: var(--strip-size) var(--gutter) 0;
   }
 
-  .brand {
+  a {
     display: inline-flex;
     gap: var(--space-2);
     align-items: center;
     min-block-size: var(--target);
-    padding-inline-end: var(--space-2);
-    border-radius: var(--radius-small);
-    color: var(--color-ink);
-    font-size: var(--text-brand);
-    font-weight: 700;
     text-decoration: none;
   }
 
-  .brand:hover {
-    color: var(--color-accent-strong);
+  .brand {
+    color: var(--color-ink);
+    font-size: var(--text-title-3);
+    font-weight: 800;
+    line-height: var(--leading-tight);
   }
 
   .brand:active {
-    color: var(--color-accent-strong);
+    color: var(--color-action);
   }
 
   .brand :global(.emblem) {
     flex: none;
+  }
+
+  .index {
+    font-weight: 700;
+  }
+
+  @media (width >= 60rem) {
+    :global(body:is([data-frame='sidebar'], [data-frame='lesson'])) .index {
+      display: none;
+    }
+  }
+
+  @media print {
+    .index {
+      display: none;
+    }
   }
 </style>

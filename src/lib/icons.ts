@@ -3,34 +3,24 @@ import {
   ArrowRight,
   Bookmark,
   Check,
-  CircleCheck,
-  Clock,
+  ChevronRight,
   Library,
   List,
-  ListTree,
-  MapPin,
   PencilLine,
   RotateCcw,
-  ScanText,
-  X,
 } from 'lucide';
 import type { HastContent } from 'satteri';
 
 export const ICONS = {
-  outline: ListTree,
-  sections: List,
   forward: ArrowLeft,
   back: ArrowRight,
-  finished: Check,
-  finish: CircleCheck,
+  up: ChevronRight,
+  index: List,
+  check: Check,
+  review: RotateCcw,
   recap: Bookmark,
   practice: PencilLine,
   sources: Library,
-  worked: ScanText,
-  minutes: Clock,
-  here: MapPin,
-  close: X,
-  review: RotateCcw,
 } as const;
 
 export type IconName = keyof typeof ICONS;
