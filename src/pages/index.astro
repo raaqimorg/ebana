@@ -4,6 +4,7 @@ import StartLink from '../components/StartLink.astro';
 import Book from '../layouts/Book.astro';
 import { loadBook } from '../lib/book';
 import { leaves } from '../lib/outline';
+import { LESSON_KEY } from '../lib/reading';
 import { lessonCount } from '../lib/site';
 import { siteData } from '../lib/structured-data';
 
@@ -26,20 +27,28 @@ const description = `تعلّم النحو العربي ${span}`;
   </header>
   {firstLesson !== undefined && (
     <p class="cta">
-      <StartLink href={firstLesson.href}>ابدأ القراءة</StartLink>
+      <StartLink href={firstLesson.href} label="ابدأ القراءة" title={firstLesson.title} />
     </p>
   )}
   <section class="contents" aria-labelledby="contents-title">
     <h2 id="contents-title">المحتويات</h2>
-    {book.outline.map((part) => (
-      <div class="part">
-        <h3>
-          <a href={part.href}>{part.title}</a>
-        </h3>
-        <OutlineTree nodes={part.children} />
-      </div>
-    ))}
+    <OutlineTree nodes={book.outline} lessons={lessons} />
   </section>
+  <script is:inline define:vars={{ key: LESSON_KEY }}>
+    try {
+      const lesson = localStorage.getItem(key);
+      const row = [...document.querySelectorAll('.contents a')].find(
+        (link) => lesson !== null && link.getAttribute('href') === lesson
+      );
+      const start = document.querySelector('.cta .start');
+      const title = row?.querySelector('.title')?.textContent;
+      if (row !== undefined && start !== null && title !== undefined) {
+        start.href = row.href;
+        start.querySelector('.label')?.replaceChildren('تابع القراءة');
+        start.querySelector('.title')?.replaceChildren(title);
+      }
+    } catch {}
+  </script>
 </Book>
 
 <style>
@@ -69,23 +78,5 @@ const description = `تعلّم النحو العربي ${span}`;
   .contents h2 {
     margin: 0 0 var(--space-6);
     font-size: var(--text-title-3);
-  }
-
-  .part + .part {
-    margin-block-start: var(--space-8);
-  }
-
-  .part h3 {
-    margin: 0 0 var(--space-2);
-    font-size: var(--text-body);
-  }
-
-  .part h3 a {
-    color: var(--color-ink);
-    text-decoration: none;
-  }
-
-  .part h3 a:hover {
-    color: var(--color-accent-strong);
   }
 </style>

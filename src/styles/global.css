@@ -19,10 +19,10 @@
 
   --color-page: light-dark(#ffffff, #0b0c0f);
   --color-surface: light-dark(#f6f7f9, #131419);
-  --color-panel: light-dark(#eceef2, #1c1e24);
+  --color-panel: light-dark(#ffffff, #1c1e24);
   --color-ink: light-dark(#0b0c0f, #f3f4f6);
   --color-ink-muted: light-dark(#5a5f6b, #9ba0ab);
-  --color-line: light-dark(#e3e5ea, #24262d);
+  --color-line: light-dark(#e3e5ea, #2a2d35);
   --color-line-strong: light-dark(#c6c9d1, #393c46);
   --color-accent: light-dark(#be185d, #f472b6);
   --color-accent-strong: light-dark(#9d174d, #f9a8d4);
@@ -40,6 +40,7 @@
   --text-title-1: clamp(2rem, 5vw, 2.75rem);
 
   --leading-tight: 1.4;
+  --leading-ui: 1.6;
   --leading-reading: 2;
 
   --space-1: 0.25rem;
@@ -61,8 +62,10 @@
   --target: 2.25rem;
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.14);
+  --dock-space: calc(3rem + var(--space-6) + 2px + env(safe-area-inset-bottom, 0px));
 
-  --width-reading: 44rem;
+  --width-reading: 40rem;
   --width-nav: 16rem;
   --width-page: 84rem;
   --width-aside: 12rem;
@@ -92,7 +95,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-block: calc(var(--target) + var(--space-8)) var(--space-8);
+  scroll-padding-block: var(--space-6) var(--dock-space);
 }
 
 body {
@@ -104,7 +107,7 @@ body {
   color: var(--color-ink);
   font-family: var(--font-ui);
   font-size: var(--text-body);
-  line-height: var(--leading-reading);
+  line-height: var(--leading-ui);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -158,6 +161,7 @@ a:hover {
 .prose {
   font-family: var(--font-content);
   font-size: var(--text-reading);
+  line-height: var(--leading-reading);
 }
 
 .prose h2,
@@ -217,14 +221,24 @@ a:hover {
   margin-block-end: 0;
 }
 
-.prose table {
-  display: block;
-  inline-size: max-content;
-  max-inline-size: 100%;
+.table-frame {
   margin-block-end: var(--space-6);
   overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+@media (width < 60rem) {
+  .table-frame {
+    margin-inline: calc(-1 * var(--space-5));
+    padding-inline: var(--space-5);
+  }
+}
+
+.prose table {
+  inline-size: 100%;
   border-collapse: collapse;
   font-size: var(--text-body);
+  line-height: var(--leading-ui);
 }
 
 .prose th,
@@ -236,7 +250,27 @@ a:hover {
 
 .prose th {
   border-block-end-color: var(--color-line-strong);
+  color: var(--color-ink-muted);
+  font-size: var(--text-small);
   font-weight: 600;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.prose td {
+  vertical-align: top;
+}
+
+.prose td.short {
+  white-space: nowrap;
+}
+
+.prose :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+.prose :is(th, td):last-child {
+  padding-inline-end: 0;
 }
 
 .prose h2[id="خلاصة"] {
@@ -268,7 +302,7 @@ a:hover {
   color: var(--color-ink-muted);
   font-family: var(--font-ui);
   font-size: var(--text-small);
-  line-height: 1.8;
+  line-height: var(--leading-ui);
 }
 
 .prose h2[id="المصادر"] + ul li::marker {

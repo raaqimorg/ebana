@@ -1,6 +1,6 @@
 ---
 import { getEntry, render } from 'astro:content';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Dock from '../components/Dock.astro';
 import Neighbours from '../components/Neighbours.astro';
 import OutlineTree from '../components/OutlineTree.astro';
 import PageContents from '../components/PageContents.astro';
@@ -8,7 +8,7 @@ import StartLink from '../components/StartLink.astro';
 import Book from '../layouts/Book.astro';
 import { loadBook, type Book as BookData } from '../lib/book';
 import { allNodes, countLeaves, leaves, neighbours, trail, type OutlineNode } from '../lib/outline';
-import { SITE, lessonPosition, pageCount } from '../lib/site';
+import { SITE, lessonCount, lessonPosition } from '../lib/site';
 import { excerpt } from '../lib/markdown';
 import { articleData, breadcrumbData } from '../lib/structured-data';
 
@@ -29,6 +29,7 @@ const { Content, headings } = await render(entry);
 const isPage = node.children.length === 0;
 const hasBody = (entry.body ?? '').trim().length > 0;
 const path = trail(book.outline, node.id);
+const parent = path.at(-2);
 const crumbs = [
   { title: SITE.name, href: '/' },
   ...path.map(({ title, href }) => ({ title, href })),
@@ -36,7 +37,7 @@ const crumbs = [
 const description =
   entry.data.description ??
   excerpt(entry.body ?? '') ??
-  `${node.title}: ${pageCount(countLeaves(node.children))} في النحو العربي.`;
+  `${node.title}: ${lessonCount(countLeaves(node.children))} في النحو العربي.`;
 const lessons = leaves(book.outline);
 const position = lessons.findIndex((lesson) => lesson.id === node.id) + 1;
 const firstLesson = leaves(node.children)[0];
@@ -54,12 +55,17 @@ const sections = headings.filter((heading) => heading.depth === 2);
     breadcrumbData(crumbs),
   ]}
 >
-  <Breadcrumbs crumbs={crumbs} />
-  <article>
+  <article data-lesson={isPage ? node.href : undefined}>
     <header class="page-head">
-      {isPage && <p class="eyebrow">{lessonPosition(position, lessons.length)}</p>}
+      <p class="eyebrow">
+        {parent !== undefined && <a href={parent.href}>{parent.title}</a>}
+        <span>
+          {isPage
+            ? lessonPosition(position, lessons.length)
+            : lessonCount(countLeaves(node.children))}
+        </span>
+      </p>
       <h1>{node.title}</h1>
-      {!isPage && <p class="count">{pageCount(countLeaves(node.children))}</p>}
     </header>
     {hasBody && (
       <div class="prose">
@@ -68,19 +74,35 @@ const sections = headings.filter((heading) => heading.depth === 2);
     )}
     {firstLesson !== undefined && (
       <p class="cta">
-        <StartLink href={firstLesson.href}>ابدأ القراءة</StartLink>
+        <StartLink href={firstLesson.href} label="ابدأ القراءة" title={firstLesson.title} />
       </p>
     )}
     {!isPage && (
       <section class="contents" aria-labelledby="contents-title">
         <h2 id="contents-title">المحتويات</h2>
-        <OutlineTree nodes={node.children} />
+        <OutlineTree nodes={node.children} lessons={lessons} />
       </section>
     )}
   </article>
-  {isPage && <Neighbours {...neighbours(book.outline, node.id)} />}
+  {isPage && (
+    <Neighbours {...neighbours(book.outline, node.id)} position={position} total={lessons.length} />
+  )}
   {sections.length >= 3 && <PageContents headings={sections} slot="aside" />}
+  <Dock
+    slot="dock"
+    book={book}
+    current={node.id}
+    headings={isPage && sections.length >= 3 ? sections : []}
+    {...neighbours(book.outline, node.id)}
+  />
 </Book>
+
+<script>
+  import { rememberLesson } from '../lib/reading';
+
+  const lesson = document.querySelector<HTMLElement>('[data-lesson]')?.dataset['lesson'];
+  if (typeof lesson === 'string') rememberLesson(() => localStorage, lesson);
+</script>
 
 <style>
   .page-head {
@@ -92,15 +114,25 @@ const sections = headings.filter((heading) => heading.depth === 2);
   }
 
   .eyebrow {
-    margin: 0 0 var(--space-2);
-    color: var(--color-accent-strong);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0 0 var(--space-1);
+    color: var(--color-ink-muted);
     font-size: var(--text-small);
-    font-weight: 600;
   }
 
-  .count {
-    margin: 0;
-    color: var(--color-ink-muted);
+  .eyebrow a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .eyebrow a + span::before {
+    content: '·';
+    margin-inline: var(--space-2);
   }
 
   .cta {

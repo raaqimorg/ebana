@@ -79,3 +79,5 @@ Use the Markdown the reading style covers: `##` and `###` headings, paragraphs, 
 
 </details>
 ```
+
+A table wider than the screen scrolls sideways, and the site keeps a cell of 16 characters or fewer on one line.

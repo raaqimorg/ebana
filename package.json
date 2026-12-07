@@ -29,6 +29,7 @@
     "ci": "astro sync && bun run format:check && bun run lint && bun run check && bun run test && bun run test:scripts && bun run build"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.4.10",
     "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
     "astro": "^7.2.2"
   },
@@ -41,6 +42,7 @@
     "oxlint-tsgolint": "7.0.2009",
     "prettier": "3.10.2",
     "prettier-plugin-astro": "1.1.2",
+    "satteri": "^0.11.6",
     "typescript": "6.0.3",
     "vitest": "^5.1.2"
   },

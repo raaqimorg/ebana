@@ -9,13 +9,13 @@
 
 [sibawayh.raaqim.org](https://sibawayh.raaqim.org) is a study site for Arabic grammar. It takes its outline from النحو الصغير by سليمان العيوني, a short book of Arabic grammar. Like most grammar books, the book is a tree: parts hold chapters, and chapters hold sections. The site shows that shape, so a student always sees where a topic sits in the whole.
 
-The book is the map, not the subject. Each page explains its topic beyond the book, with examples and a worked إعراب, and every fact on it is confirmed by two independent sources, which the page lists. It has no accounts and no tracking, and it makes no third-party request.
+The book is the map, not the subject. Each page explains its topic beyond the book, with examples and a worked إعراب, and every fact on it is confirmed by two independent sources, which the page lists. It has no accounts and no tracking, and it makes no third-party request. It keeps one value in your browser's local storage, the last lesson you opened, so the book's page can offer to continue. That value never leaves your device.
 
 ## What it does
 
-- **Gets out of the way.** No landing page: the site opens on the book's contents, beside the same sidebar as every other page.
-- **Teaches in order.** Each chapter page says where it sits in the book ("الدرس ٦ من ١٦"), lists its sections, ends with a recap and practice questions whose answers open on a tap, and links to the pages before and after it. No JavaScript.
-- **Explains every chapter.** Each chapter has a page that explains it and lists its sources, with the path back to its part and links to the pages before and after it.
+- **Gets out of the way.** No landing page: the site opens on the book's contents. On a phone, a dock at the bottom of the screen holds the contents and the sections of the page, in reach of a thumb.
+- **Teaches in order.** Each chapter page says where it sits in the book ("الدرس ٦ من ١٦"), lists its sections, ends with a recap and practice questions whose answers open on a tap, and links to the pages before and after it. It works with scripts off.
+- **Explains every chapter.** Each chapter has a page that explains it and lists its sources, with a link back to its part and links to the pages before and after it.
 - **Reads in Arabic.** Every page is right to left, with Arabic-Indic digits. The interface is set in IBM Plex Sans Arabic, and the text you read in KFGQPC Naskh.
 
 ## How it works
@@ -38,19 +38,21 @@ content/
 
 The number before each name sets the order, and the rest becomes the link: `2-al-kalam/2-al-jumlah-al-ismiyyah/` is `/al-kalam/al-jumlah-al-ismiyyah/`. The build refuses a folder with no title, two entries with one number, or a name it cannot turn into a link. [`docs/content.md`](docs/content.md) is the full standard.
 
-Astro builds the site to static HTML and CSS. It has no server, no client framework, and no client script.
+Astro builds the site to static HTML and CSS, with three small scripts on top: every page works with scripts off. It has no server.
 
-| Path                                             | What it holds                                                       |
-| ------------------------------------------------ | ------------------------------------------------------------------- |
-| [`content/`](content)                            | The book, one folder per part, one Markdown file per page           |
-| [`src/content.config.ts`](src/content.config.ts) | The collections and their frontmatter schemas                       |
-| [`src/lib/outline.ts`](src/lib/outline.ts)       | Builds the outline from the folders, and refuses a malformed one    |
-| [`src/lib/book.ts`](src/lib/book.ts)             | Loads the book and its outline for the pages                        |
-| [`src/lib/site.ts`](src/lib/site.ts)             | The site's name, tagline, address, and repository, and page counts  |
-| [`src/fonts/`](src/fonts)                        | KFGQPC Naskh, unchanged, under its own license ([`NOTICE`](NOTICE)) |
-| [`src/components/`](src/components)              | The outline, the navigation, the header, and the footer             |
-| [`src/pages/`](src/pages)                        | The home page, a page per part and chapter, `404`, robots, sitemap  |
-| [`scripts/check/`](scripts/check)                | The git guards for the commit email and forbidden terms             |
+| Path                                             | What it holds                                                         |
+| ------------------------------------------------ | --------------------------------------------------------------------- |
+| [`content/`](content)                            | The book, one folder per part, one Markdown file per page             |
+| [`src/content.config.ts`](src/content.config.ts) | The collections and their frontmatter schemas                         |
+| [`src/lib/outline.ts`](src/lib/outline.ts)       | Builds the outline from the folders, and refuses a malformed one      |
+| [`src/lib/book.ts`](src/lib/book.ts)             | Loads the book and its outline for the pages                          |
+| [`src/lib/site.ts`](src/lib/site.ts)             | The site's name, address, and repository, and the Arabic count labels |
+| [`src/lib/tables.ts`](src/lib/tables.ts)         | Wraps each table in a scroll frame at build time                      |
+| [`src/lib/reading.ts`](src/lib/reading.ts)       | Remembers the last lesson opened, on the reader's device              |
+| [`src/fonts/`](src/fonts)                        | KFGQPC Naskh, unchanged, under its own license ([`NOTICE`](NOTICE))   |
+| [`src/components/`](src/components)              | The outline, the dock, the header, and the footer                     |
+| [`src/pages/`](src/pages)                        | The home page, a page per part and chapter, `404`, robots, sitemap    |
+| [`scripts/check/`](scripts/check)                | The git guards for the commit email and forbidden terms               |
 
 ## Develop
 

@@ -1,17 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { lessonCount, lessonPosition, pageCount } from './site';
+import { arabicNumber, lessonCount, lessonPosition } from './site';
 
-describe('pageCount', () => {
-  it.each([
-    [1, 'صفحة واحدة'],
-    [2, 'صفحتان'],
-    [3, '٣ صفحات'],
-    [10, '١٠ صفحات'],
-    [11, '١١ صفحة'],
-    [16, '١٦ صفحة'],
-    [100, '١٠٠ صفحة'],
-  ])('counts %i as %s', (count, label) => {
-    expect(pageCount(count)).toBe(label);
+describe('arabicNumber', () => {
+  it('writes a number in Arabic-Indic digits', () => {
+    expect(arabicNumber(16)).toBe('١٦');
   });
 });
 

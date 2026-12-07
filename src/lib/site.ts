@@ -7,7 +7,7 @@ export const SITE = {
 
 const ARABIC_DIGITS = new Intl.NumberFormat('ar-u-nu-arab');
 
-const arabicNumber = (value: number): string => ARABIC_DIGITS.format(value);
+export const arabicNumber = (value: number): string => ARABIC_DIGITS.format(value);
 
 type CountForms = {
   readonly one: string;
@@ -26,14 +26,6 @@ const counted =
     if (count >= 11 && count <= 99) return `${arabicNumber(count)} ${forms.many}`;
     return `${arabicNumber(count)} ${forms.hundreds}`;
   };
-
-export const pageCount = counted({
-  one: 'صفحة واحدة',
-  two: 'صفحتان',
-  few: 'صفحات',
-  many: 'صفحة',
-  hundreds: 'صفحة',
-});
 
 export const lessonCount = counted({
   one: 'درس واحد',

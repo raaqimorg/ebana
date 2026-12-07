@@ -8,8 +8,8 @@ type Props = {
 const { headings } = Astro.props;
 ---
 
-<nav class="page-contents" aria-labelledby="page-contents-title">
-  <p id="page-contents-title">في هذه الصفحة</p>
+<nav class="page-contents" aria-label="في هذه الصفحة">
+  <p aria-hidden="true">في هذه الصفحة</p>
   <ul>
     {headings.map((heading) => (
       <li>
@@ -27,15 +27,14 @@ const { headings } = Astro.props;
 
   p {
     margin: 0 0 var(--space-2);
-    padding-inline: var(--space-3);
     color: var(--color-ink);
     font-weight: 600;
   }
 
   ul {
     margin: 0;
+    margin-inline: calc(-1 * var(--space-3));
     padding: 0;
-    border-inline-start: 1px solid var(--color-line);
     list-style: none;
   }
 
@@ -43,19 +42,18 @@ const { headings } = Astro.props;
     display: flex;
     align-items: center;
     min-block-size: var(--target);
-    margin-inline-start: -1px;
-    padding-inline: var(--space-3);
-    border-inline-start: 1px solid transparent;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-small);
     color: var(--color-ink-muted);
     text-decoration: none;
   }
 
   a:hover {
-    border-inline-start-color: var(--color-accent);
+    background: var(--color-surface);
     color: var(--color-ink);
   }
 
   a:active {
-    color: var(--color-accent-strong);
+    background: var(--color-line);
   }
 </style>

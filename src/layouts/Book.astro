@@ -1,6 +1,7 @@
 ---
-import BookNav from '../components/BookNav.astro';
+import OutlineTree from '../components/OutlineTree.astro';
 import type { Book } from '../lib/book';
+import { leaves } from '../lib/outline';
 import Base from './Base.astro';
 
 type Props = {
@@ -13,20 +14,15 @@ type Props = {
 };
 
 const { book, current, ...base } = Astro.props;
+const lessons = leaves(book.outline);
 ---
 
 <Base {...base}>
-  <details class="menu" slot="header">
-    <summary>الفهرس</summary>
-    <div class="menu-panel">
-      <BookNav book={book} current={current} />
-    </div>
-  </details>
   <main class="book">
     <div class="book-layout">
-      <div class="sidebar">
-        <BookNav book={book} current={current} />
-      </div>
+      <nav class="sidebar" aria-label="الفهرس">
+        <OutlineTree nodes={book.outline} lessons={lessons} current={current} />
+      </nav>
       <div id="content" class="book-main">
         <slot />
       </div>
@@ -37,68 +33,13 @@ const { book, current, ...base } = Astro.props;
       )}
     </div>
   </main>
+  <slot name="dock" />
 </Base>
 
 <style>
-  .menu > summary {
-    display: inline-flex;
-    gap: var(--space-2);
-    align-items: center;
-    min-block-size: var(--target);
-    padding-inline: var(--space-4);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-full);
-    font-size: var(--text-small);
-    font-weight: 600;
-    list-style: none;
-    cursor: pointer;
-  }
-
-  .menu > summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .menu > summary::after {
-    content: '';
-    flex: none;
-    inline-size: 0.875rem;
-    block-size: 0.875rem;
-    background: var(--color-ink-muted);
-    mask: var(--chevron) center / contain no-repeat;
-    transition: rotate 200ms var(--ease);
-  }
-
-  .menu[open] > summary::after {
-    rotate: 180deg;
-  }
-
-  .menu > summary:hover {
-    border-color: var(--color-line-strong);
-  }
-
-  .menu > summary:active {
-    background: var(--color-panel);
-  }
-
-  .menu[open] > summary {
-    border-color: var(--color-accent);
-    color: var(--color-accent-strong);
-  }
-
-  .menu-panel {
-    position: absolute;
-    inset-inline: 0;
-    inset-block-start: 100%;
-    block-size: calc(100dvh - var(--target) - var(--space-4) - 1px);
-    padding: var(--space-2) var(--space-2) var(--space-6);
-    overflow-y: auto;
-    border-block-end: 1px solid var(--color-line);
-    background: var(--color-page);
-    overscroll-behavior: contain;
-  }
-
   .sidebar {
     display: none;
+    font-size: var(--text-small);
   }
 
   .book-layout {
@@ -108,7 +49,7 @@ const { book, current, ...base } = Astro.props;
     inline-size: 100%;
     max-inline-size: var(--width-page);
     margin-inline: auto;
-    padding: var(--space-8) var(--space-5) var(--space-24);
+    padding: var(--space-6) var(--space-5) var(--space-24);
   }
 
   .book-main {
@@ -121,10 +62,6 @@ const { book, current, ...base } = Astro.props;
   }
 
   @media (width >= 60rem) {
-    .menu {
-      display: none;
-    }
-
     .book-layout {
       grid-template-columns: var(--width-nav) minmax(0, 1fr);
       gap: var(--space-16);
@@ -133,10 +70,12 @@ const { book, current, ...base } = Astro.props;
 
     .sidebar {
       position: sticky;
-      inset-block-start: calc(var(--target) + var(--space-12));
+      inset-block-start: var(--space-8);
       display: block;
       align-self: start;
-      max-block-size: calc(100dvh - var(--target) - var(--space-16));
+      max-block-size: calc(100dvh - var(--space-16));
+      margin-inline: calc(-1 * var(--space-3));
+      padding-inline: var(--space-3);
       overflow-y: auto;
       scrollbar-width: thin;
     }
@@ -149,15 +88,9 @@ const { book, current, ...base } = Astro.props;
 
     .book-aside {
       position: sticky;
-      inset-block-start: calc(var(--target) + var(--space-12));
+      inset-block-start: var(--space-8);
       display: block;
       align-self: start;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .menu > summary::after {
-      transition: none;
     }
   }
 </style>
