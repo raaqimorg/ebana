@@ -1,0 +1,16 @@
+@media print {
+  .top-strip,
+  .self-check,
+  .practice-note [data-tally],
+  .prose .question > summary::after {
+    display: none;
+  }
+
+  .prose .block.recap {
+    border: var(--border-control);
+  }
+
+  .prose .block.sources::details-content {
+    content-visibility: visible;
+  }
+}

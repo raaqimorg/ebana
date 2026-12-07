@@ -1,6 +1,6 @@
 # Content
 
-This is the standard for the book in `content/`. The build enforces each rule marked **(build)**: `src/content.config.ts` checks the frontmatter, and `src/lib/outline.ts` checks the folders.
+This is the standard for the book in `content/`. The build enforces each rule marked **(build)**: `src/content.config.ts` checks the frontmatter, `src/lib/outline.ts` checks the folders, and `src/lib/interface-text.test.ts`, in `bun run ci`, checks for tashkeel in titles, headings, and table headers.
 
 ## The book
 
@@ -64,13 +64,13 @@ The book is the map, not the limit. A page explains its topic so a student can u
 3. A worked إعراب in a table: the word, its role, its sign.
 4. Where it helps: a small comparison table, and the mistakes students make.
 5. `## خلاصة`: the page in a few lines, as a list. The site shows it as a recap card.
-6. `## تدرّب`: a few questions, each a `<details>` whose `<summary>` is the question and whose body is the answer. A question applies a rule the page states to an example a source gives, or to your own example by that rule. Its answer adds no fact the page does not already state and source.
+6. `## تدرب`: a few questions, each a `<details>` whose `<summary>` is the question and whose body is the answer. A question applies a rule the page states to an example a source gives, or to your own example by that rule. Its answer adds no fact the page does not already state and source.
 7. `## المصادر`: the sources the page used. Each line gives the author, the title as a link to the passage, and the section.
 
-Use the Markdown the reading style covers: `##` and `###` headings, paragraphs, lists, bold, block quotes, tables, and the `<details>` questions under `## تدرّب`:
+Use the Markdown the reading style covers: `##` and `###` headings, paragraphs, lists, bold, block quotes, tables, and the `<details>` questions under `## تدرب`:
 
 ```markdown
-## تدرّب
+## تدرب
 
 <details>
 <summary>في «صار الماء جليدا»: ما اسم صار، وما خبرها؟</summary>
@@ -82,11 +82,12 @@ Use the Markdown the reading style covers: `##` and `###` headings, paragraphs, 
 
 ### What the site reads from a page
 
-- The three closing headings must read exactly `خلاصة`, `تدرّب`, and `المصادر`, at level 2, each followed directly by its list or its questions. The site finds them by that text.
+- A title, a heading, and a table's header row carry no tashkeel: the site sets them in the interface face. Tashkeel belongs in the reading text, the examples, and the table cells. **(build)**
+- The three closing headings must read exactly `خلاصة`, `تدرب`, and `المصادر`, at level 2, each followed directly by its list or its questions. The site finds them by that text.
 - A table whose last header cell is `إعرابها` is drawn as a worked table.
 - The recap is drawn as a card. The sources are drawn closed, under a row that shows their count and opens on a tap.
 - A paragraph that starts with `**نحو:**` is drawn as an example. The same lead-in later in a paragraph is drawn as a small label, and the paragraph stays a paragraph.
-- A word that carries a fatha, damma, kasra, sukun, or tanween is drawn in the teaching color. Add marks only to the words the lesson is about.
+- Add vowel marks only to the words the lesson is about, so the marks themselves point at them.
 - The site prints a reading time from the page's word count. Nothing in the frontmatter sets it.
 
-On a narrow screen a wide table is drawn as stacked rows: the first cell is the row's title, and every other cell carries its column's header. A worked table is drawn word by word, with each sentence as a group heading. Nothing scrolls sideways. Leave a first-column cell empty to continue the group above it.
+A table with two columns stays a grid. On a narrow screen a wider table is drawn as stacked rows: the first cell is the row's title, and every other cell carries its column's header. A worked table is drawn word by word, with each sentence as a group heading. Nothing scrolls sideways. Leave a first-column cell empty to continue the group above it.

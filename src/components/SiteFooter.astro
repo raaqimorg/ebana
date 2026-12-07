@@ -11,7 +11,7 @@ const { title, author } = book.entry.data;
     <p>
       على ترتيب «{title}» ل{author}
     </p>
-    <a href={SITE.repository} lang="en" dir="ltr">
+    <a class="link quiet" href={SITE.repository} lang="en" dir="ltr">
       GitHub
     </a>
   </div>
@@ -19,9 +19,9 @@ const { title, author } = book.entry.data;
 
 <style>
   .site-footer {
-    border-block-start: 1px solid var(--color-line);
+    border-block-start: var(--border-hairline);
     color: var(--color-ink-soft);
-    font-size: var(--text-small);
+    font: var(--type-small);
   }
 
   .site-footer-inner {
@@ -37,17 +37,5 @@ const { title, author } = book.entry.data;
 
   p {
     margin: 0;
-  }
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: var(--target);
-    color: inherit;
-    font-weight: 600;
-  }
-
-  a:active {
-    color: var(--color-ink);
   }
 </style>

@@ -5,7 +5,7 @@ export const SITE = {
   locale: 'ar_SA',
 } as const;
 
-export const THEME = { light: '#faf5ea', dark: '#14130f' } as const;
+export const THEME = { light: '#fbf7ef', dark: '#131210' } as const;
 
 const ARABIC_DIGITS = new Intl.NumberFormat('ar-u-nu-arab');
 
@@ -43,22 +43,6 @@ export const minuteCount = counted({
   few: 'دقائق',
   many: 'دقيقة',
   hundreds: 'دقيقة',
-});
-
-export const sectionCount = counted({
-  one: 'قسم واحد',
-  two: 'قسمان',
-  few: 'أقسام',
-  many: 'قسما',
-  hundreds: 'قسم',
-});
-
-export const questionCount = counted({
-  one: 'سؤال واحد',
-  two: 'سؤالان',
-  few: 'أسئلة',
-  many: 'سؤالا',
-  hundreds: 'سؤال',
 });
 
 export const lessonPosition = (position: number, total: number): string =>

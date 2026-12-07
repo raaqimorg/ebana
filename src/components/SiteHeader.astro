@@ -11,18 +11,18 @@ const isBook = Astro.url.pathname === '/';
 
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="/" aria-current={isBook ? 'page' : undefined}>
+    <a class="brand link plain" href="/" aria-current={isBook ? 'page' : undefined}>
       <Emblem size={28} />
       {SITE.name}
     </a>
     <div class="tools">
       {!isBook && (
-        <a class="index" href={lesson === undefined ? '/' : `/#lesson-${String(lesson)}`}>
+        <a class="index link" href={lesson === undefined ? '/' : `/#lesson-${String(lesson)}`}>
           <Icon name="index" />
           الفهرس
         </a>
       )}
-      <button type="button" class="theme-switch" aria-label="المظهر: تلقائي" hidden>
+      <button type="button" class="theme-switch icon-button" aria-label="المظهر: تلقائي" hidden>
         <Icon name="themeAuto" />
         <Icon name="themeLight" />
         <Icon name="themeDark" />
@@ -73,33 +73,15 @@ const isBook = Astro.url.pathname === '/';
     gap: 0 var(--space-4);
     align-items: center;
     justify-content: space-between;
-    min-block-size: 56px;
+    min-block-size: var(--size-large-control);
     max-inline-size: calc(var(--width-frame) + 2 * var(--gutter));
     margin-inline: auto;
-    padding: var(--strip-size) var(--gutter) 0;
-  }
-
-  a {
-    display: inline-flex;
-    gap: var(--space-2);
-    align-items: center;
-    min-block-size: var(--target);
-    text-decoration: none;
+    padding: var(--size-strip) var(--gutter) 0;
   }
 
   .brand {
-    color: var(--color-ink);
-    font-size: var(--text-title-3);
-    font-weight: 700;
-    line-height: var(--leading-tight);
-  }
-
-  .brand:active {
-    color: var(--color-action);
-  }
-
-  .brand :global(.emblem) {
-    flex: none;
+    margin-inline-end: 0;
+    font: var(--type-body-strong);
   }
 
   .tools {
@@ -110,49 +92,17 @@ const isBook = Astro.url.pathname === '/';
   }
 
   .index {
-    font-weight: 700;
+    margin-inline: 0;
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-full);
   }
 
   .theme-switch {
-    display: grid;
-    flex: none;
-    place-items: center;
-    inline-size: var(--target);
-    block-size: var(--target);
     margin-inline-end: calc(-1 * var(--space-2));
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: none;
-    color: var(--color-ink-soft);
-    cursor: pointer;
-    transition:
-      background var(--motion-press) var(--ease),
-      scale var(--motion-press) var(--ease);
-  }
-
-  .theme-switch[hidden] {
-    display: none;
-  }
-
-  .theme-switch:hover {
-    color: var(--color-ink);
-  }
-
-  .theme-switch:active {
-    background: var(--color-sunk);
-    color: var(--color-ink);
-    scale: 0.94;
-  }
-
-  .theme-switch:focus-visible {
-    border-radius: 50%;
   }
 
   .theme-switch :global(.icon) {
     display: none;
-    inline-size: 24px;
-    block-size: 24px;
   }
 
   :global(:root:not([data-theme])) .theme-switch :global(.icon:nth-child(1)),
@@ -164,16 +114,6 @@ const isBook = Astro.url.pathname === '/';
   @media (width >= 60rem) {
     :global(body:is([data-frame='sidebar'], [data-frame='lesson'])) .index {
       display: none;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .theme-switch {
-      transition: none;
-    }
-
-    .theme-switch:active {
-      scale: none;
     }
   }
 

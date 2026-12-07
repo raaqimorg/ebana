@@ -1,0 +1,390 @@
+:is(
+  .row,
+  .link,
+  .icon-button,
+  .button,
+  .card-link,
+  .disclosure,
+  .prose .question > summary,
+  .prose .block.sources > summary
+) {
+  transition: background-color var(--motion-press) var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(
+    .row,
+    .link,
+    .icon-button,
+    .button,
+    .card-link,
+    .disclosure,
+    .prose .question > summary,
+    .prose .block.sources > summary
+  ) {
+    transition: none;
+  }
+}
+
+@media (hover: hover) {
+  :is(
+      .row,
+      .link,
+      .icon-button,
+      .button.outline,
+      .card-link.quiet,
+      .disclosure,
+      .prose .question > summary,
+      .prose .block.sources > summary
+    ):where(:not(:disabled, [aria-disabled="true"])):hover {
+    background: var(--color-hover);
+  }
+
+  :is(.button.filled, .card-link.filled):where(:not(:disabled, [aria-disabled="true"])):hover {
+    background: var(--color-action-fill-pressed);
+  }
+}
+
+:is(
+    .row,
+    .link,
+    .icon-button,
+    .button.outline,
+    .card-link.quiet,
+    .disclosure,
+    .prose .question > summary,
+    .prose .block.sources > summary,
+    .prose a
+  ):where(:not(:disabled, [aria-disabled="true"])):active {
+  background: var(--color-press);
+}
+
+:is(.button.filled, .card-link.filled):where(:not(:disabled, [aria-disabled="true"])):active {
+  background: var(--color-action-fill-pressed);
+}
+
+.prose .question > summary:focus-visible {
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
+.row {
+  --stop-size: var(--size-stop);
+
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-block-size: var(--size-row);
+  margin-inline: calc(-1 * var(--space-2));
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-medium);
+  color: var(--color-ink);
+  font: var(--type-body);
+  text-decoration: none;
+}
+
+.row.compact {
+  --stop-size: var(--size-stop-compact);
+
+  min-block-size: var(--target);
+  font: var(--type-small);
+}
+
+.row:is(.here, [aria-current="page"]) .title {
+  font-weight: var(--weight-medium);
+}
+
+.stop {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--stop-size, var(--size-stop));
+  block-size: var(--stop-size, var(--size-stop));
+  border-radius: 50%;
+  background: var(--color-fill);
+  color: var(--color-ink-soft);
+  font: var(--type-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.row:is(.here, [aria-current="page"]):not(.done) .stop {
+  background: var(--color-action-fill);
+  color: var(--color-on-action);
+}
+
+.row.done .stop {
+  background: var(--color-done-fill);
+  color: transparent;
+}
+
+.row.done .stop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  inline-size: 50%;
+  block-size: 50%;
+  background: var(--color-on-done);
+  mask: var(--icon-check) center / contain no-repeat;
+}
+
+.chip,
+.prose h2:not([data-block])::before {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--size-chip);
+  block-size: var(--size-chip);
+  border-radius: 50%;
+  background: var(--color-fill);
+  color: var(--color-ink-soft);
+  font: var(--type-label);
+}
+
+.button {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--target);
+  padding: var(--space-2) var(--space-5);
+  border: 0;
+  border-radius: var(--radius-full);
+  font: var(--type-body-strong);
+  text-decoration: none;
+}
+
+.button.large {
+  min-block-size: var(--size-large-control);
+}
+
+.button.filled {
+  background: var(--color-action-fill);
+  color: var(--color-on-action);
+}
+
+.button.outline {
+  padding-inline: var(--space-4);
+  border: var(--border-control);
+  background: none;
+  color: var(--color-ink);
+  font: var(--type-small-strong);
+}
+
+.button.outline[aria-pressed="true"] {
+  border-color: var(--color-ink);
+  background: var(--color-fill);
+}
+
+.button.outline[aria-pressed="true"][value="r"] {
+  border-color: var(--color-done-fill);
+  background: var(--color-done-fill);
+  color: var(--color-on-done);
+}
+
+.button:is(:disabled, [aria-disabled="true"]) {
+  border-color: var(--color-line);
+  background: var(--color-fill);
+  color: var(--color-ink-soft);
+  cursor: default;
+}
+
+.icon-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--target);
+  block-size: var(--target);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--color-ink-soft);
+}
+
+.icon-button .icon {
+  inline-size: var(--icon-size-large);
+  block-size: var(--icon-size-large);
+}
+
+.card-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--space-3);
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  border: var(--line-width) solid transparent;
+  border-radius: var(--radius-large);
+  text-decoration: none;
+}
+
+.card-link.filled {
+  background: var(--color-action-fill);
+  color: var(--color-on-action);
+}
+
+.card-link.quiet {
+  border-color: var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.card-link .soft {
+  color: var(--color-on-action-soft);
+  font: var(--type-caption);
+}
+
+.card-link.quiet .soft {
+  color: var(--color-ink-soft);
+}
+
+.card-link .soft.label {
+  font: var(--type-label);
+}
+
+.card-link .heading {
+  font: var(--type-title);
+  text-wrap: balance;
+}
+
+.card-link .go {
+  display: grid;
+  grid-row: 1 / span 3;
+  grid-column: 2;
+  place-items: center;
+  inline-size: var(--target);
+  block-size: var(--target);
+  border-radius: 50%;
+}
+
+.card-link.filled .go {
+  background: var(--color-on-action);
+  color: var(--color-action-fill);
+}
+
+.card-link.quiet .go {
+  background: var(--color-fill);
+  color: var(--color-ink-soft);
+}
+
+.card-link .go .icon {
+  inline-size: var(--icon-size-large);
+  block-size: var(--icon-size-large);
+}
+
+.card,
+.prose .question,
+.prose .block.recap {
+  border: var(--border-hairline);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.disclosure,
+.prose .block.sources > summary {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--target);
+  margin-inline: calc(-1 * var(--space-2));
+  padding-inline: var(--space-2);
+  list-style: none;
+}
+
+:is(.disclosure, .prose summary)::-webkit-details-marker {
+  display: none;
+}
+
+:is(.disclosure, .prose .block.sources > summary)::after {
+  content: "";
+  flex: none;
+  inline-size: var(--size-chevron);
+  block-size: var(--size-chevron);
+  background: var(--color-ink-soft);
+  mask: var(--icon-chevron-down) center / contain no-repeat;
+  transition: rotate var(--motion-reveal) var(--ease);
+}
+
+[open] > :is(.disclosure, .prose .block.sources > summary)::after {
+  rotate: 180deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.disclosure, .prose .block.sources > summary)::after {
+    transition: none;
+  }
+}
+
+.link {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-block-size: var(--target);
+  margin-inline: calc(-1 * var(--space-2));
+  padding-inline: var(--space-2);
+  color: var(--color-action);
+  font: var(--type-small-strong);
+  text-decoration: none;
+}
+
+button.link {
+  border: 0;
+  background: none;
+}
+
+.link.quiet {
+  color: var(--color-ink-soft);
+  font: var(--type-small);
+}
+
+.link.label {
+  min-block-size: var(--target);
+  margin-inline: 0;
+  padding-inline: var(--space-1);
+  align-items: end;
+  padding-block-end: var(--space-1);
+  color: var(--color-ink-soft);
+  font: var(--type-label);
+}
+
+.link.plain {
+  color: var(--color-ink);
+}
+
+.link.underline {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  align-items: center;
+  min-block-size: var(--target);
+  margin: 0;
+  color: var(--color-ink-soft);
+  font: var(--type-small);
+}
+
+.eyebrow > span + span::before {
+  content: "·";
+  margin-inline-end: var(--space-2);
+}
+
+.meter {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.meter > span {
+  flex: 1;
+  block-size: var(--size-meter);
+  border-radius: var(--radius-full);
+  background: var(--color-line);
+}
+
+.meter > .done {
+  background: var(--color-done-fill);
+}

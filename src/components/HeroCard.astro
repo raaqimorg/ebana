@@ -10,10 +10,9 @@ type Props = {
   notes: ReadonlyMap<string, Note>;
   doneLabel: string;
   progress?: boolean | undefined;
-  tall?: boolean | undefined;
 };
 
-const { lessons, all, notes, doneLabel, progress = false, tall = false } = Astro.props;
+const { lessons, all, notes, doneLabel, progress = false } = Astro.props;
 
 const first = lessons[0];
 const position =
@@ -28,15 +27,15 @@ const total = lessonCount(lessons.length);
 {first !== undefined && (
   <div class="hero-card">
     <a
-      class:list={['hero', { tall }]}
+      class="hero card-link filled"
       href={first.href}
       data-hero
       data-done-label={doneLabel}
       data-done-meta={`${arabicNumber(lessons.length)} من ${total}`}
     >
-      <span class="label">ابدأ من هنا</span>
-      <strong>{first.title}</strong>
-      <span class="meta">{meta}</span>
+      <span class="soft label">ابدأ من هنا</span>
+      <strong class="heading">{first.title}</strong>
+      <span class="soft meta">{meta}</span>
       <span class="go" aria-hidden="true">
         <Icon name="forward" />
         <Icon name="check" />
@@ -47,7 +46,7 @@ const total = lessonCount(lessons.length);
         <p>
           أتممت <span data-count>٠</span> من {total}
         </p>
-        <div class="bar" aria-hidden="true">
+        <div class="meter" aria-hidden="true">
           {lessons.map(() => (
             <span />
           ))}
@@ -83,7 +82,7 @@ const total = lessonCount(lessons.length);
         .querySelector('.label')
         ?.replaceChildren(done ? (hero.dataset['doneLabel'] ?? '') : LABELS[resume.state]);
       hero
-        .querySelector('strong')
+        .querySelector('.heading')
         ?.replaceChildren(
           done ? 'راجع من البداية' : (row?.querySelector('.title')?.textContent ?? '')
         );
@@ -96,7 +95,7 @@ const total = lessonCount(lessons.length);
     const count = hrefs.filter((href) => stored.includes(href)).length;
     if (progress !== null && count > 0) {
       progress.querySelector('[data-count]')?.replaceChildren(arabicNumber(count));
-      for (const [index, segment] of [...progress.querySelectorAll('.bar span')].entries()) {
+      for (const [index, segment] of [...progress.querySelectorAll('.meter span')].entries()) {
         segment.classList.toggle('done', index < count);
       }
       progress.hidden = false;
@@ -105,92 +104,8 @@ const total = lessonCount(lessons.length);
 </script>
 
 <style>
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0 var(--space-3);
-    align-content: end;
-    align-items: center;
-    min-block-size: 120px;
-    padding: var(--space-5);
-    border-radius: var(--radius-large);
-    background: var(--color-action-fill);
-    color: var(--color-on-action);
-    text-decoration: none;
-    transition:
-      background var(--motion-press),
-      scale var(--motion-press) var(--ease);
-  }
-
-  .hero.tall {
-    min-block-size: min(168px, 40dvh);
-  }
-
-  .hero:hover,
-  .hero:active {
-    background: var(--color-action-fill-pressed);
-  }
-
-  .hero:active {
-    scale: 0.98;
-  }
-
-  .hero:focus-visible {
-    outline-color: var(--color-on-action);
-    outline-offset: -5px;
-    border-radius: var(--radius-large);
-  }
-
-  .label,
-  .meta {
-    color: var(--color-on-action-soft);
-    font-size: var(--text-small);
-  }
-
-  .label {
-    grid-row: 1;
+  .hero > :not(.go) {
     grid-column: 1;
-    font-weight: 700;
-  }
-
-  .tall .label {
-    grid-row: 2;
-    grid-column: 1 / -1;
-  }
-
-  strong {
-    grid-column: 1 / -1;
-    font-size: var(--text-title-1);
-    font-weight: 700;
-    line-height: var(--leading-title);
-    text-wrap: balance;
-  }
-
-  .meta {
-    grid-column: 1 / -1;
-    margin-block-start: var(--space-1);
-    font-weight: 600;
-  }
-
-  .go {
-    display: grid;
-    grid-row: 1;
-    grid-column: 2;
-    place-items: center;
-    inline-size: var(--target);
-    block-size: var(--target);
-    border-radius: 50%;
-    background: rgb(255 255 255 / 0.16);
-  }
-
-  .tall .go {
-    align-self: start;
-    margin-block-end: var(--space-2);
-  }
-
-  .go :global(.icon) {
-    inline-size: 24px;
-    block-size: 24px;
   }
 
   .go :global(.icon:last-child),
@@ -203,49 +118,18 @@ const total = lessonCount(lessons.length);
   }
 
   .progress {
-    margin-block-start: var(--space-5);
-  }
-
-  .progress[hidden] {
-    display: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-3);
+    align-items: center;
+    margin-block-start: var(--space-3);
   }
 
   .progress p {
-    margin: 0 0 var(--space-2);
-    font-weight: 700;
-  }
-
-  .bar {
-    display: flex;
-    gap: var(--space-1);
-  }
-
-  .bar span {
-    flex: 1;
-    block-size: 8px;
-    border-radius: var(--radius-full);
-    background: var(--color-line);
-  }
-
-  .bar .done {
-    background: var(--color-action-fill);
-  }
-
-  @media (prefers-contrast: more) {
-    .go {
-      background: none;
-      box-shadow: inset 0 0 0 2px var(--color-on-action);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero {
-      transition: background var(--motion-press);
-    }
-
-    .hero:active {
-      scale: none;
-    }
+    order: 2;
+    margin: 0;
+    color: var(--color-ink-soft);
+    font: var(--type-caption);
   }
 
   @media print {

@@ -101,7 +101,7 @@
       }
     },
     {
-      "files": ["astro.config.ts", "vitest.config.ts"],
+      "files": ["astro.config.ts", "vitest.config.ts", "stylelint.config.js"],
       "rules": {
         "import/no-default-export": "off"
       }

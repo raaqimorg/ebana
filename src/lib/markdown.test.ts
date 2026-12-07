@@ -64,7 +64,7 @@ describe('questionTotal', () => {
   const question = '<details>\n<summary>ما هو؟</summary>\n\nجواب.\n\n</details>\n';
 
   it('counts the questions on a page', () => {
-    expect(questionTotal(`## تدرّب\n\n${question}\n${question}`)).toBe(2);
+    expect(questionTotal(`## تدرب\n\n${question}\n${question}`)).toBe(2);
   });
 
   it('counts a question whose tag carries an attribute', () => {

@@ -28,7 +28,7 @@ describe('blocks', () => {
   });
 
   it('marks the practice heading and puts the note and an empty count after it', () => {
-    const html = render(`## تدرّب\n\n${QUESTION}`);
+    const html = render(`## تدرب\n\n${QUESTION}`);
     expect(html).toContain(`<h2 data-block="practice">${CHIP}`);
     expect(html).toContain(
       `</h2><p class="practice-note">${PRACTICE_NOTE} <span data-tally="" aria-live="polite"></span></p>`
@@ -37,7 +37,7 @@ describe('blocks', () => {
   });
 
   it('marks each question under the practice heading and wraps its answer', () => {
-    const html = render(`## تدرّب\n\n${QUESTION}\n${QUESTION}`);
+    const html = render(`## تدرب\n\n${QUESTION}\n${QUESTION}`);
     expect(
       html.split('<details class="question"><summary>سؤال؟</summary><div class="answer">')
     ).toHaveLength(3);
@@ -46,7 +46,7 @@ describe('blocks', () => {
 
   it('keeps an example inside an answer marked', () => {
     const html = render(
-      '## تدرّب\n\n<details>\n<summary>سؤال؟</summary>\n\n**نحو:** جاء زيد.\n\n</details>\n'
+      '## تدرب\n\n<details>\n<summary>سؤال؟</summary>\n\n**نحو:** جاء زيد.\n\n</details>\n'
     );
     expect(html).toContain(
       '<div class="answer">\n<p class="example"><strong class="lead">نحو:</strong>'
@@ -54,7 +54,7 @@ describe('blocks', () => {
   });
 
   it('leaves a details element outside the practice block alone', () => {
-    const html = render(`${QUESTION}\n## تدرّب\n\n${QUESTION}\n## بعده\n\n${QUESTION}`);
+    const html = render(`${QUESTION}\n## تدرب\n\n${QUESTION}\n## بعده\n\n${QUESTION}`);
     expect(html.split('class="question"')).toHaveLength(2);
     expect(html.split('<details>\n<summary>')).toHaveLength(3);
   });
@@ -110,7 +110,7 @@ describe('blocks', () => {
 describe('blockKind', () => {
   it.each([
     [' خلاصة ', 'recap'],
-    ['تدرّب', 'practice'],
+    ['تدرب', 'practice'],
     ['المصادر', 'sources'],
     ['إعراب أمثلة', undefined],
     ['الاسم', undefined],

@@ -40,22 +40,22 @@ The number before each name sets the order, and the rest becomes the link: `2-al
 
 Astro builds the site to static HTML and CSS, with six small scripts on top: every page works with scripts off. It has no server.
 
-| Path                                             | What it holds                                                                      |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------- |
-| [`content/`](content)                            | The book, one folder per part, one Markdown file per page                          |
-| [`src/content.config.ts`](src/content.config.ts) | The collections and their frontmatter schemas                                      |
-| [`src/lib/outline.ts`](src/lib/outline.ts)       | Builds the outline from the folders, and refuses a malformed one                   |
-| [`src/lib/book.ts`](src/lib/book.ts)             | Loads the book and its outline for the pages                                       |
-| [`src/lib/site.ts`](src/lib/site.ts)             | The site's name, address, and repository, and the Arabic count labels              |
-| [`src/lib/tables.ts`](src/lib/tables.ts)         | Picks each table's form (grid, stacked rows, or worked إعراب) at build time        |
-| [`src/lib/reading.ts`](src/lib/reading.ts)       | Remembers the last lesson, the finished ones, the practice marks, and the theme    |
-| [`src/lib/blocks.ts`](src/lib/blocks.ts)         | Marks the recap, practice, sources, and example blocks at build time               |
-| [`src/lib/marks.ts`](src/lib/marks.ts)           | Wraps each word that carries a vowel mark, so the page can color it                |
-| [`src/lib/icons.ts`](src/lib/icons.ts)           | The site's icons, from Lucide, as build-time data                                  |
-| [`src/fonts/`](src/fonts)                        | KFGQPC Naskh, unchanged, under its own license ([`NOTICE`](NOTICE))                |
-| [`src/components/`](src/components)              | The lesson path, the hero card, the lesson's sections, the lesson's end, and so on |
-| [`src/pages/`](src/pages)                        | The home page, a page per part and chapter, `404`, robots, sitemap                 |
-| [`scripts/check/`](scripts/check)                | The git guards for the commit email and forbidden terms                            |
+| Path                                             | What it holds                                                                           |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------- |
+| [`content/`](content)                            | The book, one folder per part, one Markdown file per page                               |
+| [`src/content.config.ts`](src/content.config.ts) | The collections and their frontmatter schemas                                           |
+| [`src/lib/outline.ts`](src/lib/outline.ts)       | Builds the outline from the folders, and refuses a malformed one                        |
+| [`src/lib/book.ts`](src/lib/book.ts)             | Loads the book and its outline for the pages                                            |
+| [`src/lib/site.ts`](src/lib/site.ts)             | The site's name, address, and repository, and the Arabic count labels                   |
+| [`src/styles/`](src/styles)                      | The design system: tokens, primitives, lesson text ([`docs/design.md`](docs/design.md)) |
+| [`src/lib/tables.ts`](src/lib/tables.ts)         | Picks each table's form (grid, stacked rows, or worked إعراب) at build time             |
+| [`src/lib/reading.ts`](src/lib/reading.ts)       | Remembers the last lesson, the finished ones, the practice marks, and the theme         |
+| [`src/lib/blocks.ts`](src/lib/blocks.ts)         | Marks the recap, practice, sources, and example blocks at build time                    |
+| [`src/lib/icons.ts`](src/lib/icons.ts)           | The site's icons, from Lucide, as build-time data                                       |
+| [`src/fonts/`](src/fonts)                        | KFGQPC Naskh, unchanged, under its own license ([`NOTICE`](NOTICE))                     |
+| [`src/components/`](src/components)              | The lesson path, the hero card, the lesson's sections, the lesson's end, and so on      |
+| [`src/pages/`](src/pages)                        | The home page, a page per part and chapter, `404`, robots, sitemap                      |
+| [`scripts/check/`](scripts/check)                | The git guards for the commit email and forbidden terms                                 |
 
 ## Develop
 
@@ -83,7 +83,7 @@ Report a mistake on a page (a wrong rule, a missing case, a typo) with the [Cont
 <summary><b>What <code>bun run ci</code> checks</b></summary>
 <br>
 
-It runs the format check (oxfmt, and Prettier for `.astro`), the lint (oxlint with type information), the type check (`astro check`), the unit tests (Vitest), the script tests (Bun), and the build.
+It runs the format check (oxfmt, and Prettier for `.astro`), the lint (oxlint with type information), the CSS lint (Stylelint, which refuses a raw value outside the tokens), the type check (`astro check`), the unit tests (Vitest), the script tests (Bun), and the build.
 
 The pre-commit hook checks the commit identity, the forbidden terms, and the format. The pre-push hook runs the lint and the tests. GitHub Actions runs `bun run ci` and gitleaks on every push and pull request.
 

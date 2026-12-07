@@ -1,7 +1,7 @@
 ---
 import type { Note } from '../lib/book';
 import { leaves, type Neighbours, type OutlineNode } from '../lib/outline';
-import { SITE, lessonCount, lessonPosition, minuteCount } from '../lib/site';
+import { lessonCount, lessonPosition, minuteCount } from '../lib/site';
 import Icon from './Icon.astro';
 
 type Props = Neighbours & {
@@ -19,10 +19,6 @@ const nextMeta = [
   ...(note === undefined ? [] : [minuteCount(note.minutes)]),
 ].join('، ');
 const hrefs = (nodes: readonly OutlineNode[]): string => nodes.map((item) => item.href).join(' ');
-const report = `${SITE.repository}/issues/new?${new URLSearchParams({
-  template: 'content-correction.yml',
-  page: new URL(lesson.href, SITE.url).href,
-}).toString()}`;
 ---
 
 <nav class="lesson-end" aria-label="نهاية الدرس">
@@ -35,7 +31,7 @@ const report = `${SITE.repository}/issues/new?${new URLSearchParams({
     data-book-done={`أتممت الكتاب كله: ${lessonCount(lessons.length)}`}
     hidden
   >
-    <button type="button" class="finish-button">
+    <button type="button" class="finish-button button filled large">
       <Icon name="check" />
       أتممت الدرس
     </button>
@@ -43,37 +39,38 @@ const report = `${SITE.repository}/issues/new?${new URLSearchParams({
       <Icon name="check" />
     </span>
     <span class="stamped" role="status"></span>
-    <button type="button" class="undo" hidden>
+    <button type="button" class="undo link underline" hidden>
       تراجع
     </button>
   </div>
   {next === undefined ? (
-    <a class="next-card home" href="/" hidden>
-      <b>عد إلى الفهرس</b>
-      <Icon name="forward" />
+    <a class="next-card home card-link filled" href="/" hidden>
+      <strong class="heading">عد إلى الفهرس</strong>
+      <span class="go" aria-hidden="true">
+        <Icon name="forward" />
+      </span>
     </a>
   ) : (
-    <a class="next-card" href={next.href} rel="next">
-      <small>الدرس التالي</small>
-      <b>{next.title}</b>
-      <span class="meta">{nextMeta}</span>
-      <Icon name="forward" />
+    <a class="next-card card-link filled" href={next.href} rel="next">
+      <span class="soft label">الدرس التالي</span>
+      <strong class="heading">{next.title}</strong>
+      <span class="soft meta">{nextMeta}</span>
+      <span class="go" aria-hidden="true">
+        <Icon name="forward" />
+      </span>
     </a>
   )}
   <p class="ways">
     {previous !== undefined && (
-      <a class="previous" href={previous.href} rel="prev">
+      <a class="link quiet" href={previous.href} rel="prev">
         <Icon name="back" />
         <span>السابق: {previous.title}</span>
       </a>
     )}
-    <a class="index" href={`/#lesson-${String(position)}`}>
+    <a class="index link quiet" href={`/#lesson-${String(position)}`}>
       <Icon name="index" />
       الفهرس
     </a>
-  </p>
-  <p class="report">
-    وجدت خطأ في هذا الدرس؟ <a href={report}>أبلغ عنه</a>
   </p>
 </nav>
 
@@ -106,6 +103,7 @@ const report = `${SITE.repository}/issues/new?${new URLSearchParams({
     stored !== undefined
   ) {
     const home = end.querySelector<HTMLElement>('.next-card.home');
+    const card = end.querySelector<HTMLElement>('.next-card');
     const part = (block.dataset['part'] ?? '').split(' ');
     const book = (block.dataset['book'] ?? '').split(' ');
     const label = (finished: readonly string[]): string => {
@@ -115,7 +113,8 @@ const report = `${SITE.repository}/issues/new?${new URLSearchParams({
     };
     const paint = (finished: readonly string[], fresh: boolean): void => {
       const done = finished.includes(lesson);
-      end.classList.toggle('waiting', !done);
+      card?.classList.toggle('filled', done);
+      card?.classList.toggle('quiet', !done);
       end.classList.toggle('fresh', fresh);
       finish.hidden = done;
       seal.hidden = !done;
@@ -149,46 +148,11 @@ const report = `${SITE.repository}/issues/new?${new URLSearchParams({
   .finish {
     display: flex;
     align-items: center;
-    min-block-size: 56px;
-  }
-
-  .lesson-end [hidden] {
-    display: none;
-  }
-
-  button {
-    font-family: var(--font-ui);
-    cursor: pointer;
+    min-block-size: var(--size-large-control);
   }
 
   .finish-button {
-    display: inline-flex;
     flex: 1;
-    gap: var(--space-2);
-    align-items: center;
-    justify-content: center;
-    min-block-size: 56px;
-    padding: var(--space-2) var(--space-5);
-    border: 0;
-    border-radius: var(--radius-full);
-    background: var(--color-action-fill);
-    color: var(--color-on-action);
-    font-size: var(--text-body);
-    font-weight: 700;
-    line-height: var(--leading-tight);
-    transition:
-      background var(--motion-press) var(--ease),
-      scale var(--motion-press) var(--ease);
-  }
-
-  .finish-button:hover,
-  .finish-button:active {
-    background: var(--color-action-fill-pressed);
-  }
-
-  .finish-button:active,
-  .next-card:active {
-    scale: 0.98;
   }
 
   .seal {
@@ -198,14 +162,13 @@ const report = `${SITE.repository}/issues/new?${new URLSearchParams({
     inline-size: var(--target);
     block-size: var(--target);
     border-radius: 50%;
-    background: var(--color-action-fill);
-    color: var(--color-on-action);
+    background: var(--color-done-fill);
+    color: var(--color-on-done);
   }
 
   .seal :global(.icon) {
-    inline-size: 24px;
-    block-size: 24px;
-    stroke-width: 2.5;
+    inline-size: var(--icon-size-large);
+    block-size: var(--icon-size-large);
   }
 
   .lesson-end.fresh .seal {
@@ -221,8 +184,8 @@ const report = `${SITE.repository}/issues/new?${new URLSearchParams({
 
   .stamped {
     flex: 1;
-    font-weight: 700;
-    line-height: var(--leading-tight);
+    color: var(--color-done);
+    font: var(--type-body-strong);
   }
 
   .stamped:empty {
@@ -235,84 +198,15 @@ const report = `${SITE.repository}/issues/new?${new URLSearchParams({
 
   .undo {
     flex: none;
-    min-inline-size: var(--target);
-    min-block-size: var(--target);
-    padding: 0 var(--space-2);
-    border: 0;
-    border-radius: var(--radius-small);
-    background: none;
-    color: var(--color-action);
-    font-size: var(--text-small);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    margin-inline-end: calc(-1 * var(--space-2));
   }
 
-  .next-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: var(--space-1) var(--space-4);
-    align-items: center;
-    padding: var(--space-4) var(--space-5);
-    border: 1px solid transparent;
-    border-radius: var(--radius-large);
-    background: var(--color-action-fill);
-    color: var(--color-on-action);
-    line-height: var(--leading-tight);
-    text-decoration: none;
-    transition:
-      background var(--motion-press) var(--ease),
-      scale var(--motion-press) var(--ease);
-  }
-
-  .next-card:hover,
-  .next-card:active {
-    background: var(--color-action-fill-pressed);
-    color: var(--color-on-action);
-  }
-
-  .next-card small,
-  .next-card .meta {
-    color: var(--color-on-action-soft);
-    font-size: var(--text-small);
-    line-height: var(--leading-ui);
-  }
-
-  .next-card b {
-    font-size: var(--text-title-2);
-    font-weight: 700;
-  }
-
-  .next-card > * {
+  .next-card > :not(.go) {
     grid-column: 1;
   }
 
-  .next-card :global(.icon) {
-    grid-row: 1 / span 3;
-    grid-column: 2;
-    inline-size: 24px;
-    block-size: 24px;
-  }
-
-  .next-card.home :global(.icon) {
+  .next-card.home .go {
     grid-row: 1;
-  }
-
-  .waiting .next-card {
-    border-color: var(--color-line);
-    background: var(--color-raised);
-    color: var(--color-ink);
-  }
-
-  .waiting .next-card:hover,
-  .waiting .next-card:active {
-    background: var(--color-sunk);
-    color: var(--color-ink);
-  }
-
-  .waiting .next-card small,
-  .waiting .next-card .meta {
-    color: var(--color-ink-soft);
   }
 
   .ways {
@@ -322,72 +216,27 @@ const report = `${SITE.repository}/issues/new?${new URLSearchParams({
     align-items: center;
     justify-content: space-between;
     margin: 0;
-    font-size: var(--text-small);
-  }
-
-  .ways a {
-    display: inline-flex;
-    gap: var(--space-2);
-    align-items: center;
-    min-block-size: var(--target);
-    color: var(--color-ink-soft);
-    font-weight: 600;
-    text-decoration: none;
   }
 
   .ways .index {
     margin-inline-start: auto;
   }
 
-  .ways a:hover {
-    color: var(--color-action);
-  }
-
-  .report {
-    margin: 0;
-    color: var(--color-ink-soft);
-    font-size: var(--text-small);
-    text-align: center;
-  }
-
-  .report a {
-    display: inline-block;
-    padding-block: var(--space-3);
-    color: var(--color-action);
-    font-weight: 600;
-    text-underline-offset: 0.2em;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .finish-button,
-    .next-card {
-      transition: none;
-    }
-
-    .finish-button:active,
-    .next-card:active {
-      scale: none;
-    }
-
     .lesson-end.fresh .seal {
-      animation: stamp-fade 150ms linear both;
-    }
-  }
-
-  @media print {
-    .finish,
-    .report {
-      display: none;
-    }
-
-    .next-card {
-      border-color: var(--color-line);
+      animation: stamp-fade var(--motion-fade) linear both;
     }
   }
 
   @keyframes stamp-fade {
     from {
       opacity: 0;
+    }
+  }
+
+  @media print {
+    .finish {
+      display: none;
     }
   }
 </style>

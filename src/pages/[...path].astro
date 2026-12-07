@@ -6,18 +6,10 @@ import LessonEnd from '../components/LessonEnd.astro';
 import LessonMap from '../components/LessonMap.astro';
 import LessonPath from '../components/LessonPath.astro';
 import Book from '../layouts/Book.astro';
-import { blockKind } from '../lib/blocks';
 import { loadBook, type Book as BookData } from '../lib/book';
 import { excerpt, questionTotal } from '../lib/markdown';
 import { allNodes, countLeaves, leaves, neighbours, trail, type OutlineNode } from '../lib/outline';
-import {
-  SITE,
-  lessonCount,
-  lessonPosition,
-  minuteCount,
-  questionCount,
-  sectionCount,
-} from '../lib/site';
+import { SITE, lessonCount, lessonPosition, minuteCount } from '../lib/site';
 import { articleData, breadcrumbData } from '../lib/structured-data';
 
 export const getStaticPaths = async () => {
@@ -51,14 +43,8 @@ const lessons = leaves(book.outline);
 const position = lessons.findIndex((lesson) => lesson.id === node.id) + 1;
 const partLessons = leaves(node.children);
 const sections = headings.filter((heading) => heading.depth === 2);
-const steps = sections.filter((heading) => blockKind(heading.text) === undefined).length;
 const questions = questionTotal(body);
 const note = book.notes.get(node.id);
-const meta = [
-  ...(note === undefined ? [] : [minuteCount(note.minutes)]),
-  ...(steps === 0 ? [] : [sectionCount(steps)]),
-  ...(questions === 0 ? [] : [questionCount(questions)]),
-].join('، ');
 ---
 
 <Book
@@ -78,7 +64,7 @@ const meta = [
     <header class="page-head">
       <p class="eyebrow">
         {parent !== undefined && (
-          <a href={parent.href}>
+          <a class="link" href={parent.href}>
             <Icon name="up" />
             {parent.title}
           </a>
@@ -88,9 +74,9 @@ const meta = [
             ? lessonPosition(position, lessons.length)
             : lessonCount(countLeaves(node.children))}
         </span>
+        {isPage && note !== undefined && <span>{minuteCount(note.minutes)}</span>}
       </p>
       <h1>{node.title}</h1>
-      {isPage && <p class="meta">{meta}</p>}
     </header>
     {isPage && sections.length > 0 && <LessonMap headings={sections} />}
     {hasBody && (
@@ -119,11 +105,11 @@ const meta = [
         <Icon name="review" />
       </span>
       <div class="self-check" role="group" aria-label="هل أصبت؟">
-        <button type="button" value="r" aria-pressed="false">
+        <button type="button" class="button outline" value="r" aria-pressed="false">
           <Icon name="check" />
           أصبت
         </button>
-        <button type="button" value="v" aria-pressed="false">
+        <button type="button" class="button outline" value="v" aria-pressed="false">
           <Icon name="review" />
           سأراجعه
         </button>
@@ -202,42 +188,14 @@ const meta = [
 
 <style>
   .page-head {
-    margin-block: var(--space-2) var(--space-6);
-  }
-
-  .eyebrow {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-3);
-    align-items: center;
-    min-block-size: var(--target);
-    margin: 0;
-    color: var(--color-ink-soft);
-    font-size: var(--text-small);
-    font-weight: 600;
-  }
-
-  .eyebrow a {
-    display: inline-flex;
-    gap: var(--space-1);
-    align-items: center;
-    min-block-size: var(--target);
-    font-weight: 700;
-    text-decoration: none;
-  }
-
-  .meta {
-    margin: var(--space-2) 0 0;
-    color: var(--color-ink-soft);
-    font-size: var(--text-small);
-    font-weight: 600;
+    margin-block: 0 var(--space-4);
   }
 
   .contents {
-    margin-block-start: var(--space-6);
+    margin-block-start: var(--space-5);
   }
 
   article > :global(.hero-card) {
-    margin-block-start: var(--space-6);
+    margin-block-start: var(--space-5);
   }
 </style>

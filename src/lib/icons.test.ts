@@ -39,7 +39,7 @@ describe('iconElement', () => {
 });
 
 describe('the icons in the stylesheet', () => {
-  const css = readFileSync(new URL('../styles/global.css', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../styles/tokens.css', import.meta.url), 'utf8');
 
   it.each([
     ['check', Check],

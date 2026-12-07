@@ -1,0 +1,155 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  --width-frame: var(--width-reading);
+
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font: var(--type-body);
+  overflow-wrap: break-word;
+}
+
+@media (width >= 60rem) {
+  body[data-frame="book"] {
+    --width-frame: var(--width-book);
+  }
+
+  body:is([data-frame="sidebar"], [data-frame="lesson"]) {
+    --width-frame: calc(var(--width-nav) + var(--space-16) + var(--width-reading));
+  }
+}
+
+@media (width >= 80rem) {
+  body[data-frame="lesson"] {
+    --width-frame: calc(
+      var(--width-nav) + var(--width-reading) + var(--width-aside) + 2 * var(--space-16)
+    );
+  }
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font: var(--type-heading);
+  text-wrap: balance;
+}
+
+h1 {
+  font: var(--type-display);
+}
+
+:where(a, button, summary) {
+  border-radius: var(--radius-small);
+  -webkit-tap-highlight-color: var(--color-press);
+}
+
+:where(button) {
+  font: inherit;
+  cursor: pointer;
+}
+
+:where(summary) {
+  cursor: pointer;
+}
+
+a {
+  color: var(--color-action);
+  text-underline-offset: 0.3em;
+}
+
+em {
+  font-style: normal;
+  font-weight: var(--weight-bold);
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--color-action);
+  outline-offset: var(--focus-offset);
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.icon {
+  flex: none;
+  inline-size: var(--icon-size);
+  block-size: var(--icon-size);
+}
+
+.top-strip {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: var(--layer-strip);
+  block-size: var(--size-strip);
+  background: var(--color-page);
+  pointer-events: none;
+}
+
+.top-strip.reading::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0 100%;
+  block-size: var(--size-strip-bar);
+  background: var(--color-edge);
+}
+
+@supports (animation-timeline: scroll()) {
+  .top-strip.reading::after {
+    animation-name: reading;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes reading {
+  to {
+    inset-inline-end: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: var(--motion-page);
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: calc(var(--size-strip) + var(--space-2));
+  inset-inline-start: var(--space-2);
+  z-index: var(--layer-skip);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}

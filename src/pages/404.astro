@@ -10,7 +10,7 @@ import Base from '../layouts/Base.astro';
     </p>
     <h1>الصفحة غير موجودة</h1>
     <p>لم نجد هذه الصفحة.</p>
-    <a class="button" href="/">
+    <a class="home button filled large" href="/">
       <Icon name="back" />
       العودة إلى الفهرس
     </a>
@@ -31,8 +31,7 @@ import Base from '../layouts/Base.astro';
   }
 
   h1 {
-    font-size: var(--text-title-2);
-    line-height: var(--leading-tight);
+    font: var(--type-heading);
   }
 
   p {
@@ -42,53 +41,13 @@ import Base from '../layouts/Base.astro';
 
   .code {
     margin: 0 0 var(--space-2);
-    font-size: min(3.75rem, 96px);
-    font-weight: 700;
-    line-height: var(--leading-title);
+    color: var(--color-ink-soft);
+    font: var(--type-display);
   }
 
-  .button {
-    display: flex;
-    gap: var(--space-2);
-    align-items: center;
-    justify-content: center;
+  .home {
     inline-size: 100%;
-    min-block-size: 56px;
-    max-inline-size: 22rem;
+    max-inline-size: var(--size-button-wide);
     margin-block-start: var(--space-8);
-    padding: var(--space-2) var(--space-5);
-    border-radius: var(--radius-full);
-    background: var(--color-action-fill);
-    color: var(--color-on-action);
-    font-weight: 700;
-    text-decoration: none;
-    transition:
-      background var(--motion-press),
-      scale var(--motion-press) var(--ease);
-  }
-
-  .button:hover,
-  .button:active {
-    background: var(--color-action-fill-pressed);
-  }
-
-  .button:active {
-    scale: 0.98;
-  }
-
-  .button:focus-visible {
-    outline-color: var(--color-on-action);
-    outline-offset: -5px;
-    border-radius: var(--radius-full);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .button {
-      transition: background var(--motion-press);
-    }
-
-    .button:active {
-      scale: none;
-    }
   }
 </style>

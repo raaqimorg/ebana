@@ -1,0 +1,516 @@
+.prose {
+  counter-reset: step question;
+  font: var(--type-reading);
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.prose > :first-child {
+  margin-block-start: 0;
+}
+
+.prose :is(p, ul, ol, blockquote) {
+  margin-block: 0 var(--flow);
+}
+
+.prose strong {
+  font-weight: var(--weight-bold);
+}
+
+.prose :is(h2, h3) {
+  scroll-margin-block-start: var(--space-6);
+}
+
+.prose h2 {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin-block: var(--space-10) var(--space-2);
+  font: var(--type-heading);
+}
+
+.prose h3 {
+  margin-block: var(--space-6) var(--space-1);
+  font: var(--type-subheading);
+}
+
+.prose h2:not([data-block])::before {
+  counter-increment: step;
+  content: counter(step, arabic-indic);
+}
+
+.prose :is(ul, ol) {
+  padding-inline-start: var(--list-indent);
+}
+
+.prose li {
+  margin-block-end: var(--flow-item);
+}
+
+.prose ul {
+  list-style: none;
+}
+
+.prose ul > li {
+  position: relative;
+}
+
+.prose ul > li::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(0.9em - var(--size-bullet) / 2);
+  inset-inline-start: var(--bullet-indent);
+  inline-size: var(--size-bullet);
+  block-size: var(--size-bullet);
+  border-radius: 50%;
+  background: var(--color-edge);
+}
+
+.prose ol {
+  list-style-type: arabic-indic;
+}
+
+.prose ol > li::marker {
+  color: var(--color-ink-soft);
+  font: var(--type-label);
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-inline-start: var(--space-4);
+  border-inline-start: var(--border-hairline);
+}
+
+.prose p.example {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-medium);
+  background: var(--color-fill);
+}
+
+.prose strong.lead {
+  margin-inline-end: var(--space-1);
+  color: var(--color-ink-soft);
+  font: var(--type-label);
+}
+
+.table-frame {
+  margin-block: var(--space-4) var(--space-5);
+  container: table / inline-size;
+}
+
+.prose table {
+  inline-size: 100%;
+  overflow: hidden;
+  border: var(--border-hairline);
+  border-radius: var(--radius-medium);
+  border-spacing: 0;
+  border-collapse: separate;
+  font: var(--type-table);
+}
+
+.prose :is(th, td) {
+  padding: var(--space-2) var(--space-3);
+  font-weight: var(--weight-regular);
+  text-align: start;
+  vertical-align: top;
+}
+
+.prose tbody tr + tr > * {
+  border-block-start: var(--border-hairline);
+}
+
+.prose tbody tr.continues > * {
+  border-block-start: 0;
+}
+
+.prose thead th {
+  background: var(--color-fill);
+  color: var(--color-ink-soft);
+  font: var(--type-label);
+  vertical-align: middle;
+}
+
+.prose tbody th {
+  font-weight: var(--weight-bold);
+}
+
+.prose td.empty::after {
+  content: "";
+  display: block;
+  inline-size: var(--size-empty-dash);
+  block-size: var(--size-path-line);
+  margin-block: var(--empty-dash-gap);
+  border-radius: var(--radius-full);
+  background: var(--color-line);
+}
+
+.table-frame.worked thead {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.table-frame.worked :is(th, td) {
+  vertical-align: baseline;
+}
+
+.table-frame.worked .sentence th {
+  background: var(--color-fill);
+  font: var(--type-reading);
+  font-weight: var(--weight-bold);
+}
+
+.table-frame.worked tbody + tbody .sentence th {
+  border-block-start: var(--border-hairline);
+}
+
+.table-frame.worked th.word {
+  inline-size: 1%;
+  padding-inline-end: var(--space-1);
+  white-space: nowrap;
+}
+
+@container table (width < 14rem) {
+  .table-frame.worked tr:not(.sentence),
+  .table-frame.worked tr:not(.sentence) > * {
+    display: block;
+    inline-size: auto;
+  }
+
+  .table-frame.worked th.word {
+    padding-block-end: 0;
+    white-space: normal;
+  }
+
+  .table-frame.worked th.word + td {
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+}
+
+@container table (width < 34rem) {
+  .table-frame.stack :is(table, tbody) {
+    display: block;
+  }
+
+  .table-frame.stack thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .table-frame.stack tbody tr {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0 var(--space-3);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .table-frame.stack tbody tr + tr {
+    border-block-start: var(--border-hairline);
+  }
+
+  .table-frame.stack tbody tr.continues {
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
+
+  .table-frame.stack tbody :is(th, td) {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    align-items: baseline;
+    padding: 0;
+    border: 0;
+  }
+
+  .table-frame.stack tbody th {
+    display: block;
+    margin-block-end: var(--space-1);
+  }
+
+  .table-frame.stack td:not([data-label]) {
+    display: none;
+  }
+
+  .table-frame.stack td.empty .value {
+    display: none;
+  }
+
+  .table-frame.stack td.empty::after {
+    align-self: center;
+    background: var(--color-edge);
+  }
+
+  .table-frame.stack td[data-label]::before {
+    content: attr(data-label);
+    content: attr(data-label) / "";
+    color: var(--color-ink-soft);
+    font: var(--type-caption);
+  }
+
+  @supports not (grid-template-columns: subgrid) {
+    .table-frame.stack tbody :is(th, td) {
+      display: block;
+    }
+
+    .table-frame.stack td[data-label]::before {
+      display: block;
+    }
+  }
+}
+
+@container table (width < 17rem) {
+  .table-frame.grid :is(table, tbody, tbody th, td) {
+    display: block;
+  }
+
+  .table-frame.grid thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .table-frame.grid tbody tr {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .table-frame.grid tbody tr + tr {
+    border-block-start: var(--border-hairline);
+  }
+
+  .table-frame.grid tbody :is(th, td) {
+    padding: 0;
+    border: 0;
+  }
+
+  .table-frame.grid td:not([data-label]) {
+    display: none;
+  }
+
+  .table-frame.grid td[data-label]::before {
+    content: attr(data-label);
+    content: attr(data-label) / "";
+    display: block;
+    color: var(--color-ink-soft);
+    font: var(--type-caption);
+  }
+}
+
+.prose .block.recap {
+  margin-block: var(--space-8) 0;
+  padding: var(--space-4);
+}
+
+.prose .block.recap h2 {
+  margin-block: 0 var(--space-2);
+  font: var(--type-subheading);
+}
+
+.prose .block.recap ul {
+  margin: 0;
+}
+
+.prose .block.recap li:last-child {
+  margin: 0;
+}
+
+.prose .practice-note {
+  margin: 0 0 var(--space-3);
+  color: var(--color-ink-soft);
+  font: var(--type-small);
+}
+
+.prose [data-tally]:not(:empty) {
+  display: block;
+  color: var(--color-done);
+  font-weight: var(--weight-medium);
+}
+
+.prose .question {
+  counter-increment: question;
+  margin-block-end: var(--space-2);
+  overflow: hidden;
+}
+
+.prose .question > summary {
+  position: relative;
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  padding-inline-start: calc(var(--space-4) + var(--size-ring) + var(--space-3));
+  border-radius: calc(var(--radius) - var(--line-width));
+  list-style: none;
+}
+
+.prose .question > summary::before,
+.prose .question .stamp {
+  position: absolute;
+  inset-block-start: calc(var(--space-3) + 0.3em);
+  inset-inline-start: var(--space-4);
+  display: grid;
+  place-items: center;
+  inline-size: var(--size-ring);
+  block-size: var(--size-ring);
+  border-radius: 50%;
+}
+
+.prose .question > summary::before {
+  content: counter(question, arabic-indic);
+  background: var(--color-fill);
+  color: var(--color-ink-soft);
+  font: var(--type-label);
+}
+
+.prose .question > summary::after {
+  content: "أظهر الجواب";
+  content: "أظهر الجواب" / "";
+  display: block;
+  color: var(--color-action);
+  font: var(--type-small-strong);
+}
+
+.prose .question[open] > summary {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.prose .question[open] > summary::after {
+  content: "أخف الجواب";
+  content: "أخف الجواب" / "";
+}
+
+.prose .question .stamp {
+  display: none;
+  color: var(--color-ink);
+}
+
+.prose .question .stamp .icon {
+  display: none;
+  inline-size: 60%;
+  block-size: 60%;
+}
+
+.prose .question[data-mark] > summary::before {
+  content: "";
+}
+
+.prose .question[data-mark] .stamp {
+  display: grid;
+}
+
+.prose .question[data-mark="r"] > summary::before {
+  background: var(--color-done-fill);
+}
+
+.prose .question[data-mark="r"] .stamp {
+  color: var(--color-on-done);
+}
+
+.prose .question[data-mark="r"] .stamp .icon:first-child,
+.prose .question[data-mark="v"] .stamp .icon:last-child {
+  display: block;
+}
+
+.prose .question .answer {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-block-start: var(--border-hairline);
+}
+
+.prose .question .answer > :first-child {
+  margin-block-start: 0;
+}
+
+.self-check {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--size-button-min), 1fr));
+  gap: var(--space-2);
+  margin-block-start: var(--space-2);
+}
+
+@keyframes ring-pop {
+  50% {
+    scale: 1.15;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .prose .question.fresh[data-mark="r"] > summary::before,
+  .prose .question.fresh[data-mark="r"] .stamp {
+    animation: ring-pop var(--motion-pop) var(--ease);
+  }
+
+  .prose .question::details-content {
+    opacity: 0;
+    translate: 0 var(--space-1);
+    transition:
+      opacity var(--motion-reveal) var(--ease),
+      translate var(--motion-reveal) var(--ease),
+      content-visibility var(--motion-reveal) allow-discrete;
+  }
+
+  .prose .question[open]::details-content {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+.prose .block.sources {
+  margin-block-start: var(--space-5);
+  border-block: var(--border-hairline);
+}
+
+.prose .block.sources > summary {
+  justify-content: start;
+  min-block-size: var(--space-12);
+}
+
+.prose .block.sources h2 {
+  margin: 0;
+  font: var(--type-body-strong);
+}
+
+.prose .block.sources .count {
+  margin-inline-end: auto;
+  color: var(--color-ink-soft);
+  font: var(--type-small);
+}
+
+.prose .block.sources ul {
+  margin: 0;
+  padding: 0;
+  border-block-start: var(--border-hairline);
+  color: var(--color-ink-soft);
+  font: var(--type-small);
+}
+
+.prose .block.sources li {
+  margin: 0;
+  padding-block: var(--space-2);
+  border-block-end: var(--border-hairline);
+}
+
+.prose .block.sources li::before {
+  content: none;
+}
+
+.prose .block.sources li:last-child {
+  border-block-end: 0;
+}
+
+.prose .block.sources a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target);
+  font-weight: var(--weight-medium);
+}

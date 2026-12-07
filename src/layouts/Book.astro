@@ -31,7 +31,7 @@ const wide = hasAside ? 'lesson' : 'sidebar';
             <>
               {part.children.length > 0 && (
                 <a
-                  class="part"
+                  class="part link plain"
                   href={part.href}
                   aria-current={current === part.id ? 'page' : undefined}
                 >
@@ -73,22 +73,12 @@ const wide = hasAside ? 'lesson' : 'sidebar';
 
   .part {
     display: flex;
-    align-items: center;
-    min-block-size: var(--target);
     margin-block-start: var(--space-4);
-    color: var(--color-ink);
-    font-size: var(--text-body);
-    font-weight: 700;
-    text-decoration: none;
+    font: var(--type-body-strong);
   }
 
   .part:first-child {
     margin-block-start: 0;
-  }
-
-  .part[aria-current='page'],
-  .part:active {
-    color: var(--color-action);
   }
 
   @media (width >= 60rem) {
@@ -110,7 +100,6 @@ const wide = hasAside ? 'lesson' : 'sidebar';
       margin-inline: calc(-1 * var(--space-3));
       padding-inline: var(--space-3);
       overflow-y: auto;
-      font-size: var(--text-small);
       scrollbar-width: thin;
     }
   }

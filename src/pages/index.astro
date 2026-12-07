@@ -15,7 +15,7 @@ const span =
   firstPart !== undefined && lastPart !== undefined && firstPart !== lastPart
     ? `من ${firstPart.title} إلى ${lastPart.title}، في ${lessonCount(lessons.length)}.`
     : `في ${lessonCount(lessons.length)}.`;
-const description = `تعلّم النحو العربي ${span}`;
+const description = `تعلم النحو العربي ${span}`;
 ---
 
 <Book
@@ -25,8 +25,7 @@ const description = `تعلّم النحو العربي ${span}`;
   sidebar={false}
 >
   <header class="page-head">
-    <h1>تعلّم النحو العربي</h1>
-    <p>{span}</p>
+    <h1>تعلم النحو العربي</h1>
   </header>
   <HeroCard
     lessons={lessons}
@@ -34,7 +33,6 @@ const description = `تعلّم النحو العربي ${span}`;
     notes={book.notes}
     doneLabel="أتممت الدروس كلها"
     progress
-    tall
   />
   {book.outline.map((part) => (
     <section
@@ -46,7 +44,9 @@ const description = `تعلّم النحو العربي ${span}`;
       {part.children.length > 0 && (
         <div class="part-head">
           <h2 id={`part-${part.id}`}>
-            <a href={part.href}>{part.title}</a>
+            <a class="link plain" href={part.href}>
+              {part.title}
+            </a>
           </h2>
           <span data-count>{lessonCount(countLeaves([part]))}</span>
         </div>
@@ -58,17 +58,11 @@ const description = `تعلّم النحو العربي ${span}`;
 
 <style>
   .page-head {
-    margin-block: var(--space-4) var(--space-6);
-  }
-
-  .page-head p {
-    margin: var(--space-1) 0 0;
-    color: var(--color-ink-soft);
-    font-size: var(--text-small);
+    margin-block: var(--space-2) var(--space-5);
   }
 
   .part {
-    margin-block-start: var(--space-8);
+    margin-block-start: var(--space-6);
   }
 
   .part-head {
@@ -77,29 +71,18 @@ const description = `تعلّم النحو العربي ${span}`;
     gap: 0 var(--space-4);
     align-items: baseline;
     justify-content: space-between;
-    margin-block-end: var(--space-1);
   }
 
   .part-head h2 {
-    font-size: var(--text-title-2);
-    font-weight: 700;
+    font: var(--type-subheading);
   }
 
-  .part-head a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: var(--target);
-    color: var(--color-ink);
-    text-decoration: none;
-  }
-
-  .part-head a:active {
-    color: var(--color-action);
+  .part-head .link {
+    font: inherit;
   }
 
   .part-head span {
     color: var(--color-ink-soft);
-    font-size: var(--text-small);
-    font-weight: 600;
+    font: var(--type-caption);
   }
 </style>

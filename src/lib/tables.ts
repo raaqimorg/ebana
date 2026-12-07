@@ -1,6 +1,5 @@
 import { defineHastPlugin, type HastContent } from 'satteri';
 
-export const SHORT_CELL = 16;
 export const WORKED_HEADER = 'إعرابها';
 export const COLUMN_CAP = 22;
 export const COLUMN_GAP = 2;
@@ -54,17 +53,18 @@ export const tableDemand = (rows: readonly (readonly string[])[]): number => {
   return demand;
 };
 
-const sizeClass = (length: number): Properties => {
-  if (length === 0) return { className: ['empty'] };
-  return length <= SHORT_CELL ? { className: ['short'] } : {};
-};
+const sizeClass = (length: number): Properties => (length === 0 ? { className: ['empty'] } : {});
 
 const valueCell = (cell: Element, header: string | undefined, roles: boolean): Element =>
-  amend(cell, {
-    ...(header === undefined || header === '' ? {} : { dataLabel: header }),
-    ...sizeClass(label(cell).length),
-    ...role('cell', roles),
-  });
+  amend(
+    cell,
+    {
+      ...(header === undefined || header === '' ? {} : { dataLabel: header }),
+      ...sizeClass(label(cell).length),
+      ...role('cell', roles),
+    },
+    [element('span', { className: ['value'] }, cell.children)]
+  );
 
 const titleCell = (cell: Element, roles: boolean, className?: string): Element => {
   if (label(cell) === '') return amend(cell, role('cell', roles));
@@ -170,6 +170,7 @@ const worked = (table: Element, headers: readonly string[]): Element => {
 
 const formOf = (table: Element, headers: readonly string[]): Form => {
   if (headers.at(-1) === WORKED_HEADER) return 'worked';
+  if (headers.length <= 2) return 'grid';
   const rows = [...rowsOf(table, 'thead'), ...rowsOf(table, 'tbody')].map((row) =>
     cellsOf(row).map((cell) => label(cell))
   );

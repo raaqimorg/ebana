@@ -1,6 +1,6 @@
 import { markdownToHtml } from 'satteri';
 import { describe, expect, it } from 'vitest';
-import { COLUMN_CAP, GRID_DEMAND, SHORT_CELL, tableDemand, tables } from './tables';
+import { COLUMN_CAP, GRID_DEMAND, tableDemand, tables } from './tables';
 
 const render = (markdown: string): string =>
   markdownToHtml(markdown, { hastPlugins: [tables] }).html;
@@ -8,7 +8,10 @@ const render = (markdown: string): string =>
 const pair = (first: number, second: number): string =>
   `| أ | ب |\n| --- | --- |\n| ${'ا'.repeat(first)} | ${'ب'.repeat(second)} |\n`;
 
-const WIDE = `| الباب | الرفع | النصب |\n| --- | --- | --- |\n| ${'ا'.repeat(30)} | الضمة | ${'ب'.repeat(SHORT_CELL + 1)} |\n| | | الألف |\n| | الواو | |\n`;
+const triple = (first: number, second: number, third: number): string =>
+  `| أ | ب | ج |\n| --- | --- | --- |\n| ${'ا'.repeat(first)} | ${'ب'.repeat(second)} | ${'ج'.repeat(third)} |\n`;
+
+const WIDE = `| الباب | الرفع | النصب |\n| --- | --- | --- |\n| ${'ا'.repeat(30)} | الضمة | ${'ب'.repeat(17)} |\n| | | الألف |\n| | الواو | |\n`;
 
 describe('tableDemand', () => {
   it('adds the longest cell of each column and two for each column', () => {
@@ -31,13 +34,19 @@ describe('tableDemand', () => {
 
 describe('tables', () => {
   it('draws a table with a demand of 36 as a grid', () => {
-    const html = render(pair(16, 16));
+    const html = render(triple(10, 10, 10));
     expect(GRID_DEMAND).toBe(36);
     expect(html).toContain('<div class="table-frame grid"><table><thead><tr><th>أ</th>');
   });
 
-  it('draws a table with a demand of 37 as a stack', () => {
-    expect(render(pair(16, 17))).toContain('<div class="table-frame stack"><table role="table">');
+  it('draws a table with three columns and a demand of 37 as a stack', () => {
+    expect(render(triple(10, 10, 11))).toContain(
+      '<div class="table-frame stack"><table role="table">'
+    );
+  });
+
+  it('draws a table with two columns as a grid, whatever its demand', () => {
+    expect(render(pair(COLUMN_CAP, COLUMN_CAP))).toContain('<div class="table-frame grid">');
   });
 
   it('gives the frame no tab stop, role, or label', () => {
@@ -49,7 +58,7 @@ describe('tables', () => {
   });
 
   it('labels every other cell with its column header', () => {
-    expect(render(pair(3, 3))).toContain('<td data-label="ب" class="short">ببب</td>');
+    expect(render(pair(3, 3))).toContain('<td data-label="ب"><span class="value">ببب</span></td>');
   });
 
   it('gives a stack the roles of a table', () => {
@@ -58,24 +67,25 @@ describe('tables', () => {
     expect(html).toContain(
       '<tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">'
     );
-    expect(html).toContain('<td data-label="الرفع" class="short" role="cell">الضمة</td>');
+    expect(html).toContain(
+      '<td data-label="الرفع" role="cell"><span class="value">الضمة</span></td>'
+    );
   });
 
   it('gives a grid no roles', () => {
     expect(render(pair(3, 3))).not.toContain('role=');
   });
 
-  it('marks a cell of 16 characters as short', () => {
-    expect(render(pair(1, SHORT_CELL))).toContain('class="short"');
-  });
-
-  it('leaves a longer cell to take the full width', () => {
-    const html = render(WIDE);
-    expect(html).toContain(`<td data-label="النصب" role="cell">${'ب'.repeat(SHORT_CELL + 1)}</td>`);
+  it('wraps the children of each value cell in one span', () => {
+    expect(render('| أ | ب |\n| --- | --- |\n| ا | ب **ج** |\n')).toContain(
+      '<td data-label="ب"><span class="value">ب <strong>ج</strong></span></td>'
+    );
   });
 
   it('marks an empty cell', () => {
-    expect(render(WIDE)).toContain('<td data-label="النصب" class="empty" role="cell"></td>');
+    expect(render(WIDE)).toContain(
+      '<td data-label="النصب" class="empty" role="cell"><span class="value"></span></td>'
+    );
   });
 
   it('marks every row that continues the group above it', () => {
@@ -86,7 +96,9 @@ describe('tables', () => {
   it('does not mark a first row with an empty first cell as a continuation', () => {
     const html = render('| أ | ب |\n| --- | --- |\n| | ب |\n| | ج |\n');
     expect(html).not.toContain('continues');
-    expect(html).toContain('<tr><td></td><td data-label="ب" class="short">ب</td></tr>');
+    expect(html).toContain(
+      '<tr><td></td><td data-label="ب"><span class="value">ب</span></td></tr>'
+    );
   });
 
   it('draws a table whose last header cell is إعرابها as a worked table', () => {

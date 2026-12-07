@@ -1,0 +1,274 @@
+@font-face {
+  font-family: "KFGQPC Naskh";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/kfgqpc-naskh-regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "KFGQPC Naskh";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/kfgqpc-naskh-bold.ttf") format("truetype");
+}
+
+:root {
+  color-scheme: light dark;
+
+  --color-page: light-dark(#fbf7ef, #131210);
+  --color-surface: light-dark(#ffffff, #201e1a);
+  --color-fill: light-dark(#f1eadc, #2a2721);
+  --color-line: light-dark(#e6ddcc, #35312a);
+  --color-edge: light-dark(#8c8576, #8a8272);
+  --color-ink: light-dark(#1c1a17, #f4efe4);
+  --color-ink-soft: light-dark(#676053, #aba393);
+  --color-action: light-dark(#3447c9, #a9b4ff);
+  --color-action-fill: light-dark(#3447c9, #4658d8);
+  --color-action-fill-pressed: light-dark(#2a3aa8, #3a4abd);
+  --color-on-action: #ffffff;
+  --color-on-action-soft: #e3e7ff;
+  --color-done: light-dark(#1a7a4c, #6fd6a0);
+  --color-done-fill: #1a7a4c;
+  --color-done-tint: light-dark(#dff3e7, #12351f);
+  --color-on-done: #ffffff;
+  --color-press: light-dark(rgb(28 26 23 / 0.1), rgb(244 239 228 / 0.14));
+  --color-hover: light-dark(rgb(28 26 23 / 0.05), rgb(244 239 228 / 0.07));
+
+  --font-reading: "KFGQPC Naskh", "Geeza Pro", serif;
+
+  --weight-regular: 400;
+  --weight-medium: 600;
+  --weight-bold: 700;
+
+  --text-caption: min(0.8125rem, 22px);
+  --text-small: min(0.9375rem, 26px);
+  --text-body: min(1rem, 30px);
+  --text-table: min(1.0625rem, 38px);
+  --text-reading: min(1.25rem, 42px);
+  --text-title-3: min(1.125rem, 34px);
+  --text-title-2: min(1.375rem, 40px);
+  --text-title-1: min(1.75rem, 52px);
+
+  --leading-title: 1.25;
+  --leading-tight: 1.35;
+  --leading-caption: 1.4;
+  --leading-ui: 1.5;
+  --leading-table: 1.6;
+  --leading-reading: 1.8;
+
+  --type-display: var(--weight-bold) var(--text-title-1) / var(--leading-title) var(--font-ui);
+  --type-title: var(--weight-bold) var(--text-title-2) / var(--leading-title) var(--font-ui);
+  --type-heading: var(--weight-medium) var(--text-title-2) / var(--leading-tight) var(--font-ui);
+  --type-subheading: var(--weight-medium) var(--text-title-3) / var(--leading-caption)
+    var(--font-ui);
+  --type-body: var(--weight-regular) var(--text-body) / var(--leading-ui) var(--font-ui);
+  --type-body-strong: var(--weight-medium) var(--text-body) / var(--leading-tight) var(--font-ui);
+  --type-small: var(--weight-regular) var(--text-small) / var(--leading-ui) var(--font-ui);
+  --type-small-strong: var(--weight-medium) var(--text-small) / var(--leading-tight) var(--font-ui);
+  --type-caption: var(--weight-regular) var(--text-caption) / var(--leading-caption) var(--font-ui);
+  --type-label: var(--weight-medium) var(--text-caption) / var(--leading-caption) var(--font-ui);
+  --type-reading: var(--weight-regular) var(--text-reading) / var(--leading-reading)
+    var(--font-reading);
+  --type-table: var(--weight-regular) var(--text-table) / var(--leading-table) var(--font-reading);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --gutter: var(--space-5);
+  --flow: 0.7em;
+  --flow-item: 0.25em;
+  --list-indent: 1.1em;
+  --bullet-indent: -0.85em;
+
+  --radius-small: 8px;
+  --radius-medium: 12px;
+  --radius: 16px;
+  --radius-large: 20px;
+  --radius-full: 999px;
+
+  --line-width: 1px;
+  --border-hairline: var(--line-width) solid var(--color-line);
+  --border-control: var(--line-width) solid var(--color-edge);
+  --focus-width: 3px;
+  --focus-offset: 2px;
+  --focus-inset: -5px;
+
+  --target: 44px;
+  --size-row: 52px;
+  --size-large-control: 56px;
+  --size-stop: clamp(32px, 2rem, 48px);
+  --size-stop-compact: clamp(28px, 1.7rem, 40px);
+  --size-chip: clamp(24px, 1.5rem, 40px);
+  --size-ring: min(1.75rem, 40px);
+  --size-chevron: min(1.25rem, 28px);
+  --size-meter: 6px;
+  --size-path-line: 2px;
+  --size-bullet: 6px;
+  --size-strip: 12px;
+  --size-strip-bar: 3px;
+  --size-empty-dash: var(--space-3);
+  --empty-dash-gap: 0.75em;
+  --size-button-min: min(8rem, 100%);
+  --size-button-wide: 22rem;
+  --icon-size: min(1.25em, 28px);
+  --icon-size-large: 24px;
+
+  --width-reading: 36rem;
+  --width-book: 40rem;
+  --width-nav: 16rem;
+  --width-aside: 12rem;
+
+  --layer-strip: 9;
+  --layer-skip: 20;
+
+  --motion-press: 100ms;
+  --motion-reveal: 200ms;
+  --motion-pop: 180ms;
+  --motion-stamp: 320ms;
+  --motion-fade: 150ms;
+  --motion-page: 200ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-stamp: cubic-bezier(0.3, 1.4, 0.5, 1);
+
+  --icon-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html {
+  font-size: 106.25%;
+}
+
+@supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
+  html {
+    font: -apple-system-body;
+  }
+}
+
+@media (width < 22.5rem) {
+  :root {
+    --gutter: var(--space-4);
+  }
+}
+
+@media (width >= 36rem) {
+  :root {
+    --gutter: var(--space-8);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-page: light-dark(#ffffff, #000000);
+    --color-surface: light-dark(#ffffff, #141310);
+    --color-fill: light-dark(#efe9dc, #1c1a16);
+    --color-line: light-dark(#8c8576, #8a8272);
+    --color-edge: light-dark(#4a4336, #bdb5a4);
+    --color-ink: light-dark(#000000, #ffffff);
+    --color-ink-soft: light-dark(#3a352b, #dad3c4);
+    --color-action: light-dark(#1b2670, #c9d1ff);
+    --color-action-fill: light-dark(#1b2670, #c9d1ff);
+    --color-action-fill-pressed: light-dark(#111a52, #e1e6ff);
+    --color-on-action: light-dark(#ffffff, #000000);
+    --color-on-action-soft: light-dark(#ffffff, #000000);
+    --color-done: light-dark(#0d5434, #9be8bf);
+    --color-done-fill: light-dark(#0d5434, #9be8bf);
+    --color-done-tint: light-dark(#d4efde, #0b2a17);
+    --color-on-done: light-dark(#ffffff, #000000);
+    --color-press: light-dark(rgb(0 0 0 / 0.16), rgb(255 255 255 / 0.22));
+  }
+}
+
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --color-page: #fbf7ef;
+    --color-surface: #ffffff;
+    --color-fill: #f1eadc;
+    --color-line: #e6ddcc;
+    --color-edge: #8c8576;
+    --color-ink: #1c1a17;
+    --color-ink-soft: #676053;
+    --color-action: #3447c9;
+    --color-action-fill: #3447c9;
+    --color-action-fill-pressed: #2a3aa8;
+    --color-done: #1a7a4c;
+    --color-done-tint: #dff3e7;
+    --color-press: rgb(28 26 23 / 0.1);
+    --color-hover: rgb(28 26 23 / 0.05);
+  }
+
+  :root[data-theme="dark"] {
+    --color-page: #131210;
+    --color-surface: #201e1a;
+    --color-fill: #2a2721;
+    --color-line: #35312a;
+    --color-edge: #8a8272;
+    --color-ink: #f4efe4;
+    --color-ink-soft: #aba393;
+    --color-action: #a9b4ff;
+    --color-action-fill: #4658d8;
+    --color-action-fill-pressed: #3a4abd;
+    --color-done: #6fd6a0;
+    --color-done-tint: #12351f;
+    --color-press: rgb(244 239 228 / 0.14);
+    --color-hover: rgb(244 239 228 / 0.07);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --color-page: #131210;
+      --color-surface: #201e1a;
+      --color-fill: #2a2721;
+      --color-line: #35312a;
+      --color-edge: #8a8272;
+      --color-ink: #f4efe4;
+      --color-ink-soft: #aba393;
+      --color-action: #a9b4ff;
+      --color-action-fill: #4658d8;
+      --color-action-fill-pressed: #3a4abd;
+      --color-done: #6fd6a0;
+      --color-done-tint: #12351f;
+      --color-press: rgb(244 239 228 / 0.14);
+      --color-hover: rgb(244 239 228 / 0.07);
+    }
+  }
+}
+
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+
+    --color-page: #ffffff;
+    --color-surface: #ffffff;
+    --color-fill: #ffffff;
+    --color-line: #999999;
+    --color-edge: #666666;
+    --color-ink: #000000;
+    --color-ink-soft: #333333;
+    --color-action: #000000;
+    --color-action-fill: #ffffff;
+    --color-action-fill-pressed: #ffffff;
+    --color-on-action: #000000;
+    --color-on-action-soft: #333333;
+    --color-done: #000000;
+    --color-done-fill: #ffffff;
+    --color-done-tint: #ffffff;
+    --color-on-done: #000000;
+  }
+}

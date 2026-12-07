@@ -10,7 +10,7 @@ export const PRACTICE_NOTE = 'أجب في نفسك أولا، ثم اكشف ال
 
 const NAMED: ReadonlyMap<string, Kind> = new Map([
   ['خلاصة', 'recap'],
-  ['تدرّب', 'practice'],
+  ['تدرب', 'practice'],
   ['المصادر', 'sources'],
 ]);
 

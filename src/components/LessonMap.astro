@@ -22,12 +22,12 @@ const Title = aside ? 'p' : 'summary';
 ---
 
 <Frame class:list={['lesson-map', { aside }]}>
-  <Title class="title">في هذا الدرس</Title>
+  <Title class:list={['title', { disclosure: !aside }]}>في هذا الدرس</Title>
   <nav aria-label="أقسام الدرس">
     <ol>
       {rows.map(({ heading, kind, number }) => (
         <li>
-          <a href={`#${heading.slug}`}>
+          <a class="row compact" href={`#${heading.slug}`}>
             <span class="chip">{kind === undefined ? number : <Icon name={kind} />}</span>
             {heading.text}
           </a>
@@ -39,40 +39,12 @@ const Title = aside ? 'p' : 'summary';
 
 <style>
   .lesson-map {
-    margin-block-end: var(--space-6);
-    border-block: 1px solid var(--color-line);
+    margin-block-end: var(--space-5);
+    border-block: var(--border-hairline);
   }
 
   .title {
-    font-weight: 700;
-  }
-
-  summary {
-    display: flex;
-    gap: var(--space-3);
-    align-items: center;
-    justify-content: space-between;
-    min-block-size: 48px;
-    list-style: none;
-    cursor: pointer;
-  }
-
-  summary::-webkit-details-marker {
-    display: none;
-  }
-
-  summary::after {
-    content: '';
-    flex: none;
-    inline-size: min(1.25rem, 28px);
-    block-size: min(1.25rem, 28px);
-    background: var(--color-ink-soft);
-    mask: var(--icon-chevron-down) center / contain no-repeat;
-    transition: rotate var(--motion-reveal) var(--ease);
-  }
-
-  [open] > summary::after {
-    rotate: 180deg;
+    font: var(--type-small-strong);
   }
 
   ol {
@@ -81,55 +53,20 @@ const Title = aside ? 'p' : 'summary';
     list-style: none;
   }
 
-  a {
-    display: flex;
-    gap: var(--space-3);
-    align-items: center;
-    min-block-size: var(--target);
-    padding-block: var(--space-1);
-    color: var(--color-ink);
-    font-weight: 600;
-    line-height: var(--leading-tight);
-    text-decoration: none;
-  }
-
-  a:active {
-    color: var(--color-action);
-  }
-
-  .chip {
-    display: grid;
-    flex: none;
-    place-items: center;
-    inline-size: clamp(28px, 1.65rem, 44px);
-    block-size: clamp(28px, 1.65rem, 44px);
-    border-radius: 50%;
-    background: var(--color-sunk);
-    color: var(--color-ink-soft);
-    font-size: var(--text-caption);
-    font-weight: 700;
-    line-height: 1;
-  }
-
   .aside {
     margin: 0;
     border: 0;
-    font-size: var(--text-small);
   }
 
   .aside .title {
     margin: 0 0 var(--space-2);
+    color: var(--color-ink-soft);
+    font: var(--type-label);
   }
 
   @media (width >= 80rem) {
     details.lesson-map {
       display: none;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    summary::after {
-      transition: none;
     }
   }
 

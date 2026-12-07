@@ -2,7 +2,6 @@ import { satteri } from '@astrojs/markdown-satteri';
 import ranges from '@fontsource/ibm-plex-sans-arabic/unicode.json' with { type: 'json' };
 import { defineConfig, fontProviders } from 'astro/config';
 import { blocks } from './src/lib/blocks';
-import { marks } from './src/lib/marks';
 import { SITE } from './src/lib/site';
 import { tables } from './src/lib/tables';
 
@@ -16,7 +15,7 @@ export default defineConfig({
   site: SITE.url,
   trailingSlash: 'always',
   markdown: {
-    processor: satteri({ hastPlugins: [tables, blocks, marks], features: { rawHtml: true } }),
+    processor: satteri({ hastPlugins: [tables, blocks], features: { rawHtml: true } }),
   },
   fonts: [
     {
