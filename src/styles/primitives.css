@@ -342,8 +342,6 @@ button.link {
   min-block-size: var(--target);
   margin-inline: 0;
   padding-inline: var(--space-1);
-  align-items: end;
-  padding-block-end: var(--space-1);
   color: var(--color-ink-soft);
   font: var(--type-label);
 }

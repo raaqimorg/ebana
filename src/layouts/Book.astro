@@ -93,13 +93,14 @@ const wide = hasAside ? 'lesson' : 'sidebar';
 
     .sidebar {
       position: sticky;
-      inset-block-start: var(--space-8);
+      inset-block-start: calc(var(--space-8) - var(--focus-room));
       display: block;
       align-self: start;
-      max-block-size: calc(100dvh - var(--space-16));
-      margin-inline: calc(-1 * var(--space-3));
-      padding-inline: var(--space-3);
+      max-block-size: calc(100dvh - var(--space-16) + 2 * var(--focus-room));
+      margin: calc(-1 * var(--focus-room)) calc(-1 * (var(--space-2) + var(--focus-room)));
+      padding: var(--focus-room) calc(var(--space-2) + var(--focus-room));
       overflow-y: auto;
+      scroll-padding-block: var(--focus-room);
       scrollbar-width: thin;
     }
   }

@@ -7,7 +7,7 @@ Every page is built from tokens, primitives, and components. Nothing goes outsid
 1. A raw value lives in `src/styles/tokens.css` and nowhere else. Every other file uses `var(--token)`.
 2. Each color has one job. Indigo: yours to tap, and where you are. Green: done or correct. Neutrals: everything else. Red is not in the palette.
 3. Weight is a signal, so it is rare. 700 belongs to the page's h1, a card's title, and the author's own emphasis. 600 belongs to headings, labels, and the place you are. Everything else is 400.
-4. Every tappable is a primitive, and the primitive owns its states and its shape. The hover fill, the pressed fill, the iOS tap highlight, and the focus ring all follow the element's own radius.
+4. Every tappable is a primitive, and the primitive owns its states and its shape. The hover fill, the pressed fill, the iOS tap highlight, and the focus ring all follow the element's own radius. The ring draws outside the element, `--focus-room` wide, so whatever holds a tappable leaves that room: the header clears the top strip by it, a scroll box (the sidebar) pads by it, and `scroll-padding` on the page and on the sidebar keeps a ring in view when Tab scrolls to it.
 5. A component composes primitives and sets layout. It never writes a state: the lint refuses `:hover`, `:active`, `:focus`, and `:focus-visible` in `src/components/`, `src/pages/`, and `src/layouts/`.
 6. Interface text, everything set in IBM Plex, carries no tashkeel. Only the reading text, in KFGQPC Naskh, does. `src/lib/interface-text.test.ts` checks every string in `src/` and the titles, headings, and table headers in `content/`.
 
