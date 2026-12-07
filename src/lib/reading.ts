@@ -1,5 +1,5 @@
-export const LESSON_KEY = 'sibawayh:lesson';
-export const FINISHED_KEY = 'sibawayh:finished';
+export const LESSON_KEY = 'ebana:lesson';
+export const FINISHED_KEY = 'ebana:finished';
 
 export const rememberLesson = (open: () => Storage, href: string): void => {
   try {
@@ -74,7 +74,7 @@ export const resumeLesson = (
   return { state: 'next', href: after ?? firstOpen };
 };
 
-export const PRACTICE_KEY = 'sibawayh:practice';
+export const PRACTICE_KEY = 'ebana:practice';
 
 export type Mark = 'r' | 'v' | '-';
 
@@ -141,7 +141,7 @@ export const reviewLessons = (open: () => Storage): readonly string[] => {
   }
 };
 
-export const THEME_KEY = 'sibawayh:theme';
+export const THEME_KEY = 'ebana:theme';
 
 export type Theme = 'light' | 'dark';
 

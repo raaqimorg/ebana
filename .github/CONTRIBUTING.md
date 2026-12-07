@@ -2,7 +2,7 @@
 
 ## Start with an issue
 
-Every pull request links an [issue](https://github.com/raaqimorg/sibawayh/issues). For a security vulnerability, see [SECURITY.md](SECURITY.md).
+Every pull request links an [issue](https://github.com/raaqimorg/ebana/issues). For a security vulnerability, see [SECURITY.md](SECURITY.md).
 
 - To fix a page (a wrong rule, a missing case, a typo), use the **Content correction** form, with the page.
 - To change the site, use the **Bug report** form. For a larger change, agree on the approach in the issue before you write code.
@@ -36,7 +36,7 @@ Install the [GitHub CLI](https://cli.github.com) and run `gh auth login`, so an 
 Every commit carries an author email, and a push publishes it. These steps make this clone commit only with the address you choose, such as your GitHub no-reply address.
 
 1. Set the address for this clone: `git config --local user.email <address>`.
-2. Turn on the guard: `git config --local sibawayh.allowedEmail "$(git config --local user.email)"`.
+2. Turn on the guard: `git config --local ebana.allowedEmail "$(git config --local user.email)"`.
    - The hooks then refuse any commit or push with another address as author, committer, or trailer (such as `Co-authored-by:`), including one an agent or a script sets.
    - The address stays in `.git/config`, never committed.
 3. Optional: list words that must never leave your machine, one regular expression per line, in `.git/info/forbidden-terms`. The hooks refuse a commit or push that holds one in a file, a file name, or a message.

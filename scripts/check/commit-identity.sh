@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-allowed="$(git config --local --get sibawayh.allowedEmail || true)"
+allowed="$(git config --local --get ebana.allowedEmail || true)"
 [[ -n "${allowed}" ]] || exit 0
 
 refuse() {
   echo "[commit-identity] $1" >&2
-  echo "[commit-identity] only the address in this clone's sibawayh.allowedEmail may author, commit, or co-author here" >&2
+  echo "[commit-identity] only the address in this clone's ebana.allowedEmail may author, commit, or co-author here" >&2
   exit 1
 }
 

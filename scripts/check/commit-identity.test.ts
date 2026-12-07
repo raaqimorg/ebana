@@ -54,7 +54,7 @@ beforeAll(() => {
   root = mkdtempSync(join(tmpdir(), 'commit-identity-'));
   work = join(root, 'work');
   gitIn(root, ['init', '-q', '-b', 'main', 'work']);
-  git(['config', '--local', 'sibawayh.allowedEmail', ALLOWED]);
+  git(['config', '--local', 'ebana.allowedEmail', ALLOWED]);
   commit('base');
   git(['update-ref', 'refs/remotes/origin/main', 'HEAD']);
 });
@@ -70,13 +70,13 @@ describe('the scratch repositories', () => {
     const inherited = process.env['GIT_DIR'];
     process.env['GIT_DIR'] = join(decoy, '.git');
     try {
-      git(['config', '--local', 'sibawayh.probe', 'scratch']);
+      git(['config', '--local', 'ebana.probe', 'scratch']);
     } finally {
       if (inherited === undefined) delete process.env['GIT_DIR'];
       else process.env['GIT_DIR'] = inherited;
     }
     expect(readFileSync(join(decoy, '.git', 'config'), 'utf8')).not.toContain('probe');
-    expect(git(['config', '--local', '--get', 'sibawayh.probe'])).toBe('scratch');
+    expect(git(['config', '--local', '--get', 'ebana.probe'])).toBe('scratch');
   });
 });
 

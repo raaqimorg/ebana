@@ -1,7 +1,7 @@
 export const SITE = {
-  name: 'سيبويه',
-  url: 'https://sibawayh.raaqim.org',
-  repository: 'https://github.com/raaqimorg/sibawayh',
+  name: 'إبانة',
+  url: 'https://ebana.raaqim.org',
+  repository: 'https://github.com/raaqimorg/ebana',
   locale: 'ar_SA',
 } as const;
 

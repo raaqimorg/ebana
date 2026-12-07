@@ -1,13 +1,13 @@
-<h1 align="center">Sibawayh <sub dir="rtl">سيبويه</sub></h1>
+<h1 align="center">Ebana <sub dir="rtl">إبانة</sub></h1>
 
 <p align="center">Arabic grammar as a tree, on the outline of the book النحو الصغير</p>
 
 <p align="center">
-  <a href="https://github.com/raaqimorg/sibawayh/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/raaqimorg/sibawayh/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/raaqimorg/ebana/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/raaqimorg/ebana/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-blue.svg"></a>
 </p>
 
-[sibawayh.raaqim.org](https://sibawayh.raaqim.org) is a study site for Arabic grammar. It takes its outline from النحو الصغير by سليمان العيوني, a short book of Arabic grammar. Like most grammar books, the book is a tree: parts hold chapters, and chapters hold sections. The site shows that shape, so a student always sees where a topic sits in the whole.
+[ebana.raaqim.org](https://ebana.raaqim.org) is a study site for Arabic grammar. It takes its outline from النحو الصغير by سليمان العيوني, a short book of Arabic grammar. Like most grammar books, the book is a tree: parts hold chapters, and chapters hold sections. The site shows that shape, so a student always sees where a topic sits in the whole.
 
 The book is the map, not the subject. Each page explains its topic beyond the book, with examples and a worked إعراب, and every fact on it is confirmed by two independent sources, which the page lists. It has no accounts and no tracking, and it makes no third-party request. It keeps four values in your browser's local storage: the last lesson you opened, so the book's page can offer to continue, the lessons you marked as finished, so the outline can show your progress, how you marked each practice question, so a lesson can show what you wanted to review, and the theme you picked, if you picked one. None of them leaves your device.
 
@@ -62,15 +62,15 @@ Astro builds the site to static HTML and CSS, with six small scripts on top: eve
 You need [Bun](https://bun.sh) 1.4 or later.
 
 ```bash
-git clone https://github.com/raaqimorg/sibawayh.git
-cd sibawayh
+git clone https://github.com/raaqimorg/ebana.git
+cd ebana
 bun install      # also turns on the git hooks
 bun run dev      # http://localhost:4321
 ```
 
 ## Contributing
 
-Report a mistake on a page (a wrong rule, a missing case, a typo) with the [Content correction](https://github.com/raaqimorg/sibawayh/issues/new?template=content-correction.yml) form, and a problem with the site with the [Bug report](https://github.com/raaqimorg/sibawayh/issues/new?template=bug-report.yml) form. To change the site or a page:
+Report a mistake on a page (a wrong rule, a missing case, a typo) with the [Content correction](https://github.com/raaqimorg/ebana/issues/new?template=content-correction.yml) form, and a problem with the site with the [Bug report](https://github.com/raaqimorg/ebana/issues/new?template=bug-report.yml) form. To change the site or a page:
 
 1. Open an issue.
 2. Fork the repo, and branch off `main`.
@@ -91,14 +91,14 @@ The pre-commit hook checks the commit identity, the forbidden terms, and the for
 
 ## Contact
 
-[Raaqim](https://raaqim.org) maintains Sibawayh. Raaqim builds Arabic and Islamic digital projects.
+[Raaqim](https://raaqim.org) maintains Ebana. Raaqim builds Arabic and Islamic digital projects.
 
-| For                                                             | Use                                                                                                             |
-| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| A mistake on a page                                             | The [Content correction](https://github.com/raaqimorg/sibawayh/issues/new?template=content-correction.yml) form |
-| A problem with the site                                         | The [Bug report](https://github.com/raaqimorg/sibawayh/issues/new?template=bug-report.yml) form                 |
-| A security report, kept private ([policy](.github/SECURITY.md)) | **Report a vulnerability** on the repository's Security tab                                                     |
-| Anything else                                                   | contact@raaqim.org                                                                                              |
+| For                                                             | Use                                                                                                          |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| A mistake on a page                                             | The [Content correction](https://github.com/raaqimorg/ebana/issues/new?template=content-correction.yml) form |
+| A problem with the site                                         | The [Bug report](https://github.com/raaqimorg/ebana/issues/new?template=bug-report.yml) form                 |
+| A security report, kept private ([policy](.github/SECURITY.md)) | **Report a vulnerability** on the repository's Security tab                                                  |
+| Anything else                                                   | contact@raaqim.org                                                                                           |
 
 ## License
 

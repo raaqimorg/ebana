@@ -1,17 +1,17 @@
 {
-  "name": "sibawayh",
+  "name": "ebana",
   "version": "0.1.0",
   "private": true,
   "description": "Arabic grammar as a tree, on the outline of النحو الصغير.",
   "license": "MIT",
   "author": "Raaqim (https://raaqim.org)",
-  "homepage": "https://sibawayh.raaqim.org",
+  "homepage": "https://ebana.raaqim.org",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/raaqimorg/sibawayh.git"
+    "url": "git+https://github.com/raaqimorg/ebana.git"
   },
   "bugs": {
-    "url": "https://github.com/raaqimorg/sibawayh/issues"
+    "url": "https://github.com/raaqimorg/ebana/issues"
   },
   "funding": "https://github.com/sponsors/raaqimorg",
   "type": "module",
