@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { excerpt, tables } from './markdown';
+import { excerpt } from './markdown';
 
 describe('excerpt', () => {
   it('takes the opening paragraph and drops its Markdown', () => {
@@ -18,14 +18,5 @@ describe('excerpt', () => {
 
   it('returns nothing for an empty body', () => {
     expect(excerpt('')).toBeUndefined();
-  });
-});
-
-describe('tables', () => {
-  it('reads each table into a header and rows', () => {
-    const markdown = 'نص\n\n| الجملة | المبتدأ |\n| --- | --- |\n| زيد مجتهد | **زيد** |\n\nنص';
-    expect(tables(markdown)).toEqual([
-      { header: ['الجملة', 'المبتدأ'], rows: [['زيد مجتهد', 'زيد']] },
-    ]);
   });
 });

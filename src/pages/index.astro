@@ -1,14 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
+import OutlineTree from '../components/OutlineTree.astro';
 import StartLink from '../components/StartLink.astro';
-import Base from '../layouts/Base.astro';
+import Book from '../layouts/Book.astro';
 import { loadBook } from '../lib/book';
-import { tables } from '../lib/markdown';
 import { leaves } from '../lib/outline';
 import { lessonCount } from '../lib/site';
 import { siteData } from '../lib/structured-data';
-
-const FEATURED = '/al-kalam/al-jumlah-al-ismiyyah/al-mubtada-wa-al-khabar/';
 
 const book = await loadBook();
 const lessons = leaves(book.outline);
@@ -20,120 +17,75 @@ const span =
     ? `من ${firstPart.title} إلى ${lastPart.title}، في ${lessonCount(lessons.length)}.`
     : `في ${lessonCount(lessons.length)}.`;
 const description = `تعلّم النحو العربي ${span}`;
-
-const featured = lessons.find((lesson) => lesson.href === FEATURED);
-const entries = await getCollection('sections');
-const body = entries.find((entry) => entry.id === featured?.id)?.body ?? '';
-const [example] = tables(body);
-const [row] = example?.rows ?? [];
-if (example === undefined || row === undefined || example.header.length !== 5 || row.length !== 5) {
-  throw new Error(
-    `${FEATURED} must open with a table of: the sentence, its subject and parsing, its predicate and parsing`
-  );
-}
-const words = [
-  { word: row[1], role: example.header[1] },
-  { word: row[3], role: example.header[3] },
-];
 ---
 
-<Base description={description} structuredData={[siteData(description)]}>
-  <main id="content" class="landing">
+<Book book={book} description={description} structuredData={[siteData(description)]}>
+  <header class="page-head">
     <h1>تعلّم النحو العربي</h1>
-    <p class="lead">{span}</p>
-    {firstLesson !== undefined && (
-      <p class="action">
-        <StartLink href={firstLesson.href}>ابدأ القراءة</StartLink>
-      </p>
-    )}
-    <ol class="example" aria-label={row[0]}>
-      {words.map((item) => (
-        <li>
-          <span class="word">{item.word}</span>
-          <span class="role">{item.role}</span>
-        </li>
-      ))}
-    </ol>
-  </main>
-</Base>
+    <p class="count">{span}</p>
+  </header>
+  {firstLesson !== undefined && (
+    <p class="cta">
+      <StartLink href={firstLesson.href}>ابدأ القراءة</StartLink>
+    </p>
+  )}
+  <section class="contents" aria-labelledby="contents-title">
+    <h2 id="contents-title">المحتويات</h2>
+    {book.outline.map((part) => (
+      <div class="part">
+        <h3>
+          <a href={part.href}>{part.title}</a>
+        </h3>
+        <OutlineTree nodes={part.children} />
+      </div>
+    ))}
+  </section>
+</Book>
 
 <style>
-  .landing {
-    display: grid;
-    justify-items: center;
-    inline-size: 100%;
-    max-inline-size: var(--width-reading);
-    margin-inline: auto;
-    padding: var(--space-24) var(--space-5);
-    text-align: center;
+  .page-head {
+    margin-block-end: var(--space-8);
   }
 
   h1 {
     margin: 0;
-    font-family: var(--font-content);
-    font-size: var(--text-display);
-    line-height: 1.25;
   }
 
-  .lead {
-    margin: var(--space-3) 0 0;
+  .count {
+    margin: var(--space-2) 0 0;
     color: var(--color-ink-muted);
+  }
+
+  .cta {
+    margin-block: var(--space-8) 0;
+  }
+
+  .contents {
+    margin-block-start: var(--space-12);
+    padding-block-start: var(--space-8);
+    border-block-start: 1px solid var(--color-line);
+  }
+
+  .contents h2 {
+    margin: 0 0 var(--space-6);
     font-size: var(--text-title-3);
   }
 
-  .action {
-    margin: var(--space-8) 0 0;
+  .part + .part {
+    margin-block-start: var(--space-8);
   }
 
-  .example {
-    display: flex;
-    gap: var(--space-12);
-    justify-content: center;
-    margin: var(--space-16) 0 0;
-    padding: 0;
-    list-style: none;
+  .part h3 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-body);
   }
 
-  .example li {
-    display: grid;
-    gap: var(--space-2);
-    justify-items: center;
-    animation: rise 500ms var(--ease) 400ms backwards;
+  .part h3 a {
+    color: var(--color-ink);
+    text-decoration: none;
   }
 
-  .example li:last-child {
-    animation-delay: 800ms;
-  }
-
-  .word {
-    padding-block-end: var(--space-2);
-    border-block-end: 3px solid var(--color-accent);
-    font-family: var(--font-content);
-    font-size: var(--text-example);
-    font-weight: 700;
-    line-height: 1.4;
-  }
-
-  .example li:last-child .word {
-    border-block-end-color: var(--color-ink);
-  }
-
-  .role {
-    color: var(--color-ink-muted);
-    font-size: var(--text-small);
-    font-weight: 600;
-  }
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      translate: 0 var(--space-2);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .example li {
-      animation: none;
-    }
+  .part h3 a:hover {
+    color: var(--color-accent-strong);
   }
 </style>

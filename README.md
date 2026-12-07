@@ -13,7 +13,7 @@ The book is the map, not the subject. Each page explains its topic beyond the bo
 
 ## What it does
 
-- **Gets out of the way.** The landing page is a headline, one line, one button, and one parsed sentence read from a lesson.
+- **Gets out of the way.** No landing page: the site opens on the book's contents, beside the same sidebar as every other page.
 - **Teaches in order.** Each chapter page says where it sits in the book ("الدرس ٦ من ١٦"), lists its sections, ends with a recap and practice questions whose answers open on a tap, and links to the pages before and after it. No JavaScript.
 - **Explains every chapter.** Each chapter has a page that explains it and lists its sources, with the path back to its part and links to the pages before and after it.
 - **Reads in Arabic.** Every page is right to left, with Arabic-Indic digits. The interface is set in IBM Plex Sans Arabic, and the text you read in KFGQPC Naskh.

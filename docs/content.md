@@ -67,8 +67,6 @@ The book is the map, not the limit. A page explains its topic so a student can u
 6. `## تدرّب`: a few questions, each a `<details>` whose `<summary>` is the question and whose body is the answer. A question applies a rule the page states to an example a source gives, or to your own example by that rule. Its answer adds no fact the page does not already state and source.
 7. `## المصادر`: the sources the page used. Each line gives the author, the title as a link to the passage, and the section.
 
-The landing page shows the first row of the first table of المبتدأ والخبر, so that table must keep five columns (the sentence, the subject, its إعراب, the predicate, its إعراب), or the build fails **(build)**.
-
 Use the Markdown the reading style covers: `##` and `###` headings, paragraphs, lists, bold, block quotes, tables, and the `<details>` questions under `## تدرّب`:
 
 ```markdown
