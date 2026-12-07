@@ -99,7 +99,7 @@
   --border-control: var(--line-width) solid var(--color-edge);
   --focus-width: 3px;
   --focus-offset: 2px;
-  --focus-inset: -5px;
+  --focus-room: calc(var(--focus-width) + var(--focus-offset));
 
   --target: 44px;
   --size-row: 52px;
