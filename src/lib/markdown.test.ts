@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { excerpt } from './markdown';
+import { excerpt, opening, readingMinutes, wordCount } from './markdown';
 
 describe('excerpt', () => {
   it('takes the opening paragraph and drops its Markdown', () => {
@@ -18,5 +18,44 @@ describe('excerpt', () => {
 
   it('returns nothing for an empty body', () => {
     expect(excerpt('')).toBeUndefined();
+  });
+});
+
+describe('opening', () => {
+  it('takes the first paragraph in full, as plain text', () => {
+    expect(opening('# عنوان\n\nالفقرة **الأولى**.\n\nالثانية.')).toBe('الفقرة الأولى.');
+  });
+
+  it('returns nothing when the page has no paragraph', () => {
+    expect(opening('| أ |\n| --- |\n')).toBeUndefined();
+  });
+});
+
+describe('wordCount', () => {
+  it('counts the words in a table, not its rules', () => {
+    expect(wordCount('| أ | ب |\n| --- | --- |\n')).toBe(2);
+  });
+
+  it('counts the words in a question, not its tags', () => {
+    expect(wordCount('<details>\n<summary>ما هو؟</summary>\n\nجواب.\n\n</details>')).toBe(3);
+  });
+
+  it('counts a link by its text', () => {
+    expect(wordCount('**نحو:** جاء [زيد](https://example.com)')).toBe(3);
+  });
+
+  it('counts nothing in an empty body', () => {
+    expect(wordCount('')).toBe(0);
+  });
+});
+
+describe('readingMinutes', () => {
+  it.each([
+    ['', 1],
+    ['كلمة '.repeat(150), 1],
+    ['كلمة '.repeat(225), 2],
+    ['كلمة '.repeat(1529), 10],
+  ])('reads %# in %i minutes', (markdown, minutes) => {
+    expect(readingMinutes(markdown)).toBe(minutes);
   });
 });

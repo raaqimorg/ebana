@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { arabicNumber, lessonCount, lessonPosition } from './site';
+import { THEME, arabicNumber, lessonCount, lessonPosition, minuteCount } from './site';
 
 describe('arabicNumber', () => {
   it('writes a number in Arabic-Indic digits', () => {
@@ -24,5 +25,24 @@ describe('lessonCount', () => {
     [100, '١٠٠ درس'],
   ])('counts %i as %s', (count, label) => {
     expect(lessonCount(count)).toBe(label);
+  });
+});
+
+describe('minuteCount', () => {
+  it.each([
+    [1, 'دقيقة واحدة'],
+    [2, 'دقيقتان'],
+    [4, '٤ دقائق'],
+    [10, '١٠ دقائق'],
+    [11, '١١ دقيقة'],
+  ])('counts %i as %s', (count, label) => {
+    expect(minuteCount(count)).toBe(label);
+  });
+});
+
+describe('THEME', () => {
+  it('matches the page color in the stylesheet', () => {
+    const css = readFileSync(new URL('../styles/global.css', import.meta.url), 'utf8');
+    expect(css).toContain(`--color-page: light-dark(${THEME.light}, ${THEME.dark});`);
   });
 });

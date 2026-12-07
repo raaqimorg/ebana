@@ -1,0 +1,97 @@
+---
+import Icon from './Icon.astro';
+
+type Props = { id: string; title: string };
+
+const { id, title } = Astro.props;
+---
+
+<dialog id={id} class="sheet" aria-labelledby={`${id}-title`}>
+  <div class="sheet-head">
+    <h2 id={`${id}-title`}>{title}</h2>
+    <button type="button" commandfor={id} command="close" aria-label="إغلاق">
+      <Icon name="close" />
+    </button>
+  </div>
+  <div class="sheet-body">
+    <slot />
+  </div>
+</dialog>
+
+<style>
+  .sheet {
+    inline-size: 100%;
+    max-inline-size: 32rem;
+    max-block-size: min(80dvh, 100dvh - 64px);
+    margin: auto auto 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--radius-large) var(--radius-large) 0 0;
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .sheet[open] {
+    display: flex;
+    flex-direction: column;
+    animation: sheet-in var(--motion-sheet) var(--ease) both;
+  }
+
+  .sheet::backdrop {
+    background: var(--color-backdrop);
+    animation: fade-in 200ms linear both;
+  }
+
+  @keyframes sheet-in {
+    from {
+      translate: 0 100%;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .sheet-head {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-5);
+    border-block-end: 1px solid var(--color-line);
+  }
+
+  h2 {
+    font-size: var(--text-title-3);
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    inline-size: var(--target);
+    block-size: var(--target);
+    margin-inline-end: calc(-1 * var(--space-2));
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-sunk);
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  .sheet-body {
+    min-block-size: 0;
+    padding: var(--space-3) var(--space-5) var(--space-6);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sheet[open] {
+      animation: fade-in 150ms linear both;
+    }
+  }
+</style>

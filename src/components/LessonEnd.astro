@@ -1,0 +1,246 @@
+---
+import type { Note } from '../lib/book';
+import type { Neighbours, OutlineNode } from '../lib/outline';
+import { lessonPosition, minuteCount } from '../lib/site';
+import Icon from './Icon.astro';
+
+type Props = Neighbours & {
+  lesson: OutlineNode;
+  lessons: readonly OutlineNode[];
+  notes: ReadonlyMap<string, Note>;
+};
+
+const { previous, next, lesson, lessons, notes } = Astro.props;
+const position = lessons.findIndex((item) => item.id === lesson.id) + 1;
+const note = next === undefined ? undefined : notes.get(next.id);
+---
+
+<nav class="lesson-end" aria-label="نهاية الدرس">
+  <div class="finish" data-finish={lesson.href} hidden>
+    <span class="seal" aria-hidden="true">
+      <Icon name="finished" />
+    </span>
+    <button type="button" aria-pressed="false">
+      <Icon name="finish" />
+      أتممت الدرس
+    </button>
+  </div>
+  <p class="position">{lessonPosition(position, lessons.length)}</p>
+  <div class="segments" aria-hidden="true">
+    {lessons.map((item) => (
+      <span data-lesson={item.href} class={item.id === lesson.id ? 'current' : undefined} />
+    ))}
+  </div>
+  {next !== undefined && (
+    <a class="next-card" href={next.href} rel="next">
+      <small>الدرس التالي</small>
+      <b>{next.title}</b>
+      {note !== undefined && <span class="minutes">{minuteCount(note.minutes)}</span>}
+      <Icon name="forward" />
+    </a>
+  )}
+  {previous !== undefined && (
+    <a class="previous" href={previous.href} rel="prev">
+      <Icon name="back" />
+      <span>السابق: {previous.title}</span>
+    </a>
+  )}
+</nav>
+
+<script>
+  import { finishedLessons, setFinished } from '../lib/reading';
+
+  const open = (): Storage => localStorage;
+  const block = document.querySelector<HTMLElement>('[data-finish]');
+  const button = block?.querySelector('button');
+  const lesson = block?.dataset['finish'];
+  const stored = finishedLessons(open);
+
+  if (
+    block !== null &&
+    button !== null &&
+    button !== undefined &&
+    lesson !== undefined &&
+    stored !== undefined
+  ) {
+    const segment = document.querySelector(
+      `.lesson-end .segments [data-lesson="${CSS.escape(lesson)}"]`
+    );
+    const paint = (done: boolean, fresh: boolean): void => {
+      block.classList.toggle('done', done);
+      block.classList.toggle('fresh', fresh);
+      button.setAttribute('aria-pressed', String(done));
+      segment?.classList.toggle('done', done);
+    };
+    paint(stored.includes(lesson), false);
+    block.hidden = false;
+    button.addEventListener('click', () => {
+      const done = button.getAttribute('aria-pressed') !== 'true';
+      if (setFinished(open, lesson, done)) paint(done, done);
+    });
+  }
+</script>
+
+<style>
+  .lesson-end {
+    margin-block-start: var(--space-12);
+    padding-block-start: var(--space-8);
+    border-block-start: 1px solid var(--color-line);
+  }
+
+  .finish {
+    display: grid;
+    gap: var(--space-4);
+    justify-items: center;
+    margin-block-end: var(--space-8);
+  }
+
+  .finish[hidden] {
+    display: none;
+  }
+
+  .seal {
+    display: grid;
+    place-items: center;
+    inline-size: var(--seal-size);
+    block-size: var(--seal-size);
+    border-radius: 50%;
+    background: var(--color-edge);
+    color: transparent;
+    mask: var(--dither-half) 0 0 / 8px 8px;
+    image-rendering: pixelated;
+  }
+
+  .seal :global(.icon) {
+    inline-size: 32px;
+    block-size: 32px;
+    stroke-width: 2.5;
+  }
+
+  .finish.done .seal {
+    background: var(--color-saffron);
+    box-shadow:
+      0 0 0 2px var(--color-saffron-ink),
+      0 0 0 10px var(--color-saffron-soft);
+    color: var(--color-on-saffron);
+    mask: none;
+  }
+
+  .finish.fresh .seal {
+    animation: seal var(--motion-seal) var(--ease-spring) both;
+  }
+
+  @keyframes seal {
+    from {
+      opacity: 0;
+      scale: 0.5;
+    }
+  }
+
+  button {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    min-block-size: 52px;
+    padding: var(--space-2) var(--space-5);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-full);
+    background: none;
+    color: var(--color-accent-strong);
+    font: 700 var(--text-body) / 1.2 var(--font-ui);
+    cursor: pointer;
+  }
+
+  button[aria-pressed='true'] {
+    border-color: var(--color-saffron-ink);
+    background: var(--color-saffron);
+    color: var(--color-on-saffron);
+  }
+
+  .position {
+    margin: 0 0 var(--space-2);
+    color: var(--color-ink-muted);
+    font-size: var(--text-small);
+  }
+
+  .next-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-1) var(--space-4);
+    align-items: center;
+    margin-block-start: var(--space-6);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-large);
+    background: var(--color-accent-fill);
+    color: var(--color-on-accent);
+    line-height: var(--leading-tight);
+    text-decoration: none;
+    transition: background var(--motion-press);
+  }
+
+  .next-card:hover,
+  .next-card:active {
+    background: var(--color-accent-fill-pressed);
+    color: var(--color-on-accent);
+  }
+
+  .next-card small {
+    font-size: var(--text-small);
+  }
+
+  .next-card b {
+    font-size: var(--text-title-3);
+  }
+
+  .next-card .minutes {
+    font-size: var(--text-small);
+    line-height: var(--leading-ui);
+  }
+
+  .next-card > * {
+    grid-column: 1;
+  }
+
+  .next-card :global(.icon) {
+    grid-row: 1 / span 3;
+    grid-column: 2;
+    inline-size: 24px;
+    block-size: 24px;
+  }
+
+  .previous {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    min-block-size: var(--target);
+    margin-block-start: var(--space-3);
+    color: var(--color-ink-muted);
+    font-size: var(--text-small);
+    text-decoration: none;
+  }
+
+  .previous:hover {
+    color: var(--color-accent-strong);
+  }
+
+  @media (prefers-contrast: more) {
+    .finish:not(.done) .seal {
+      background: none;
+      box-shadow: inset 0 0 0 2px var(--color-edge);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .finish.fresh .seal {
+      animation: fade-in-seal 150ms linear both;
+    }
+  }
+
+  @keyframes fade-in-seal {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

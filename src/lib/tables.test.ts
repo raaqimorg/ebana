@@ -29,4 +29,16 @@ describe('tables', () => {
   it('leaves a header cell unmarked', () => {
     expect(render(table('ا'.repeat(SHORT_CELL + 1)))).toContain('<th>العنوان</th>');
   });
+
+  it('marks a worked إعراب table by its last header cell', () => {
+    expect(render('| الكلمة | إعرابها |\n| --- | --- |\n| جاء | فعل ماض |\n')).toContain(
+      '<div class="table-frame worked" tabindex="0" role="group" aria-label="جدول"><table>'
+    );
+  });
+
+  it('leaves a table unmarked when إعرابها is not its last header cell', () => {
+    const html = render('| إعرابها | الكلمة |\n| --- | --- |\n| فعل | جاء |\n');
+    expect(html).toContain('class="table-frame"');
+    expect(html).not.toContain('worked');
+  });
 });

@@ -63,7 +63,7 @@ The book is the map, not the limit. A page explains its topic so a student can u
 2. The book's sub-topics as `##` headings, in the book's order. Under each: the rule, then examples.
 3. A worked إعراب in a table: the word, its role, its sign.
 4. Where it helps: a small comparison table, and the mistakes students make.
-5. `## خلاصة`: the page in a few lines, as a list. The site shows it as a recap box.
+5. `## خلاصة`: the page in a few lines, as a list. The site shows it as a recap card.
 6. `## تدرّب`: a few questions, each a `<details>` whose `<summary>` is the question and whose body is the answer. A question applies a rule the page states to an example a source gives, or to your own example by that rule. Its answer adds no fact the page does not already state and source.
 7. `## المصادر`: the sources the page used. Each line gives the author, the title as a link to the passage, and the section.
 
@@ -80,4 +80,11 @@ Use the Markdown the reading style covers: `##` and `###` headings, paragraphs, 
 </details>
 ```
 
-A table wider than the screen scrolls sideways, and the site keeps a cell of 16 characters or fewer on one line.
+### What the site reads from a page
+
+- The three closing headings must read exactly `خلاصة`, `تدرّب`, and `المصادر`, at level 2, each followed directly by its list or its questions. The site finds them by that text.
+- A heading that starts with `إعراب ` (with the space) gets the worked-إعراب icon. A table whose last header cell is `إعرابها` is drawn as a worked table.
+- A paragraph that starts with `**نحو:**` is drawn as an example. The same lead-in later in a paragraph is not.
+- The site prints a reading time from the page's word count. Nothing in the frontmatter sets it.
+
+A table wider than the screen scrolls sideways, and the site keeps a cell of 16 characters or fewer on one line. The edge of a table that hides more columns fades out.

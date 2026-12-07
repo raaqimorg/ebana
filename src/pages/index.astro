@@ -1,10 +1,11 @@
 ---
+import Dock from '../components/Dock.astro';
 import OutlineTree from '../components/OutlineTree.astro';
+import ProgressCard from '../components/ProgressCard.astro';
 import StartLink from '../components/StartLink.astro';
 import Book from '../layouts/Book.astro';
 import { loadBook } from '../lib/book';
 import { leaves } from '../lib/outline';
-import { LESSON_KEY } from '../lib/reading';
 import { lessonCount } from '../lib/site';
 import { siteData } from '../lib/structured-data';
 
@@ -20,44 +21,62 @@ const span =
 const description = `تعلّم النحو العربي ${span}`;
 ---
 
-<Book book={book} description={description} structuredData={[siteData(description)]}>
+<Book
+  book={book}
+  description={description}
+  structuredData={[siteData(description)]}
+  sidebar={false}
+>
   <header class="page-head">
     <h1>تعلّم النحو العربي</h1>
     <p class="count">{span}</p>
+    {firstLesson !== undefined && (
+      <p class="cta">
+        <StartLink
+          href={firstLesson.href}
+          label="ابدأ القراءة"
+          title={firstLesson.title}
+          continues
+        />
+      </p>
+    )}
   </header>
-  {firstLesson !== undefined && (
-    <p class="cta">
-      <StartLink href={firstLesson.href} label="ابدأ القراءة" title={firstLesson.title} />
-    </p>
-  )}
-  <section class="contents" aria-labelledby="contents-title">
-    <h2 id="contents-title">المحتويات</h2>
-    <OutlineTree nodes={book.outline} lessons={lessons} />
-  </section>
-  <script is:inline define:vars={{ key: LESSON_KEY }}>
-    try {
-      const lesson = localStorage.getItem(key);
-      const row = [...document.querySelectorAll('.contents a')].find(
-        (link) => lesson !== null && link.getAttribute('href') === lesson
-      );
-      const start = document.querySelector('.cta .start');
-      const title = row?.querySelector('.title')?.textContent;
-      if (row !== undefined && start !== null && title !== undefined) {
-        start.href = row.href;
-        start.querySelector('.label')?.replaceChildren('تابع القراءة');
-        start.querySelector('.title')?.replaceChildren(title);
-      }
-    } catch {}
-  </script>
+  <ProgressCard lessons={lessons} />
+  {book.outline.map((part) => (
+    <section
+      class="part"
+      aria-labelledby={part.children.length > 0 ? `part-${part.id}` : undefined}
+      aria-label={part.children.length > 0 ? undefined : part.title}
+    >
+      {part.children.length > 0 && (
+        <h2 id={`part-${part.id}`}>
+          <a href={part.href}>{part.title}</a>
+        </h2>
+      )}
+      <OutlineTree nodes={part.children.length > 0 ? part.children : [part]} lessons={lessons} />
+    </section>
+  ))}
+  <Dock
+    slot="dock"
+    book={book}
+    menu={false}
+    headings={[]}
+    forward={
+      firstLesson === undefined
+        ? undefined
+        : {
+            href: firstLesson.href,
+            label: 'ابدأ القراءة',
+            title: firstLesson.title,
+            continues: true,
+          }
+    }
+  />
 </Book>
 
 <style>
   .page-head {
-    margin-block-end: var(--space-8);
-  }
-
-  h1 {
-    margin: 0;
+    padding-block: var(--space-6) 0;
   }
 
   .count {
@@ -66,17 +85,37 @@ const description = `تعلّم النحو العربي ${span}`;
   }
 
   .cta {
-    margin-block: var(--space-8) 0;
+    display: none;
+    margin: var(--space-6) 0 0;
   }
 
-  .contents {
-    margin-block-start: var(--space-12);
-    padding-block-start: var(--space-8);
-    border-block-start: 1px solid var(--color-line);
+  @media (width >= 60rem) {
+    .cta {
+      display: block;
+      max-inline-size: 22rem;
+    }
   }
 
-  .contents h2 {
-    margin: 0 0 var(--space-6);
+  .part {
+    margin-block-start: var(--space-10);
+  }
+
+  .part h2 {
+    margin-block-end: var(--space-1);
     font-size: var(--text-title-3);
+    font-weight: 700;
+  }
+
+  .part h2 a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--target);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .part h2 a:hover,
+  .part h2 a:active {
+    color: var(--color-accent-strong);
   }
 </style>

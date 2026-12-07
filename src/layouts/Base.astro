@@ -1,22 +1,19 @@
 ---
-import '@fontsource/ibm-plex-sans-arabic/400.css';
-import '@fontsource/ibm-plex-sans-arabic/500.css';
-import '@fontsource/ibm-plex-sans-arabic/600.css';
-import '@fontsource/ibm-plex-sans-arabic/700.css';
 import '../styles/global.css';
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SkipLink from '../components/SkipLink.astro';
-import { SITE } from '../lib/site';
+import { SITE, THEME } from '../lib/site';
 
 type Props = {
   title?: string;
   description: string;
   type?: 'website' | 'article' | 'book';
   structuredData?: readonly object[];
+  reading?: boolean;
 };
 
-const { title, description, type = 'website', structuredData = [] } = Astro.props;
+const { title, description, type = 'website', structuredData = [], reading = false } = Astro.props;
 const fullTitle = title === undefined ? SITE.name : `${title} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 ---
@@ -30,8 +27,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0c0f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content={THEME.light} media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content={THEME.dark} media="(prefers-color-scheme: dark)" />
     <meta name="google" content="notranslate" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -46,8 +43,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   </head>
   <body>
     <SkipLink />
-    <SiteHeader />
-    <slot />
-    <SiteFooter />
+    <div class:list={['top-strip', { reading }]} aria-hidden="true"></div>
+    <div class="page">
+      <SiteHeader />
+      <slot />
+      <SiteFooter />
+    </div>
   </body>
 </html>

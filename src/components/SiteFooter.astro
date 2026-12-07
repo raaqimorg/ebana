@@ -36,7 +36,7 @@ const { title, author } = book.entry.data;
 
   @media (width < 60rem) {
     :global(body:has(.dock)) .site-footer {
-      padding-block-end: var(--dock-space);
+      padding-block-end: calc(var(--dock-size) + var(--space-4));
     }
   }
 

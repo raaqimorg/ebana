@@ -1,5 +1,7 @@
 ---
 import type { MarkdownHeading } from 'astro';
+import { blockKind } from '../lib/blocks';
+import Icon from './Icon.astro';
 
 type Props = {
   headings: readonly MarkdownHeading[];
@@ -8,14 +10,20 @@ type Props = {
 const { headings } = Astro.props;
 ---
 
-<nav class="page-contents" aria-label="في هذه الصفحة">
-  <p aria-hidden="true">في هذه الصفحة</p>
+<nav class="page-contents" aria-label="الأقسام">
+  <p aria-hidden="true">الأقسام</p>
   <ul>
-    {headings.map((heading) => (
-      <li>
-        <a href={`#${heading.slug}`}>{heading.text}</a>
-      </li>
-    ))}
+    {headings.map((heading) => {
+      const kind = blockKind(heading.text);
+      return (
+        <li>
+          <a href={`#${heading.slug}`}>
+            {kind !== undefined && <Icon name={kind} />}
+            {heading.text}
+          </a>
+        </li>
+      );
+    })}
   </ul>
 </nav>
 
@@ -31,6 +39,10 @@ const { headings } = Astro.props;
     font-weight: 600;
   }
 
+  :global(.sheet) p {
+    display: none;
+  }
+
   ul {
     margin: 0;
     margin-inline: calc(-1 * var(--space-3));
@@ -40,20 +52,24 @@ const { headings } = Astro.props;
 
   a {
     display: flex;
+    gap: var(--space-3);
     align-items: center;
-    min-block-size: var(--target);
+    min-block-size: 48px;
     padding: var(--space-2) var(--space-3);
     border-radius: var(--radius-small);
-    color: var(--color-ink-muted);
+    color: var(--color-ink);
     text-decoration: none;
   }
 
+  a :global(.icon) {
+    color: var(--color-ink-muted);
+  }
+
   a:hover {
-    background: var(--color-surface);
-    color: var(--color-ink);
+    color: var(--color-accent-strong);
   }
 
   a:active {
-    background: var(--color-line);
+    background: var(--color-sunk);
   }
 </style>

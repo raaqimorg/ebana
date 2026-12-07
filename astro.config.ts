@@ -1,5 +1,6 @@
 import { satteri } from '@astrojs/markdown-satteri';
 import { defineConfig } from 'astro/config';
+import { blocks } from './src/lib/blocks';
 import { SITE } from './src/lib/site';
 import { tables } from './src/lib/tables';
 
@@ -8,6 +9,6 @@ export default defineConfig({
   site: SITE.url,
   trailingSlash: 'always',
   markdown: {
-    processor: satteri({ hastPlugins: [tables] }),
+    processor: satteri({ hastPlugins: [tables, blocks] }),
   },
 });

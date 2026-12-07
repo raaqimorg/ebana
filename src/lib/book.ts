@@ -1,9 +1,15 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { readingMinutes } from './markdown';
 import { buildOutline, type OutlineNode } from './outline';
+
+export type Note = {
+  readonly minutes: number;
+};
 
 export type Book = {
   readonly entry: CollectionEntry<'book'>;
   readonly outline: readonly OutlineNode[];
+  readonly notes: ReadonlyMap<string, Note>;
 };
 
 export const loadBook = async (): Promise<Book> => {
@@ -19,5 +25,11 @@ export const loadBook = async (): Promise<Book> => {
       isFolder: section.filePath?.endsWith('/index.md') ?? false,
     }))
   );
-  return { entry, outline };
+  const notes = new Map(
+    sections.map((section): [string, Note] => [
+      section.id,
+      { minutes: readingMinutes(section.body ?? '') },
+    ])
+  );
+  return { entry, outline, notes };
 };

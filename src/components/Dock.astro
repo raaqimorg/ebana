@@ -1,90 +1,120 @@
 ---
 import type { MarkdownHeading } from 'astro';
 import type { Book } from '../lib/book';
-import { leaves, type OutlineNode } from '../lib/outline';
+import { leaves } from '../lib/outline';
+import Icon from './Icon.astro';
 import OutlineTree from './OutlineTree.astro';
 import PageContents from './PageContents.astro';
+import Sheet from './Sheet.astro';
+import StartLink from './StartLink.astro';
+
+type Forward = {
+  href: string;
+  label: string;
+  title: string;
+  rel?: string | undefined;
+  continues?: boolean | undefined;
+};
 
 type Props = {
   book: Book;
-  current: string;
+  current?: string | undefined;
+  menu: boolean;
   headings: readonly MarkdownHeading[];
-  previous: OutlineNode | undefined;
-  next: OutlineNode | undefined;
+  forward: Forward | undefined;
 };
 
-const { book, current, headings, previous, next } = Astro.props;
+const { book, current, menu, headings, forward } = Astro.props;
 const hasContents = headings.length > 0;
 ---
 
-<div class:list={['dock', { lesson: hasContents }]}>
-  <button type="button" popovertarget="menu">
-    الفهرس
-  </button>
-  {hasContents && (
-    <button type="button" popovertarget="page-contents">
-      في هذه الصفحة
+<nav class="dock" aria-label="التنقل">
+  {menu && (
+    <button type="button" class="aux" commandfor="menu" command="show-modal">
+      <Icon name="outline" />
+      <span>الفهرس</span>
     </button>
   )}
-</div>
-<div id="menu" class="panel" popover>
-  <nav aria-label="الفهرس">
-    <OutlineTree nodes={book.outline} lessons={leaves(book.outline)} current={current} />
-  </nav>
-  {(previous !== undefined || next !== undefined) && (
-    <div class="panel-foot">
-      {previous !== undefined && (
-        <a class="previous" href={previous.href} rel="prev">
-          <span>السابق</span>
-          {previous.title}
-        </a>
-      )}
-      {next !== undefined && (
-        <a class="next" href={next.href} rel="next">
-          <span>التالي</span>
-          {next.title}
-        </a>
-      )}
-    </div>
+  {hasContents && (
+    <button type="button" class="aux" commandfor="page-contents" command="show-modal">
+      <Icon name="sections" />
+      <span>الأقسام</span>
+    </button>
   )}
-</div>
+  {forward !== undefined && <StartLink {...forward} />}
+</nav>
+{menu && (
+  <Sheet id="menu" title="الفهرس">
+    <OutlineTree
+      nodes={book.outline}
+      lessons={leaves(book.outline)}
+      current={current}
+      compact
+      focusCurrent
+    />
+  </Sheet>
+)}
 {hasContents && (
-  <div id="page-contents" class="panel" popover>
+  <Sheet id="page-contents" title="الأقسام">
     <PageContents headings={headings} />
-  </div>
+  </Sheet>
 )}
 
 <script>
-  for (const panel of document.querySelectorAll<HTMLElement>('.panel')) {
-    panel.addEventListener('click', (event) => {
-      if (event.target instanceof Element && event.target.closest('a') !== null) {
-        panel.hidePopover();
+  import { dockAway } from '../lib/scroll';
+
+  const root = document.documentElement;
+  let last = window.scrollY;
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      const now = window.scrollY;
+      const away = dockAway(last, now, root.scrollHeight - window.innerHeight);
+      if (away === undefined) return;
+      root.classList.toggle('dock-away', away);
+      last = now;
+    },
+    { passive: true }
+  );
+
+  for (const sheet of document.querySelectorAll<HTMLDialogElement>('dialog.sheet')) {
+    sheet.addEventListener('click', (event) => {
+      const { target } = event;
+      if (target === sheet || (target instanceof Element && target.closest('a') !== null)) {
+        sheet.close();
       }
     });
-    panel.addEventListener('toggle', (event) => {
-      const row = panel.querySelector<HTMLElement>("[aria-current='page']");
-      if (event.newState === 'open' && row !== null) {
-        panel.scrollTop = row.offsetTop - panel.clientHeight / 2;
-      }
-    });
+  }
+
+  if (!('commandForElement' in HTMLButtonElement.prototype)) {
+    for (const button of document.querySelectorAll<HTMLButtonElement>('button[commandfor]')) {
+      button.addEventListener('click', () => {
+        const sheet = document.querySelector(
+          `#${CSS.escape(button.getAttribute('commandfor') ?? '')}`
+        );
+        if (!(sheet instanceof HTMLDialogElement)) return;
+        if (button.getAttribute('command') === 'show-modal') sheet.showModal();
+        else sheet.close();
+      });
+    }
   }
 </script>
 
 <style>
   .dock {
     position: fixed;
-    inset-block-end: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+    inset-block-end: 0;
     inset-inline: 0;
     z-index: 10;
     display: none;
-    inline-size: fit-content;
-    max-inline-size: calc(100% - var(--space-6));
-    margin-inline: auto;
-    overflow: hidden;
-    border: 1px solid var(--color-line-strong);
-    border-radius: var(--radius-full);
-    background: var(--color-panel);
-    box-shadow: var(--shadow);
+    gap: var(--space-2);
+    align-items: center;
+    padding: var(--space-2) var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+    border-block-start: 1px solid var(--color-line);
+    background: var(--color-page);
+    container: dock / inline-size;
+    transition: translate var(--motion-move) var(--ease);
   }
 
   @media (width < 60rem) {
@@ -93,176 +123,66 @@ const hasContents = headings.length > 0;
     }
   }
 
-  @media print {
-    .dock {
-      display: none;
-    }
+  :global(html.dock-away) .dock:not(:focus-within) {
+    translate: 0 110%;
   }
 
-  button {
+  .aux {
     display: inline-flex;
+    flex: none;
     gap: var(--space-2);
     align-items: center;
-    min-block-size: 3rem;
-    min-inline-size: 0;
+    justify-content: center;
+    min-block-size: var(--target);
+    min-inline-size: var(--target);
     margin: 0;
-    padding-block: 0;
-    padding-inline: var(--space-5) var(--space-4);
+    padding: var(--space-1) var(--space-3);
     border: 0;
+    border-radius: var(--radius-full);
     background: none;
     color: var(--color-ink);
-    font: 600 var(--text-small) / var(--leading-tight) var(--font-ui);
-    appearance: none;
+    font: 600 var(--text-chrome) / 1.2 var(--font-ui);
     cursor: pointer;
   }
 
-  button + button {
-    border-inline-start: 1px solid var(--color-line);
+  .aux:active {
+    background: var(--color-sunk);
   }
 
-  button:active {
-    background: var(--color-surface);
+  .dock :global(.start) {
+    flex: 1;
+    min-inline-size: 0;
   }
 
-  button::after {
-    content: '';
-    flex: none;
-    inline-size: 0.875rem;
-    block-size: 0.875rem;
-    background: var(--color-ink-muted);
-    mask: var(--chevron) center / contain no-repeat;
-    rotate: 180deg;
-    transition: rotate 200ms var(--ease);
+  .dock :global(.start:not(:only-child)) {
+    margin-inline-start: auto;
   }
 
-  :global(body:has(#menu:popover-open)) .dock [popovertarget='menu'],
-  :global(body:has(#page-contents:popover-open)) .dock [popovertarget='page-contents'] {
-    color: var(--color-accent-strong);
-  }
-
-  :global(body:has(#menu:popover-open)) .dock [popovertarget='menu']::after,
-  :global(body:has(#page-contents:popover-open)) .dock [popovertarget='page-contents']::after {
-    rotate: none;
-  }
-
-  .dock.lesson::after {
-    content: '';
-    position: absolute;
-    inset-block-end: 0;
-    inset-inline: 0 100%;
-    block-size: 2px;
-    background: var(--color-accent);
-    pointer-events: none;
-  }
-
-  @supports (animation-timeline: scroll()) {
-    .dock.lesson::after {
-      animation-name: reading;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: scroll(root block);
+  @container dock (width < 23rem) {
+    .dock :global(.start:not(:only-child)) {
+      flex: 0 1 auto;
     }
   }
 
-  @keyframes reading {
-    to {
-      inset-inline-end: 0;
+  @container dock (width < 17rem) {
+    .aux :global(.icon) {
+      display: none;
     }
-  }
 
-  .panel {
-    position: fixed;
-    inset: auto var(--space-3) var(--dock-space);
-    inline-size: auto;
-    max-inline-size: 28rem;
-    max-block-size: min(70dvh, 100dvh - 6rem);
-    margin-inline: auto;
-    padding: 0 var(--space-5);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    border: 1px solid var(--color-line-strong);
-    border-radius: var(--radius);
-    background: var(--color-panel);
-    color: var(--color-ink);
-    box-shadow: var(--shadow);
-    opacity: 0;
-    translate: 0 0.75rem;
-    transition:
-      opacity 200ms var(--ease),
-      translate 200ms var(--ease);
-  }
-
-  .panel:popover-open {
-    opacity: 1;
-    translate: none;
-  }
-
-  @starting-style {
-    .panel:popover-open {
-      opacity: 0;
-      translate: 0 0.75rem;
+    .aux {
+      padding-inline: var(--space-2);
     }
-  }
-
-  .panel > :global(nav) {
-    padding-block: var(--space-3);
-  }
-
-  .panel :global(.page-contents p) {
-    display: none;
-  }
-
-  .panel-foot {
-    position: sticky;
-    inset-block-end: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-3);
-    padding-block: var(--space-2) var(--space-3);
-    border-block-start: 1px solid var(--color-line);
-    background: var(--color-panel);
-  }
-
-  .panel-foot a {
-    display: grid;
-    gap: var(--space-1);
-    align-content: center;
-    min-block-size: 3.5rem;
-    color: var(--color-ink);
-    font-weight: 700;
-    line-height: var(--leading-tight);
-    text-decoration: none;
-  }
-
-  .panel-foot a:hover {
-    color: var(--color-accent-strong);
-  }
-
-  .panel-foot span {
-    color: var(--color-ink-muted);
-    font-size: var(--text-small);
-    font-weight: 400;
-  }
-
-  .panel-foot .next {
-    grid-column: 2;
-    text-align: end;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    button::after {
+    .dock {
       transition: none;
     }
+  }
 
-    .panel,
-    .panel:popover-open {
-      translate: none;
-    }
-
-    @starting-style {
-      .panel:popover-open {
-        translate: none;
-      }
+  @media print {
+    .dock {
+      display: none;
     }
   }
 </style>

@@ -1,20 +1,36 @@
 ---
+import type { Note } from '../lib/book';
 import type { OutlineNode } from '../lib/outline';
-import { arabicNumber } from '../lib/site';
+import { arabicNumber, minuteCount } from '../lib/site';
 
 type Props = {
   nodes: readonly OutlineNode[];
   lessons: readonly OutlineNode[];
   current?: string | undefined;
+  notes?: ReadonlyMap<string, Note> | undefined;
+  compact?: boolean | undefined;
+  focusCurrent?: boolean | undefined;
   depth?: number;
 };
 
-const { nodes, lessons, current, depth = 0 } = Astro.props;
+const {
+  nodes,
+  lessons,
+  current,
+  notes,
+  compact = false,
+  focusCurrent = false,
+  depth = 0,
+} = Astro.props;
 const number = (node: OutlineNode): string =>
   arabicNumber(lessons.findIndex((lesson) => lesson.id === node.id) + 1);
+const minutes = (node: OutlineNode): string | undefined => {
+  const note = notes?.get(node.id);
+  return note === undefined ? undefined : minuteCount(note.minutes);
+};
 ---
 
-<ul class={depth === 0 ? 'outline-tree' : undefined}>
+<ul class:list={[depth === 0 && 'outline-tree', depth === 0 && compact && 'compact']}>
   {nodes.map((node) => (
     <li>
       {node.children.length > 0 ? (
@@ -22,13 +38,30 @@ const number = (node: OutlineNode): string =>
           {node.title}
         </a>
       ) : (
-        <a href={node.href} class="lesson" aria-current={current === node.id ? 'page' : undefined}>
-          <span class="number">{number(node)}</span>
-          <span class="title">{node.title}</span>
+        <a
+          href={node.href}
+          class="lesson"
+          aria-current={current === node.id ? 'page' : undefined}
+          autofocus={focusCurrent && current === node.id}
+        >
+          <span class="stop">{number(node)}</span>
+          <span class="text">
+            <span class="title">{node.title}</span>
+            {minutes(node) !== undefined && <span class="minutes">{minutes(node)}</span>}
+          </span>
+          <span class="state visually-hidden" />
         </a>
       )}
       {node.children.length > 0 && (
-        <Astro.self nodes={node.children} lessons={lessons} current={current} depth={depth + 1} />
+        <Astro.self
+          nodes={node.children}
+          lessons={lessons}
+          current={current}
+          notes={notes}
+          compact={compact}
+          focusCurrent={focusCurrent}
+          depth={depth + 1}
+        />
       )}
     </li>
   ))}
@@ -42,71 +75,129 @@ const number = (node: OutlineNode): string =>
   }
 
   .outline-tree {
-    margin-inline: calc(-1 * var(--space-3));
+    container: tree / inline-size;
   }
 
-  .outline-tree ul ul {
-    padding-inline-start: var(--space-5);
-  }
-
-  .outline-tree > li:has(> ul) + li,
-  .outline-tree > li + li:has(> ul) {
-    margin-block-start: var(--space-3);
-    padding-block-start: var(--space-3);
-    border-block-start: 1px solid var(--color-line);
+  ul ul {
+    margin-inline-start: var(--space-5);
+    padding-inline-start: var(--space-3);
+    border-inline-start: 2px solid var(--color-line);
   }
 
   a {
-    display: flex;
-    gap: var(--space-3);
-    align-items: baseline;
-    min-block-size: var(--target);
-    padding: var(--space-3);
-    border-radius: var(--radius-small);
     color: var(--color-ink);
-    line-height: var(--leading-tight);
     text-decoration: none;
   }
 
   .branch {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--target);
+    padding-block: var(--space-2);
+    color: var(--color-ink-muted);
+    font-size: var(--text-small);
     font-weight: 700;
   }
 
-  .outline-tree ul .branch {
-    color: var(--color-ink-muted);
-    font-size: var(--text-small);
-    font-weight: 600;
+  .lesson {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0 var(--space-3);
+    align-items: center;
+    min-block-size: 56px;
+    margin-inline: calc(-1 * var(--space-2));
+    padding: var(--space-2);
+    border-radius: var(--radius);
+    line-height: var(--leading-tight);
   }
 
-  .number {
-    flex: none;
-    min-inline-size: 1.5rem;
+  .lesson:hover,
+  .branch:hover {
+    color: var(--color-accent-strong);
+  }
+
+  .lesson:active {
+    background: var(--color-sunk);
+  }
+
+  .stop {
+    display: grid;
+    place-items: center;
+    inline-size: var(--stop-size);
+    block-size: var(--stop-size);
+    border: 2px solid var(--color-edge);
+    border-radius: 50%;
+    background: var(--color-page);
     color: var(--color-ink-muted);
+    font-size: var(--text-chrome);
     font-variant-numeric: tabular-nums;
   }
 
-  a:hover {
+  .title {
+    display: block;
+  }
+
+  .minutes {
+    display: block;
+    color: var(--color-ink-muted);
+    font-size: var(--text-small);
+    line-height: var(--leading-ui);
+  }
+
+  .lesson::after {
+    content: '';
+    inline-size: var(--icon-size);
+    block-size: var(--icon-size);
+    background: var(--color-edge);
+    mask: var(--icon-chevron-left) center / contain no-repeat;
+  }
+
+  .lesson.done::after {
+    background: var(--color-saffron-ink);
+    mask-image: var(--icon-check);
+  }
+
+  .lesson.done .stop {
+    border-color: var(--color-saffron-ink);
+    background: var(--color-saffron);
+    color: var(--color-on-saffron);
+  }
+
+  .lesson.here .stop {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 4px var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  .lesson.here .title {
+    color: var(--color-accent-strong);
+    font-weight: 700;
+  }
+
+  .lesson[aria-current='page'] {
+    background: var(--color-accent-soft);
+  }
+
+  .lesson[aria-current='page'] .stop {
     background: var(--color-surface);
   }
 
-  a:active {
-    background: var(--color-line);
+  .compact .lesson {
+    min-block-size: 48px;
   }
 
-  a[aria-current='page'],
-  .outline-tree ul a[aria-current='page'] {
-    background: var(--color-accent-soft);
-    color: var(--color-accent-strong);
-    font-weight: 600;
+  .compact .stop {
+    inline-size: clamp(32px, 2rem, 44px);
+    block-size: clamp(32px, 2rem, 44px);
   }
 
-  a[aria-current='page'] .number {
-    color: inherit;
+  .compact ul {
+    margin-inline-start: var(--space-4);
   }
 
-  @media (width >= 60rem) {
-    a {
-      padding-block: var(--space-2);
+  @container tree (width < 16rem) {
+    .minutes {
+      display: none;
     }
   }
 </style>

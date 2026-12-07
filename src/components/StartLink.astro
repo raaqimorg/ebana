@@ -1,71 +1,97 @@
 ---
+import Icon from './Icon.astro';
+
 type Props = {
   href: string;
   label: string;
   title?: string | undefined;
   rel?: string | undefined;
+  continues?: boolean | undefined;
+  back?: boolean | undefined;
 };
 
-const { href, label, title, rel } = Astro.props;
+const { href, label, title, rel, continues = false, back = false } = Astro.props;
 ---
 
-<a class="start" href={href} rel={rel}>
+<a
+  class:list={['start', { back }]}
+  href={href}
+  rel={rel}
+  data-continue={continues ? '' : undefined}
+>
+  {back && <Icon name="back" />}
   <span class="text">
-    <span class="label">{label}</span>
-    {title !== undefined && <span class="title">{title}</span>}
+    <small>{label}</small>
+    {title !== undefined && <b>{title}</b>}
   </span>
-  <span aria-hidden="true">←</span>
+  {!back && <Icon name="forward" />}
 </a>
 
 <style>
   .start {
     display: flex;
-    gap: var(--space-4);
+    gap: var(--space-3);
     align-items: center;
     justify-content: space-between;
-    min-block-size: 4rem;
-    padding: var(--space-3) var(--space-5);
-    border-radius: var(--radius);
-    background: var(--color-accent);
+    min-block-size: var(--target);
+    padding-block: var(--space-1);
+    padding-inline: var(--space-5) var(--space-4);
+    border-radius: var(--radius-full);
+    background: var(--color-accent-fill);
     color: var(--color-on-accent);
-    line-height: var(--leading-tight);
+    line-height: 1.2;
     text-decoration: none;
+    transition: background var(--motion-press);
   }
 
-  .start:hover {
-    background: var(--color-accent-strong);
+  .start.back {
+    justify-content: start;
+    padding-inline: var(--space-4) var(--space-5);
+  }
+
+  .start:hover,
+  .start:active {
+    background: var(--color-accent-fill-pressed);
     color: var(--color-on-accent);
   }
 
-  .start:active {
-    background: var(--color-ink);
-    color: var(--color-page);
+  .text {
+    display: grid;
+    min-inline-size: 0;
   }
 
-  .label,
-  .title {
-    display: block;
+  small {
+    font-size: var(--text-caption);
   }
 
-  .label {
+  small:only-child {
     font-size: var(--text-body);
-    font-weight: 600;
-  }
-
-  .label:not(:only-child) {
-    font-size: var(--text-small);
-    font-weight: 500;
-  }
-
-  .title {
-    font-size: var(--text-title-3);
     font-weight: 700;
   }
 
-  @media (width >= 60rem) {
+  b {
+    overflow: hidden;
+    font-size: var(--text-body);
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @container dock (width < 23rem) {
+    b {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      clip-path: inset(50%);
+    }
+
     .start {
-      display: inline-flex;
-      min-inline-size: 20rem;
+      position: relative;
+    }
+
+    small {
+      font-size: var(--text-chrome);
+      font-weight: 700;
     }
   }
 </style>

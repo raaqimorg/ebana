@@ -8,7 +8,7 @@ We acknowledge each report, and fix the problem with you before any public discl
 
 ## Scope
 
-Sibawayh is a static site: no server, no accounts, no forms, no third-party requests, and only small first-party scripts. Only the live site and `main` are supported.
+Sibawayh is a static site: no server, no accounts, no forms, no third-party requests, and only small first-party scripts. The scripts keep two values in the browser's local storage, the last lesson opened and the lessons marked as finished, and send nothing anywhere. Only the live site and `main` are supported.
 
 In scope:
 

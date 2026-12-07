@@ -1,0 +1,63 @@
+---
+import type { OutlineNode } from '../lib/outline';
+import { lessonCount } from '../lib/site';
+import Icon from './Icon.astro';
+
+type Props = { lessons: readonly OutlineNode[] };
+
+const { lessons } = Astro.props;
+---
+
+<section class="progress-card" aria-label="تقدّمك" data-progress hidden>
+  <p class="count">
+    أتممت <span data-count>٠</span> من {lessonCount(lessons.length)}
+  </p>
+  <div class="segments" aria-hidden="true">
+    {lessons.map((lesson) => (
+      <span data-lesson={lesson.href} />
+    ))}
+  </div>
+  <p class="here" data-here hidden>
+    <Icon name="here" />
+    <span>
+      وصلت إلى: <span data-here-title />
+    </span>
+  </p>
+</section>
+
+<style>
+  .progress-card {
+    margin-block-start: var(--space-6);
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-large);
+    background: var(--color-surface);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .count {
+    margin-block-end: var(--space-3);
+    font-weight: 700;
+  }
+
+  .here {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    margin-block-start: var(--space-3);
+    color: var(--color-ink-muted);
+    font-size: var(--text-small);
+  }
+
+  .here > span {
+    min-inline-size: 0;
+    overflow-wrap: break-word;
+  }
+
+  .here[hidden] {
+    display: none;
+  }
+</style>
