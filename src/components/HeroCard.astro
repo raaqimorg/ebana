@@ -21,7 +21,7 @@ const position =
     ? ''
     : lessonPosition(all.findIndex((item) => item.id === first.id) + 1, all.length);
 const note = first === undefined ? undefined : notes.get(first.id);
-const meta = note === undefined ? position : `${position} · ${minuteCount(note.minutes)}`;
+const meta = note === undefined ? position : `${position}، ${minuteCount(note.minutes)}`;
 const total = lessonCount(lessons.length);
 ---
 
@@ -161,7 +161,7 @@ const total = lessonCount(lessons.length);
   strong {
     grid-column: 1 / -1;
     font-size: var(--text-title-1);
-    font-weight: 800;
+    font-weight: 700;
     line-height: var(--leading-title);
     text-wrap: balance;
   }

@@ -1,9 +1,11 @@
 import { markdownToHtml } from 'satteri';
 import { describe, expect, it } from 'vitest';
-import { blockKind, blocks } from './blocks';
+import { PRACTICE_NOTE, blockKind, blocks } from './blocks';
 
 const render = (markdown: string): string =>
-  markdownToHtml(markdown, { hastPlugins: [blocks] }).html;
+  markdownToHtml(markdown, { hastPlugins: [blocks], features: { rawHtml: true } }).html;
+
+const QUESTION = '<details>\n<summary>سؤال؟</summary>\n\nجواب.\n\n</details>\n';
 
 const CHIP = '<span class="chip"><svg class="icon"';
 
@@ -25,11 +27,36 @@ describe('blocks', () => {
     expect(html).not.toContain(' open');
   });
 
-  it('marks the practice heading and leaves its questions in place', () => {
-    const html = render('## تدرّب\n\n<details>\n<summary>سؤال؟</summary>\n\nجواب.\n\n</details>\n');
+  it('marks the practice heading and puts the note and an empty count after it', () => {
+    const html = render(`## تدرّب\n\n${QUESTION}`);
     expect(html).toContain(`<h2 data-block="practice">${CHIP}`);
-    expect(html).toContain('<details>\n<summary>سؤال؟</summary>');
+    expect(html).toContain(
+      `</h2><p class="practice-note">${PRACTICE_NOTE} <span data-tally="" aria-live="polite"></span></p>`
+    );
     expect(html).not.toContain('<section');
+  });
+
+  it('marks each question under the practice heading and wraps its answer', () => {
+    const html = render(`## تدرّب\n\n${QUESTION}\n${QUESTION}`);
+    expect(
+      html.split('<details class="question"><summary>سؤال؟</summary><div class="answer">')
+    ).toHaveLength(3);
+    expect(html.split('<p>جواب.</p>\n</div></details>')).toHaveLength(3);
+  });
+
+  it('keeps an example inside an answer marked', () => {
+    const html = render(
+      '## تدرّب\n\n<details>\n<summary>سؤال؟</summary>\n\n**نحو:** جاء زيد.\n\n</details>\n'
+    );
+    expect(html).toContain(
+      '<div class="answer">\n<p class="example"><strong class="lead">نحو:</strong>'
+    );
+  });
+
+  it('leaves a details element outside the practice block alone', () => {
+    const html = render(`${QUESTION}\n## تدرّب\n\n${QUESTION}\n## بعده\n\n${QUESTION}`);
+    expect(html.split('class="question"')).toHaveLength(2);
+    expect(html.split('<details>\n<summary>')).toHaveLength(3);
   });
 
   it.each(['## إعراب مثال\n', '### إعراب مثالين\n', '## الإعراب\n'])(

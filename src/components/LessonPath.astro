@@ -28,7 +28,7 @@ const rows = leaves([part]).map((lesson) => {
     lesson,
     number,
     minutes,
-    meta: minutes === undefined ? position : `${position} · ${minutes}`,
+    meta: minutes === undefined ? position : `${position}، ${minutes}`,
     label: changed ? groups : [],
     apart: changed && groups.length === 0,
   };
@@ -42,10 +42,10 @@ const rows = leaves([part]).map((lesson) => {
         <li class="group">
           {label.map((group, index) => (
             <>
-              {index > 0 && <span aria-hidden="true">·</span>}
               <a href={group.href} aria-current={current === group.id ? 'page' : undefined}>
                 {group.title}
               </a>
+              {index < label.length - 1 && <span aria-hidden="true">،</span>}
             </>
           ))}
         </li>
@@ -61,6 +61,7 @@ const rows = leaves([part]).map((lesson) => {
           <span class="title">{lesson.title}</span>
           {minutes !== undefined && <span class="minutes">{minutes}</span>}
           <span class="state" />
+          <span class="review" />
         </a>
       </li>
     </>
@@ -68,7 +69,7 @@ const rows = leaves([part]).map((lesson) => {
 </ol>
 
 <script>
-  import { finishedLessons, lastLesson } from '../lib/reading';
+  import { finishedLessons, lastLesson, reviewLessons } from '../lib/reading';
   import { arabicNumber } from '../lib/site';
 
   const open = (): Storage => localStorage;
@@ -77,12 +78,16 @@ const rows = leaves([part]).map((lesson) => {
   if (stored !== undefined) {
     const finished = new Set(stored);
     const last = lastLesson(open);
+    const review = new Set(reviewLessons(open));
 
     for (const path of document.querySelectorAll('.lesson-path')) {
       const rows = path.querySelectorAll<HTMLAnchorElement>('a.lesson');
       let done = 0;
       for (const row of rows) {
         const href = row.getAttribute('href');
+        if (href !== null && review.has(href)) {
+          row.querySelector('.review')?.replaceChildren('للمراجعة');
+        }
         if (href !== null && finished.has(href)) {
           done += 1;
           row.classList.add('done');
@@ -137,7 +142,6 @@ const rows = leaves([part]).map((lesson) => {
   .group {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 var(--space-2);
     align-items: center;
     min-block-size: var(--target);
     color: var(--color-ink-soft);
@@ -157,13 +161,17 @@ const rows = leaves([part]).map((lesson) => {
     text-decoration: none;
   }
 
+  .group span {
+    padding-inline-end: var(--space-1);
+  }
+
   .group a:active {
     color: var(--color-action);
   }
 
   .lesson {
     display: grid;
-    grid-template-rows: 1fr auto;
+    grid-template-rows: 1fr auto auto;
     grid-template-columns: var(--stop) minmax(0, 1fr) auto;
     gap: 0 var(--space-3);
     align-items: center;
@@ -226,7 +234,22 @@ const rows = leaves([part]).map((lesson) => {
     line-height: var(--leading-caption);
   }
 
-  .state:empty {
+  .review {
+    grid-row: 3;
+    grid-column: 2;
+    justify-self: start;
+    margin-block-start: 2px;
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--color-sunk);
+    color: var(--color-ink-soft);
+    font-size: var(--text-caption);
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .state:empty,
+  .review:empty {
     display: none;
   }
 
@@ -282,7 +305,7 @@ const rows = leaves([part]).map((lesson) => {
 
   @container path (width < 18rem) {
     .lesson {
-      grid-template-rows: auto auto auto;
+      grid-template-rows: auto auto auto auto;
       align-content: center;
     }
 
@@ -298,6 +321,10 @@ const rows = leaves([part]).map((lesson) => {
     .lesson.done .state {
       grid-row: 2;
       grid-column: 2;
+    }
+
+    .review {
+      grid-row: 4;
     }
   }
 

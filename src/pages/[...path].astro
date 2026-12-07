@@ -58,7 +58,7 @@ const meta = [
   ...(note === undefined ? [] : [minuteCount(note.minutes)]),
   ...(steps === 0 ? [] : [sectionCount(steps)]),
   ...(questions === 0 ? [] : [questionCount(questions)]),
-].join(' · ');
+].join('، ');
 ---
 
 <Book
@@ -112,15 +112,18 @@ const meta = [
       </section>
     )}
   </article>
-  {isPage && (
-    <template id="judge">
-      <div class="judge" role="group" aria-label="هل أصبت؟">
-        <span aria-hidden="true">هل أصبت؟</span>
-        <button type="button" value="right" aria-pressed="false">
+  {isPage && questions > 0 && (
+    <template id="self-check">
+      <span class="stamp" aria-hidden="true">
+        <Icon name="check" />
+        <Icon name="review" />
+      </span>
+      <div class="self-check" role="group" aria-label="هل أصبت؟">
+        <button type="button" value="r" aria-pressed="false">
           <Icon name="check" />
           أصبت
         </button>
-        <button type="button" value="review" aria-pressed="false">
+        <button type="button" value="v" aria-pressed="false">
           <Icon name="review" />
           سأراجعه
         </button>
@@ -131,6 +134,7 @@ const meta = [
     <LessonEnd
       {...neighbours(book.outline, node.id)}
       lesson={node}
+      part={path[0] ?? node}
       lessons={lessons}
       notes={book.notes}
     />
@@ -139,28 +143,59 @@ const meta = [
 </Book>
 
 <script>
-  import { rememberLesson } from '../lib/reading';
+  import { practiceMarks, rememberLesson, setPracticeMark, type Mark } from '../lib/reading';
+  import { arabicNumber } from '../lib/site';
 
+  const open = (): Storage => localStorage;
   const lesson = document.querySelector<HTMLElement>('[data-lesson]')?.dataset['lesson'];
-  if (typeof lesson === 'string') rememberLesson(() => localStorage, lesson);
+  const template = document.querySelector<HTMLTemplateElement>('#self-check');
+  const questions = [...document.querySelectorAll<HTMLElement>('.prose .question')];
 
-  const template = document.querySelector<HTMLTemplateElement>('#judge');
-  if (template !== null) {
-    for (const question of document.querySelectorAll<HTMLDetailsElement>(
-      '.prose details:not(.block)'
-    )) {
-      question.append(template.content.cloneNode(true));
-      const buttons = [...question.querySelectorAll<HTMLButtonElement>('.judge button')];
-      for (const button of buttons) {
-        button.addEventListener('click', () => {
-          const pressed = button.getAttribute('aria-pressed') !== 'true';
-          for (const other of buttons) {
-            other.setAttribute('aria-pressed', String(other === button && pressed));
+  if (typeof lesson === 'string') {
+    rememberLesson(open, lesson);
+    const stored = practiceMarks(open, lesson, questions.length);
+
+    if (template !== null && stored !== undefined) {
+      const marks = [...stored];
+      const tally = document.querySelector('[data-tally]');
+      const total = arabicNumber(questions.length);
+
+      const paint = (): void => {
+        for (const [index, question] of questions.entries()) {
+          const mark = marks[index] ?? '-';
+          if (mark === '-') delete question.dataset['mark'];
+          else question.dataset['mark'] = mark;
+          for (const button of question.querySelectorAll('.self-check button')) {
+            button.setAttribute('aria-pressed', String(button.getAttribute('value') === mark));
           }
-          if (pressed) question.dataset['judged'] = button.value;
-          else delete question.dataset['judged'];
-        });
+        }
+        const answered = marks.filter((mark) => mark !== '-').length;
+        tally?.replaceChildren(
+          answered === 0 ? '' : `أجبت عن ${arabicNumber(answered)} من ${total}`
+        );
+      };
+
+      for (const [index, question] of questions.entries()) {
+        const parts = template.content.cloneNode(true);
+        if (parts instanceof DocumentFragment) {
+          const stamp = parts.querySelector('.stamp');
+          const group = parts.querySelector('.self-check');
+          if (stamp !== null) question.querySelector('summary')?.prepend(stamp);
+          if (group !== null) question.querySelector('.answer')?.append(group);
+        }
+        for (const button of question.querySelectorAll<HTMLButtonElement>('.self-check button')) {
+          button.addEventListener('click', () => {
+            const chosen: Mark = button.value === 'r' ? 'r' : 'v';
+            const mark: Mark = marks[index] === chosen ? '-' : chosen;
+            if (setPracticeMark(open, lesson, questions.length, index, mark)) {
+              marks[index] = mark;
+              for (const other of questions) other.classList.toggle('fresh', other === question);
+              paint();
+            }
+          });
+        }
       }
+      paint();
     }
   }
 </script>

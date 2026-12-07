@@ -86,6 +86,7 @@ Use the Markdown the reading style covers: `##` and `###` headings, paragraphs, 
 - A table whose last header cell is `إعرابها` is drawn as a worked table.
 - The recap is drawn as a card. The sources are drawn closed, under a row that shows their count and opens on a tap.
 - A paragraph that starts with `**نحو:**` is drawn as an example. The same lead-in later in a paragraph is drawn as a small label, and the paragraph stays a paragraph.
+- A word that carries a fatha, damma, kasra, sukun, or tanween is drawn in the teaching color. Add marks only to the words the lesson is about.
 - The site prints a reading time from the page's word count. Nothing in the frontmatter sets it.
 
 On a narrow screen a wide table is drawn as stacked rows: the first cell is the row's title, and every other cell carries its column's header. A worked table is drawn word by word, with each sentence as a group heading. Nothing scrolls sideways. Leave a first-column cell empty to continue the group above it.

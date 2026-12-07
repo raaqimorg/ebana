@@ -6,6 +6,7 @@ type Kind = 'recap' | 'practice' | 'sources';
 type Element = Extract<HastContent, { type: 'element' }>;
 
 export const EXAMPLE_LEAD = 'نحو:';
+export const PRACTICE_NOTE = 'أجب في نفسك أولا، ثم اكشف الجواب.';
 
 const NAMED: ReadonlyMap<string, Kind> = new Map([
   ['خلاصة', 'recap'],
@@ -22,8 +23,38 @@ const chip = (kind: Kind): Element => ({
   children: [iconElement(kind)],
 });
 
-const isElement = (node: HastContent, tagName: string): boolean =>
+const isElement = (node: HastContent, tagName: string): node is Element =>
   node.type === 'element' && node.tagName === tagName;
+
+const practiceNote = (): Element => ({
+  type: 'element',
+  tagName: 'p',
+  properties: { className: ['practice-note'] },
+  children: [
+    { type: 'text', value: `${PRACTICE_NOTE} ` },
+    {
+      type: 'element',
+      tagName: 'span',
+      properties: { dataTally: '', ariaLive: 'polite' },
+      children: [],
+    },
+  ],
+});
+
+const question = (details: Element): Element['children'] => {
+  const at = details.children.findIndex((child) => isElement(child, 'summary'));
+  const summary = details.children[at];
+  if (summary === undefined) return details.children;
+  return [
+    summary,
+    {
+      type: 'element',
+      tagName: 'div',
+      properties: { className: ['answer'] },
+      children: details.children.slice(at + 1),
+    },
+  ];
+};
 
 export const blocks = defineHastPlugin({
   name: 'blocks',
@@ -34,16 +65,24 @@ export const blocks = defineHastPlugin({
         const kind = blockKind(ctx.textContent(node));
         if (kind === undefined) return;
         const index = ctx.indexOf(node);
-        const list =
-          index === undefined
-            ? undefined
-            : ctx
-                .parent(node)
-                .children.slice(index + 1)
-                .find((child) => child.type === 'element');
+        const after = index === undefined ? [] : ctx.parent(node).children.slice(index + 1);
+        const list = after.find((child) => child.type === 'element');
         const hasList = list?.type === 'element' && list.tagName === 'ul';
 
-        if (kind === 'practice' || !hasList) {
+        if (kind === 'practice') {
+          ctx.setProperty(node, 'dataBlock', kind);
+          ctx.prependChild(node, chip(kind));
+          ctx.insertAfter(node, practiceNote());
+          const end = after.findIndex((child) => isElement(child, 'h2'));
+          for (const child of end === -1 ? after : after.slice(0, end)) {
+            if (isElement(child, 'details')) {
+              ctx.setProperty(child, 'className', ['question']);
+              ctx.setField(child, 'children', question(child));
+            }
+          }
+          return;
+        }
+        if (!hasList) {
           ctx.setProperty(node, 'dataBlock', kind);
           ctx.prependChild(node, chip(kind));
           return;

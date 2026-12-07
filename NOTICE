@@ -28,14 +28,14 @@ each file carries, which reads:
      of the use or inability to use the Font or from other dealings in the
      Font.
 
-The reading font is Noto Naskh Arabic, from the Noto Project
-(https://github.com/notofonts/arabic), under the SIL Open Font License,
-version 1.1. It is not under the MIT license. The site serves the Arabic and
-Latin files of the @fontsource-variable/noto-naskh-arabic package, version
-5.3.1, unmodified. The notice, copied in full from the package's LICENSE
-file, reads:
+The interface font is IBM Plex Sans Arabic, from IBM
+(https://github.com/IBM/plex), under the SIL Open Font License, version 1.1.
+It is not under the MIT license. The site serves the Arabic and Latin files
+of the @fontsource/ibm-plex-sans-arabic package, version 5.3.1, in weights
+400, 600, and 700, unmodified. The notice, copied in full from the package's
+LICENSE file, reads:
 
-  Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+  Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansArabic-ExtraLight.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansArabic-Light.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansArabic-Regular.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansArabic-Medium.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansArabic-SemiBold.ttf: Copyright 2019 IBM Corp. All rights reserved. IBMPlexSansArabic-Bold.ttf: Copyright 2019 IBM Corp. All rights reserved.
 
   This Font Software is licensed under the SIL Open Font License, Version 1.1.
   This license is copied below, and is also available with a FAQ at:

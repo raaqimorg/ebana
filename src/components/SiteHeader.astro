@@ -15,14 +15,56 @@ const isBook = Astro.url.pathname === '/';
       <Emblem size={28} />
       {SITE.name}
     </a>
-    {!isBook && (
-      <a class="index" href={lesson === undefined ? '/' : `/#lesson-${String(lesson)}`}>
-        <Icon name="index" />
-        الفهرس
-      </a>
-    )}
+    <div class="tools">
+      {!isBook && (
+        <a class="index" href={lesson === undefined ? '/' : `/#lesson-${String(lesson)}`}>
+          <Icon name="index" />
+          الفهرس
+        </a>
+      )}
+      <button type="button" class="theme-switch" aria-label="المظهر: تلقائي" hidden>
+        <Icon name="themeAuto" />
+        <Icon name="themeLight" />
+        <Icon name="themeDark" />
+      </button>
+    </div>
   </div>
 </header>
+
+<script>
+  import { storeTheme, storedTheme, type Theme } from '../lib/reading';
+  import { THEME } from '../lib/site';
+
+  const LABELS = { auto: 'تلقائي', light: 'فاتح', dark: 'داكن' } as const;
+  const NEXT: Record<keyof typeof LABELS, Theme | undefined> = {
+    auto: 'light',
+    light: 'dark',
+    dark: undefined,
+  };
+
+  const open = (): Storage => localStorage;
+  const button = document.querySelector<HTMLButtonElement>('.theme-switch');
+  let theme = storedTheme(open);
+
+  if (button !== null && storeTheme(open, theme)) {
+    const paint = (): void => {
+      if (theme === undefined) delete document.documentElement.dataset['theme'];
+      else document.documentElement.dataset['theme'] = theme;
+      for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+        meta.content = THEME[theme ?? (meta.media.includes('dark') ? 'dark' : 'light')];
+      }
+      button.setAttribute('aria-label', `المظهر: ${LABELS[theme ?? 'auto']}`);
+    };
+    paint();
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const next = NEXT[theme ?? 'auto'];
+      if (!storeTheme(open, next)) return;
+      theme = next;
+      paint();
+    });
+  }
+</script>
 
 <style>
   .site-header-inner {
@@ -48,7 +90,7 @@ const isBook = Astro.url.pathname === '/';
   .brand {
     color: var(--color-ink);
     font-size: var(--text-title-3);
-    font-weight: 800;
+    font-weight: 700;
     line-height: var(--leading-tight);
   }
 
@@ -60,8 +102,63 @@ const isBook = Astro.url.pathname === '/';
     flex: none;
   }
 
+  .tools {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    margin-inline-start: auto;
+  }
+
   .index {
     font-weight: 700;
+  }
+
+  .theme-switch {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: var(--target);
+    block-size: var(--target);
+    margin-inline-end: calc(-1 * var(--space-2));
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--color-ink-soft);
+    cursor: pointer;
+    transition:
+      background var(--motion-press) var(--ease),
+      scale var(--motion-press) var(--ease);
+  }
+
+  .theme-switch[hidden] {
+    display: none;
+  }
+
+  .theme-switch:hover {
+    color: var(--color-ink);
+  }
+
+  .theme-switch:active {
+    background: var(--color-sunk);
+    color: var(--color-ink);
+    scale: 0.94;
+  }
+
+  .theme-switch:focus-visible {
+    border-radius: 50%;
+  }
+
+  .theme-switch :global(.icon) {
+    display: none;
+    inline-size: 24px;
+    block-size: 24px;
+  }
+
+  :global(:root:not([data-theme])) .theme-switch :global(.icon:nth-child(1)),
+  :global(:root[data-theme='light']) .theme-switch :global(.icon:nth-child(2)),
+  :global(:root[data-theme='dark']) .theme-switch :global(.icon:nth-child(3)) {
+    display: block;
   }
 
   @media (width >= 60rem) {
@@ -70,8 +167,18 @@ const isBook = Astro.url.pathname === '/';
     }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .theme-switch {
+      transition: none;
+    }
+
+    .theme-switch:active {
+      scale: none;
+    }
+  }
+
   @media print {
-    .index {
+    .tools {
       display: none;
     }
   }
