@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "sibawayh",
+      "name": "ebana",
       "dependencies": {
         "@astrojs/markdown-satteri": "^0.4.10",
         "@fontsource/ibm-plex-sans-arabic": "5.3.1",

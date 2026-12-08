@@ -7,7 +7,7 @@ const QUESTION = /<details[\s>]/gu;
 export const WORDS_PER_MINUTE = 150;
 
 export const plain = (markdown: string): string =>
-  markdown.replaceAll('**', '').replaceAll(LINK, '$1').replaceAll(/\s+/gu, ' ').trim();
+  markdown.replaceAll('*', '').replaceAll(LINK, '$1').replaceAll(/\s+/gu, ' ').trim();
 
 export const opening = (markdown: string): string | undefined => {
   const paragraph = markdown

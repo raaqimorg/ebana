@@ -128,15 +128,12 @@
   mask: var(--icon-check) center / contain no-repeat;
 }
 
-.chip,
-.prose h2:not([data-block])::before {
+.chip {
   display: grid;
   flex: none;
   place-items: center;
   inline-size: var(--size-chip);
   block-size: var(--size-chip);
-  border-radius: 50%;
-  background: var(--color-fill);
   color: var(--color-ink-soft);
   font: var(--type-label);
 }
@@ -224,7 +221,7 @@
 }
 
 .card-link.quiet {
-  border-color: var(--color-line);
+  border-color: var(--color-card-edge);
   background: var(--color-surface);
   color: var(--color-ink);
 }
@@ -275,7 +272,7 @@
 .card,
 .prose .question,
 .prose .block.recap {
-  border: var(--border-hairline);
+  border: var(--border-card);
   border-radius: var(--radius);
   background: var(--color-surface);
 }
@@ -340,7 +337,7 @@ button.link {
 
 .link.label {
   min-block-size: var(--target);
-  margin-inline: 0;
+  margin-inline: calc(-1 * var(--space-1));
   padding-inline: var(--space-1);
   color: var(--color-ink-soft);
   font: var(--type-label);
