@@ -60,3 +60,14 @@ describe('the share card', () => {
     expect(unused).toEqual([]);
   });
 });
+
+describe('indexing', () => {
+  it('keeps the missing page out of search', () => {
+    const missing = pages.find(({ file }) => file === '404.html');
+    expect(missing === undefined ? undefined : meta(missing.html, 'robots')).toBe('noindex');
+  });
+
+  it.each(pages.filter(({ file }) => file !== '404.html'))('$file can be indexed', ({ html }) => {
+    expect(meta(html, 'robots')).toBeUndefined();
+  });
+});

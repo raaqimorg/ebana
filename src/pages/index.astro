@@ -13,9 +13,9 @@ const firstPart = book.outline[0];
 const lastPart = book.outline.at(-1);
 const span =
   firstPart !== undefined && lastPart !== undefined && firstPart !== lastPart
-    ? `من ${firstPart.title} إلى ${lastPart.title}، في ${lessonCount(lessons.length)}.`
-    : `في ${lessonCount(lessons.length)}.`;
-const description = `${SITE.tagline} ${span}`;
+    ? `من ${firstPart.title} إلى ${lastPart.title}، في ${lessonCount(lessons.length)}`
+    : `في ${lessonCount(lessons.length)}`;
+const description = `${SITE.tagline} ${span} على ترتيب «${book.entry.data.title}»: كل درس يشرح موضوعه بالأمثلة، ويختم بأسئلة للتدريب.`;
 const minutes = lessons.reduce((sum, lesson) => sum + (book.notes.get(lesson.id)?.minutes ?? 0), 0);
 const figures = [
   { name: 'الدروس', value: lessonCount(lessons.length) },
