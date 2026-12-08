@@ -48,7 +48,11 @@ const rows = leaves([part]).map((lesson) => {
               >
                 {group.title}
               </a>
-              {index < label.length - 1 && <span aria-hidden="true">،</span>}
+              {index < label.length - 1 && (
+                <span class="separator" aria-hidden="true">
+                  ،
+                </span>
+              )}
             </>
           ))}
         </li>
@@ -154,6 +158,10 @@ const rows = leaves([part]).map((lesson) => {
     padding-inline-start: calc(var(--stop-size) + var(--space-3));
     color: var(--color-ink-soft);
     font: var(--type-label);
+  }
+
+  .separator {
+    padding-inline-end: var(--space-1);
   }
 
   .lesson {

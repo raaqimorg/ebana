@@ -8,6 +8,10 @@ describe('excerpt', () => {
     );
   });
 
+  it('drops the emphasis that marks a word', () => {
+    expect(excerpt('ثلاثة أنواع: *اسم*، و*فعل*، و*حرف*.')).toBe('ثلاثة أنواع: اسم، وفعل، وحرف.');
+  });
+
   it('skips headings, tables, and lists before the first paragraph', () => {
     expect(excerpt('## عنوان\n\n| أ | ب |\n\n- بند\n\nالفقرة الأولى.')).toBe('الفقرة الأولى.');
   });

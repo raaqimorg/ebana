@@ -6,6 +6,10 @@
     display: none;
   }
 
+  .prose em {
+    font-weight: var(--weight-bold);
+  }
+
   .prose .block.recap {
     border: var(--border-control);
   }

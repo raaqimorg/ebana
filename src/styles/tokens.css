@@ -19,14 +19,15 @@
   --color-surface: light-dark(#ffffff, #201e1a);
   --color-fill: light-dark(#f1eadc, #2a2721);
   --color-line: light-dark(#e6ddcc, #35312a);
+  --color-card-edge: light-dark(#e6ddcc, transparent);
   --color-edge: light-dark(#8c8576, #8a8272);
   --color-ink: light-dark(#1c1a17, #f4efe4);
   --color-ink-soft: light-dark(#676053, #aba393);
-  --color-action: light-dark(#3447c9, #a9b4ff);
-  --color-action-fill: light-dark(#3447c9, #4658d8);
-  --color-action-fill-pressed: light-dark(#2a3aa8, #3a4abd);
+  --color-action: light-dark(#6b2d8f, #d4a8ef);
+  --color-action-fill: light-dark(#6b2d8f, #7a3aa2);
+  --color-action-fill-pressed: light-dark(#55226f, #66308a);
   --color-on-action: #ffffff;
-  --color-on-action-soft: #e3e7ff;
+  --color-on-action-soft: #efdff8;
   --color-done: light-dark(#1a7a4c, #6fd6a0);
   --color-done-fill: #1a7a4c;
   --color-done-tint: light-dark(#dff3e7, #12351f);
@@ -43,11 +44,11 @@
   --text-caption: min(0.8125rem, 22px);
   --text-small: min(0.9375rem, 26px);
   --text-body: min(1rem, 30px);
-  --text-table: min(1.0625rem, 38px);
+  --text-table: min(1.25rem, 42px);
   --text-reading: min(1.25rem, 42px);
-  --text-title-3: min(1.125rem, 34px);
-  --text-title-2: min(1.375rem, 40px);
-  --text-title-1: min(1.75rem, 52px);
+  --text-title-3: min(1.375rem, 40px);
+  --text-title-2: min(1.625rem, 48px);
+  --text-title-1: min(2rem, 60px);
 
   --leading-title: 1.25;
   --leading-tight: 1.35;
@@ -57,7 +58,7 @@
   --leading-reading: 1.8;
 
   --type-display: var(--weight-bold) var(--text-title-1) / var(--leading-title) var(--font-ui);
-  --type-title: var(--weight-bold) var(--text-title-2) / var(--leading-title) var(--font-ui);
+  --type-title: var(--weight-bold) var(--text-title-3) / var(--leading-title) var(--font-ui);
   --type-heading: var(--weight-medium) var(--text-title-2) / var(--leading-tight) var(--font-ui);
   --type-subheading: var(--weight-medium) var(--text-title-3) / var(--leading-caption)
     var(--font-ui);
@@ -96,6 +97,7 @@
 
   --line-width: 1px;
   --border-hairline: var(--line-width) solid var(--color-line);
+  --border-card: var(--line-width) solid var(--color-card-edge);
   --border-control: var(--line-width) solid var(--color-edge);
   --focus-width: 3px;
   --focus-offset: 2px;
@@ -178,12 +180,13 @@ html {
     --color-surface: light-dark(#ffffff, #141310);
     --color-fill: light-dark(#efe9dc, #1c1a16);
     --color-line: light-dark(#8c8576, #8a8272);
+    --color-card-edge: light-dark(#8c8576, #8a8272);
     --color-edge: light-dark(#4a4336, #bdb5a4);
     --color-ink: light-dark(#000000, #ffffff);
     --color-ink-soft: light-dark(#3a352b, #dad3c4);
-    --color-action: light-dark(#1b2670, #c9d1ff);
-    --color-action-fill: light-dark(#1b2670, #c9d1ff);
-    --color-action-fill-pressed: light-dark(#111a52, #e1e6ff);
+    --color-action: light-dark(#4a1866, #ecd5ff);
+    --color-action-fill: light-dark(#4a1866, #ecd5ff);
+    --color-action-fill-pressed: light-dark(#34104a, #f6ebff);
     --color-on-action: light-dark(#ffffff, #000000);
     --color-on-action-soft: light-dark(#ffffff, #000000);
     --color-done: light-dark(#0d5434, #9be8bf);
@@ -200,12 +203,13 @@ html {
     --color-surface: #ffffff;
     --color-fill: #f1eadc;
     --color-line: #e6ddcc;
+    --color-card-edge: #e6ddcc;
     --color-edge: #8c8576;
     --color-ink: #1c1a17;
     --color-ink-soft: #676053;
-    --color-action: #3447c9;
-    --color-action-fill: #3447c9;
-    --color-action-fill-pressed: #2a3aa8;
+    --color-action: #6b2d8f;
+    --color-action-fill: #6b2d8f;
+    --color-action-fill-pressed: #55226f;
     --color-done: #1a7a4c;
     --color-done-tint: #dff3e7;
     --color-press: rgb(28 26 23 / 0.1);
@@ -217,12 +221,13 @@ html {
     --color-surface: #201e1a;
     --color-fill: #2a2721;
     --color-line: #35312a;
+    --color-card-edge: transparent;
     --color-edge: #8a8272;
     --color-ink: #f4efe4;
     --color-ink-soft: #aba393;
-    --color-action: #a9b4ff;
-    --color-action-fill: #4658d8;
-    --color-action-fill-pressed: #3a4abd;
+    --color-action: #d4a8ef;
+    --color-action-fill: #7a3aa2;
+    --color-action-fill-pressed: #66308a;
     --color-done: #6fd6a0;
     --color-done-tint: #12351f;
     --color-press: rgb(244 239 228 / 0.14);
@@ -235,12 +240,13 @@ html {
       --color-surface: #201e1a;
       --color-fill: #2a2721;
       --color-line: #35312a;
+      --color-card-edge: transparent;
       --color-edge: #8a8272;
       --color-ink: #f4efe4;
       --color-ink-soft: #aba393;
-      --color-action: #a9b4ff;
-      --color-action-fill: #4658d8;
-      --color-action-fill-pressed: #3a4abd;
+      --color-action: #d4a8ef;
+      --color-action-fill: #7a3aa2;
+      --color-action-fill-pressed: #66308a;
       --color-done: #6fd6a0;
       --color-done-tint: #12351f;
       --color-press: rgb(244 239 228 / 0.14);
@@ -258,6 +264,7 @@ html {
     --color-surface: #ffffff;
     --color-fill: #ffffff;
     --color-line: #999999;
+    --color-card-edge: #999999;
     --color-edge: #666666;
     --color-ink: #000000;
     --color-ink-soft: #333333;
