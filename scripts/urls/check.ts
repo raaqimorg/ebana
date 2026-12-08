@@ -18,10 +18,9 @@ const expected = (base: string): Map<string, number> => {
     .filter((file) => file.endsWith('.html'))
     .flatMap((file) => imagesIn(readFileSync(join(DIST, file), 'utf8')));
   return new Map([
-    ...[...pages, ...images, '/robots.txt', '/sitemap.xml'].map((path): [string, number] => [
-      new URL(path, base).href,
-      200,
-    ]),
+    ...[...pages, ...images, '/robots.txt', '/sitemap.xml', '/service-worker.js'].map(
+      (path): [string, number] => [new URL(path, base).href, 200]
+    ),
     [new URL('/no-such-page/', base).href, 404],
   ]);
 };

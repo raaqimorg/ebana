@@ -30,13 +30,13 @@ The look is editorial minimalism, built for a phone first: a warm bone page, whi
 
 `Base.astro` imports them in this order.
 
-| File             | What it holds                                                                                                                                                                                                                 |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `tokens.css`     | The fonts, every color (with increased contrast and print), and every size, space, rule, shadow, glow, icon mask, and motion value                                                                                            |
-| `base.css`       | The reset, the body and its warm glow, headings, the interaction base (the tap highlight and `touch-action: manipulation` on every `a`, `button`, and `summary`), the focus ring, the reading bar, the reveals, the skip link |
-| `primitives.css` | The primitives below and all their states                                                                                                                                                                                     |
-| `prose.css`      | Lesson text, the three table forms, the recap, practice, and sources                                                                                                                                                          |
-| `print.css`      | What print hides and opens                                                                                                                                                                                                    |
+| File             | What it holds                                                                                                                                                                                                |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `tokens.css`     | Every color (with increased contrast and print), and every size, space, rule, shadow, glow, icon mask, and motion value (the two font faces and their variables come from `astro.config.ts`)                 |
+| `base.css`       | The reset, the body and its warm glow, headings, the interaction base (the tap highlight and `touch-action: manipulation` on every `a`, `button`, and `summary`), the focus ring, the reveals, the skip link |
+| `primitives.css` | The primitives below and all their states                                                                                                                                                                    |
+| `prose.css`      | Lesson text, the three table forms, the recap, practice, and sources                                                                                                                                         |
+| `print.css`      | What print hides and opens                                                                                                                                                                                   |
 
 ## Tokens
 
@@ -45,9 +45,9 @@ The look is editorial minimalism, built for a phone first: a warm bone page, whi
 - **Space:** `--space-1` (4px) to `--space-32` (128px), `--gutter`, and `--flow` for the rhythm of lesson text. Space, not rules, separates a page's head, its parts, and a lesson's steps, and the gaps between parts are wide (64px on a phone, 96px from 36rem). On a phone the book's figures sit three in a row and wrap to the next line when a cell can no longer hold its longest word, as at a large text size or on a narrow screen: an Arabic word cannot break, so a cell grows to fit it.
 - **Rules:** `--border-hairline` and `--border-card` (1px `--color-line`) separate rows and outline every card, `--border-control` (1px `--color-edge`) outlines a control, and `--border-quote` marks the start of a quotation.
 - **Radius:** crisp. `--radius-mark` (4px: a highlighted word), `--radius-control` (6px: a button), `--radius-small` and `--radius-medium` (8px: an example, a disclosure, a tappable's box), `--radius` and `--radius-large` (12px: a card, a table), `--radius-full` (a pill, a number circle, a meter segment).
-- **Size:** `--target` (44px, the smallest tappable), `--size-row`, `--size-stop`, `--size-chip`, `--size-toggle` (the plus and minus), `--size-strip` (the reading bar on a lesson), and the others in `tokens.css`.
+- **Size:** `--target` (44px, the smallest tappable), `--size-row`, `--size-stop`, `--size-chip`, `--size-toggle` (the plus and minus), and the others in `tokens.css`.
 - **Motion:** quiet and short, and nothing loops. A press darkens a background, and a button also settles to `--press-scale` (0.98). A card lifts on hover with `--shadow-lift`, the one shadow in the system, under 0.05 opacity. Lesson blocks and a part's path rise into view as you scroll (`--rise-distance`, scroll-driven), and the book's bento cells rise in on load, `--motion-stagger` (80ms) apart. `prefers-reduced-motion` turns the reveals and the press scale off, and print shows everything at rest.
-- **Depth:** a warm radial glow (`--glow-warm`, 6% opacity) sits at the top of every page so the page is never a flat sheet. There are no other gradients.
+- **Depth:** a warm radial glow (`--glow-warm`, 6% opacity) sits at the top of every page so the page is never a flat sheet. It is drawn on `body::before`, behind the content, and fades in over its first `--space-24`, so the page's top edge is the flat `--color-page` that Safari tints its bar with. There are no other gradients.
 
 ## Labels
 

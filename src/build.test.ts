@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { CARD_SIZE } from './lib/card';
+import { hashOf, SERVICE_WORKER } from './lib/offline';
 import { SITE } from './lib/site';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -58,6 +59,40 @@ describe('the share card', () => {
     const used = new Set(pages.map(({ html }) => new URL(imageOf(html)).pathname));
     const unused = files(CARDS, '.png').filter((file) => !used.has(`/opengraph/${file}`));
     expect(unused).toEqual([]);
+  });
+});
+
+describe('the service worker', () => {
+  const worker = readFileSync(join(DIST, SERVICE_WORKER), 'utf8');
+  const manifest = JSON.parse(/^self\.MANIFEST = (.*);$/mu.exec(worker)?.[1] ?? '{}') as {
+    hashes: string;
+    prefetch: string[];
+  };
+  const hashes = JSON.parse(readFileSync(join(DIST, manifest.hashes), 'utf8')) as Record<
+    string,
+    string
+  >;
+
+  it('fingerprints every page as the build ships it', () => {
+    const wrong = Object.entries(hashes).filter(
+      ([path, hash]) => hashOf(readFileSync(join(DIST, path, 'index.html'))) !== hash
+    );
+    expect(wrong).toEqual([]);
+  });
+
+  it('fingerprints every page in the sitemap', () => {
+    const sitemap = readFileSync(join(DIST, 'sitemap.xml'), 'utf8');
+    const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/gu)].map(
+      (match) => new URL(match[1] ?? '').pathname
+    );
+    expect(Object.keys(hashes).toSorted()).toEqual(paths.toSorted());
+  });
+
+  it('prefetches only files the build ships', () => {
+    const missing = manifest.prefetch.filter(
+      (path) => !Object.hasOwn(hashes, path) && !existsSync(join(DIST, path))
+    );
+    expect(missing).toEqual([]);
   });
 });
 

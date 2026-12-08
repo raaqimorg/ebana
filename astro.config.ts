@@ -1,7 +1,9 @@
 import { satteri } from '@astrojs/markdown-satteri';
 import ranges from '@fontsource/ibm-plex-sans-arabic/unicode.json' with { type: 'json' };
 import { defineConfig, fontProviders } from 'astro/config';
+import { fileURLToPath } from 'node:url';
 import { blocks } from './src/lib/blocks';
+import { writeServiceWorker } from './src/lib/offline';
 import { SITE } from './src/lib/site';
 import { tables } from './src/lib/tables';
 
@@ -14,6 +16,16 @@ export default defineConfig({
   output: 'static',
   site: SITE.url,
   trailingSlash: 'always',
+  integrations: [
+    {
+      name: 'ebana:service-worker',
+      hooks: {
+        'astro:build:done': ({ dir }) => {
+          writeServiceWorker(fileURLToPath(dir));
+        },
+      },
+    },
+  ],
   markdown: {
     processor: satteri({ hastPlugins: [tables, blocks], features: { rawHtml: true } }),
   },
@@ -24,6 +36,7 @@ export default defineConfig({
       cssVariable: '--font-ui',
       fallbacks: ['system-ui', 'sans-serif'],
       optimizedFallbacks: false,
+      display: 'optional',
       options: {
         variants: [
           {
@@ -47,6 +60,20 @@ export default defineConfig({
             unicodeRange: [ranges.arabic],
           },
           { src: [plex('latin', 700)], weight: 700, style: 'normal', unicodeRange: [ranges.latin] },
+        ],
+      },
+    },
+    {
+      provider: fontProviders.local(),
+      name: 'KFGQPC Naskh',
+      cssVariable: '--font-reading',
+      fallbacks: ['Geeza Pro', 'serif'],
+      optimizedFallbacks: false,
+      display: 'optional',
+      options: {
+        variants: [
+          { src: ['./src/fonts/kfgqpc-naskh-regular.ttf'], weight: 400, style: 'normal' },
+          { src: ['./src/fonts/kfgqpc-naskh-bold.ttf'], weight: 700, style: 'normal' },
         ],
       },
     },

@@ -7,17 +7,30 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-block: calc(var(--size-strip) + var(--focus-room)) var(--focus-room);
+  scroll-padding-block: var(--focus-room);
 }
 
 body {
   --width-frame: var(--width-reading);
 
+  position: relative;
+  isolation: isolate;
   margin: 0;
-  background: var(--background-page);
+  background: var(--color-page);
   color: var(--color-ink);
   font: var(--type-body);
   overflow-wrap: break-word;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: var(--layer-glow);
+  block-size: var(--glow-block);
+  background: var(--glow-warm);
+  mask-image: var(--glow-fade);
+  pointer-events: none;
 }
 
 @media (width >= 60rem) {
@@ -100,43 +113,6 @@ em {
   block-size: var(--icon-size);
 }
 
-.top-strip {
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline: 0;
-  z-index: var(--layer-strip);
-  block-size: var(--size-strip);
-  pointer-events: none;
-}
-
-.top-strip:not(.reading) {
-  display: none;
-}
-
-.top-strip.reading::after {
-  content: "";
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0 100%;
-  block-size: 100%;
-  background: var(--color-action-fill);
-}
-
-@supports (animation-timeline: scroll()) {
-  .top-strip.reading::after {
-    animation-name: reading;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-timeline: scroll(root block);
-  }
-}
-
-@keyframes reading {
-  to {
-    inset-inline-end: 0;
-  }
-}
-
 @keyframes rise {
   from {
     opacity: 0;
@@ -175,7 +151,7 @@ em {
 
 .skip-link {
   position: absolute;
-  inset-block-start: calc(var(--size-strip) + var(--space-2));
+  inset-block-start: var(--space-2);
   inset-inline-start: var(--space-2);
   z-index: var(--layer-skip);
   transform: translateY(-200%);

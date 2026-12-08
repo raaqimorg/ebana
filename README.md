@@ -37,7 +37,7 @@ content/
 
 The number before each name sets the order, and the rest becomes the link: `2-al-kalam/2-al-jumlah-al-ismiyyah/` is `/al-kalam/al-jumlah-al-ismiyyah/`. The build refuses a folder with no title, two entries with one number, or a name it cannot turn into a link. [`docs/content.md`](docs/content.md) is the full standard.
 
-Astro builds the site to static HTML and CSS, with five small scripts on top: every page works with scripts off. It has no server: Cloudflare Pages serves the build.
+Astro builds the site to static HTML and CSS, with five small scripts on top: every page works with scripts off. A service worker keeps every page for offline reading, and each deploy replaces what it kept. It has no server: Cloudflare Pages serves the build.
 
 Every page has its own share card, the picture a chat app or a social site shows with a link: the page's title and its place in the book. `bun run opengraph` draws the cards into `public/opengraph/` with a local Chrome, and each file's name carries a fingerprint of what it shows. A page whose card is missing fails `bun run ci`, so a renamed lesson never shares an old title.
 
@@ -53,6 +53,7 @@ Every page has its own share card, the picture a chat app or a social site shows
 | [`src/lib/reading.ts`](src/lib/reading.ts)       | Remembers the last lesson, the finished ones, and the practice marks                    |
 | [`src/lib/blocks.ts`](src/lib/blocks.ts)         | Marks the recap, practice, sources, and example blocks at build time                    |
 | [`src/lib/icons.ts`](src/lib/icons.ts)           | The site's icons, Phosphor Bold, as build-time data                                     |
+| [`src/lib/offline.ts`](src/lib/offline.ts)       | Fingerprints every page and writes the service worker after the build                   |
 | [`src/lib/card.ts`](src/lib/card.ts)             | Each page's share card: what it shows, and its fingerprinted file                       |
 | [`src/fonts/`](src/fonts)                        | KFGQPC Naskh, unchanged, under its own license ([`NOTICE`](NOTICE))                     |
 | [`src/components/`](src/components)              | The lesson path, the hero card, the lesson's sections, the lesson's end, and so on      |

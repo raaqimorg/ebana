@@ -17,7 +17,6 @@ type Props = {
   type?: 'website' | 'article' | 'book';
   image?: string;
   structuredData?: readonly object[];
-  reading?: boolean;
   frame?: 'column' | 'book' | 'sidebar' | 'lesson';
   lesson?: number | undefined;
   noindex?: boolean;
@@ -29,7 +28,6 @@ const {
   type = 'website',
   image = cardFile(homeCard()),
   structuredData = [],
-  reading = false,
   frame = 'column',
   lesson,
   noindex = false,
@@ -50,6 +48,10 @@ const imageUrl = new URL(image, Astro.site).href;
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <Font cssVariable="--font-ui" preload={[{ weight: 700 }]} />
+    <Font
+      cssVariable="--font-reading"
+      preload={lesson === undefined ? [{ weight: 700 }] : [{ weight: 400 }, { weight: 700 }]}
+    />
     <meta name="theme-color" content={THEME_COLOR} />
     <meta name="google" content="notranslate" />
     <meta property="og:title" content={fullTitle} />
@@ -70,11 +72,31 @@ const imageUrl = new URL(image, Astro.site).href;
   </head>
   <body data-frame={frame}>
     <SkipLink />
-    <div class:list={['top-strip', { reading }]} aria-hidden="true"></div>
     <div class="page">
       <SiteHeader lesson={lesson} />
       <slot />
       <SiteFooter />
     </div>
+    {import.meta.env.PROD ? (
+      <script is:inline>
+        if ('serviceWorker' in navigator)
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.register('/service-worker.js').catch(function () {});
+          });
+      </script>
+    ) : (
+      <script is:inline>
+        if ('serviceWorker' in navigator)
+          window.addEventListener('load', function () {
+            navigator.serviceWorker.getRegistrations().then(function (registrations) {
+              return Promise.all(
+                registrations.map(function (registration) {
+                  return registration.unregister();
+                })
+              );
+            });
+          });
+      </script>
+    )}
   </body>
 </html>

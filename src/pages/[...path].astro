@@ -60,7 +60,6 @@ const image = cardFile(pageCard(book.outline, node));
     ...(isPage ? [articleData(node.title, node.href, description, image)] : []),
     breadcrumbData(crumbs),
   ]}
-  reading={isPage}
   lesson={isPage ? position : undefined}
 >
   <article data-lesson={isPage ? node.href : undefined}>

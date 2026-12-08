@@ -1,5 +1,4 @@
 @media print {
-  .top-strip,
   .self-check,
   .practice-note [data-tally],
   .prose .question > summary::after {
