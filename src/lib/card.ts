@@ -3,15 +3,15 @@ import { EMBLEM } from './emblem';
 import { allNodes, countLeaves, leaves, trail, type OutlineNode } from './outline';
 import { lessonCount, lessonPosition, SITE } from './site';
 
-const TEMPLATE = 2;
+const TEMPLATE = 3;
 
 export const CARD_SIZE = { width: 2400, height: 1260 } as const;
 
 export const CARD_COLORS = {
-  page: '#f4f4f0',
-  ink: '#0a0a0a',
-  inkSoft: '#55544f',
-  actionFill: '#d41414',
+  page: '#fbfaf7',
+  ink: '#1c1b19',
+  inkSoft: '#6b6862',
+  actionFill: '#1d7356',
   onAction: '#ffffff',
 } as const;
 

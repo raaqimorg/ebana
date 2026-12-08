@@ -1,6 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { THEME_COLOR, arabicNumber, lessonCount, lessonPosition, minuteCount } from './site';
+import {
+  THEME_COLOR,
+  arabicNumber,
+  lessonCount,
+  lessonPosition,
+  minuteCount,
+  partCount,
+  partLabel,
+} from './site';
 
 describe('arabicNumber', () => {
   it('writes a number in Arabic-Indic digits', () => {
@@ -44,5 +52,26 @@ describe('THEME_COLOR', () => {
   it('matches the page color in the stylesheet', () => {
     const css = readFileSync(new URL('../styles/tokens.css', import.meta.url), 'utf8');
     expect(css).toContain(`--color-page: ${THEME_COLOR};`);
+  });
+});
+
+describe('partLabel', () => {
+  it('names a part by its Arabic ordinal', () => {
+    expect(partLabel(1)).toBe('الجزء الأول');
+    expect(partLabel(2)).toBe('الجزء الثاني');
+    expect(partLabel(10)).toBe('الجزء العاشر');
+  });
+
+  it('falls back to the number past the tenth part', () => {
+    expect(partLabel(11)).toBe('الجزء ١١');
+  });
+});
+
+describe('partCount', () => {
+  it('counts parts in Arabic', () => {
+    expect(partCount(1)).toBe('جزء واحد');
+    expect(partCount(2)).toBe('جزءان');
+    expect(partCount(3)).toBe('٣ أجزاء');
+    expect(partCount(11)).toBe('١١ جزءا');
   });
 });

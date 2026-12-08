@@ -36,7 +36,8 @@ const total = lessonCount(lessons.length);
       <span class="soft label">ابدأ من هنا</span>
       <strong class="heading">{first.title}</strong>
       <span class="soft meta">{meta}</span>
-      <span class="go" aria-hidden="true">
+      <span class="go button filled large" aria-hidden="true">
+        <span class="go-label">ابدأ الدرس</span>
         <Icon name="forward" />
         <Icon name="check" />
       </span>
@@ -61,6 +62,7 @@ const total = lessonCount(lessons.length);
   import { arabicNumber } from '../lib/site';
 
   const LABELS = { continue: 'تابع من حيث توقفت', next: 'الدرس التالي' } as const;
+  const GO = { continue: 'تابع الدرس', next: 'ابدأ الدرس', done: 'ابدأ الدرس' } as const;
 
   const open = (): Storage => localStorage;
   const stored = finishedLessons(open);
@@ -86,6 +88,7 @@ const total = lessonCount(lessons.length);
         ?.replaceChildren(
           done ? 'راجع من البداية' : (row?.querySelector('.title')?.textContent ?? '')
         );
+      hero.querySelector('.go-label')?.replaceChildren(GO[resume.state]);
       hero
         .querySelector('.meta')
         ?.replaceChildren(done ? (hero.dataset['doneMeta'] ?? '') : (row?.dataset['meta'] ?? ''));
@@ -105,25 +108,31 @@ const total = lessonCount(lessons.length);
 
 <style>
   .hero {
-    row-gap: var(--space-2);
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-1);
     padding: var(--space-5);
   }
 
-  .hero > :not(.go) {
-    grid-column: 1;
-  }
-
   .hero :global(.heading) {
-    font: var(--type-hero);
-    line-height: var(--leading-tight);
+    font: var(--type-heading);
   }
 
-  .go :global(.icon:last-child),
-  .hero.done .go :global(.icon:first-child) {
+  .hero .go {
+    display: flex;
+    grid-row: auto;
+    grid-column: 1;
+    inline-size: auto;
+    block-size: auto;
+    margin-block-start: var(--space-3);
+    border-radius: var(--radius-medium);
+  }
+
+  .go :global(svg.icon:last-of-type),
+  .hero.done .go :global(svg.icon:first-of-type) {
     display: none;
   }
 
-  .hero.done .go :global(.icon:last-child) {
+  .hero.done .go :global(svg.icon:last-of-type) {
     display: block;
   }
 

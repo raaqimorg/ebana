@@ -4,7 +4,7 @@ import LessonPath from '../components/LessonPath.astro';
 import Book from '../layouts/Book.astro';
 import { loadBook } from '../lib/book';
 import { countLeaves, leaves } from '../lib/outline';
-import { arabicNumber, lessonCount, SITE } from '../lib/site';
+import { lessonCount, minuteCount, partCount, partLabel, SITE } from '../lib/site';
 import { siteData } from '../lib/structured-data';
 
 const book = await loadBook();
@@ -17,13 +17,11 @@ const span =
     : `في ${lessonCount(lessons.length)}.`;
 const description = `${SITE.tagline} ${span}`;
 const minutes = lessons.reduce((sum, lesson) => sum + (book.notes.get(lesson.id)?.minutes ?? 0), 0);
-const figures = [
-  { label: 'الدروس', value: lessons.length },
-  { label: 'الأجزاء', value: book.outline.length },
-  { label: 'دقائق القراءة', value: minutes },
-];
-const numeral = (value: number): string =>
-  [...String(value).padStart(2, '0')].map((digit) => arabicNumber(Number(digit))).join('');
+const facts = [
+  lessonCount(lessons.length),
+  partCount(book.outline.length),
+  minuteCount(minutes),
+].join(' · ');
 ---
 
 <Book
@@ -33,15 +31,9 @@ const numeral = (value: number): string =>
   sidebar={false}
 >
   <header class="page-head">
+    <p class="source">على ترتيب «{book.entry.data.title}»</p>
     <h1>{SITE.tagline}</h1>
-    <dl class="figures">
-      {figures.map(({ label, value }) => (
-        <div>
-          <dt>{label}</dt>
-          <dd>{arabicNumber(value)}</dd>
-        </div>
-      ))}
-    </dl>
+    <p class="facts">{facts}</p>
   </header>
   <HeroCard
     lessons={lessons}
@@ -59,9 +51,7 @@ const numeral = (value: number): string =>
     >
       {part.children.length > 0 && (
         <div class="part-head">
-          <span class="numeral" aria-hidden="true">
-            {numeral(index + 1)}
-          </span>
+          <span class="ordinal">{partLabel(index + 1)}</span>
           <h2 id={`part-${part.id}`}>
             <a class="link plain" href={part.href}>
               {part.title}
@@ -77,62 +67,45 @@ const numeral = (value: number): string =>
 
 <style>
   .page-head {
-    margin-block: var(--space-8) var(--space-8);
+    margin-block: var(--space-6);
+  }
+
+  .source {
+    margin: 0 0 var(--space-1);
+    color: var(--color-ink-soft);
+    font: var(--type-label);
   }
 
   h1 {
     font: var(--type-mega);
   }
 
-  .figures {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--line-medium);
-    margin: var(--space-12) 0 0;
-    border: var(--border-card);
-    background: var(--color-ink);
+  .facts {
+    margin: var(--space-2) 0 0;
+    color: var(--color-ink-soft);
+    font: var(--type-small);
   }
 
-  .figures div {
-    display: grid;
-    gap: var(--space-1);
-    padding: var(--space-3);
-    background: var(--color-page);
+  .part {
+    margin-block-start: var(--space-10);
   }
 
-  .figures dt {
+  .part-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 var(--space-4);
+    align-items: last baseline;
+    padding-block-end: var(--space-2);
+  }
+
+  .ordinal {
+    grid-column: 1 / -1;
     color: var(--color-ink-soft);
     font: var(--type-label);
   }
 
-  .figures dd {
-    margin: 0;
-    font: var(--type-hero);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .part {
-    margin-block-start: var(--space-12);
-  }
-
-  .part-head {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-4);
-    align-items: last baseline;
-    padding-block-end: var(--space-3);
-    border-block-end: var(--border-heavy);
-  }
-
-  .numeral {
-    flex: none;
-    color: var(--color-action);
-    font: var(--type-numeral);
-  }
-
   .part-head h2 {
-    flex: 1 1 auto;
-    font: var(--type-hero);
+    font: var(--type-heading);
   }
 
   .part-head .link {
@@ -140,16 +113,7 @@ const numeral = (value: number): string =>
   }
 
   .part-head [data-count] {
-    margin-inline-start: auto;
     color: var(--color-ink-soft);
     font: var(--type-label);
-  }
-
-  .part-head [data-count]::before {
-    content: '[ ';
-  }
-
-  .part-head [data-count]::after {
-    content: ' ]';
   }
 </style>

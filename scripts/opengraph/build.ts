@@ -75,7 +75,7 @@ main{margin-top:auto}
 .eyebrow{font-size:30px;font-weight:600;line-height:1.4;color:${CARD_COLORS.inkSoft};margin-bottom:16px}
 h1{font-size:${title.length > 24 ? '76' : '92'}px;font-weight:700;line-height:1.25;text-wrap:balance}
 </style></head><body>
-<header><span class="brand"><svg viewBox="0 0 64 64"><rect width="64" height="64" fill="${CARD_COLORS.actionFill}"/><path fill="${CARD_COLORS.onAction}" transform="${EMBLEM.transform}" d="${EMBLEM.path}"/></svg>${SITE.name}</span><span class="domain">${new URL(SITE.url).host}</span></header>
+<header><span class="brand"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${CARD_COLORS.actionFill}"/><path fill="${CARD_COLORS.onAction}" transform="${EMBLEM.transform}" d="${EMBLEM.path}"/></svg>${SITE.name}</span><span class="domain">${new URL(SITE.url).host}</span></header>
 <main>${eyebrow === '' ? '' : `<p class="eyebrow">${eyebrow}</p>`}<h1>${title}</h1></main>
 </body></html>`;
 

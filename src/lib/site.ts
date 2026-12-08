@@ -6,7 +6,7 @@ export const SITE = {
   locale: 'ar_SA',
 } as const;
 
-export const THEME_COLOR = '#f4f4f0';
+export const THEME_COLOR = '#fbfaf7';
 
 const ARABIC_DIGITS = new Intl.NumberFormat('ar-u-nu-arab');
 
@@ -48,3 +48,27 @@ export const minuteCount = counted({
 
 export const lessonPosition = (position: number, total: number): string =>
   `الدرس ${arabicNumber(position)} من ${arabicNumber(total)}`;
+
+export const partCount = counted({
+  one: 'جزء واحد',
+  two: 'جزءان',
+  few: 'أجزاء',
+  many: 'جزءا',
+  hundreds: 'جزء',
+});
+
+const ORDINALS = [
+  'الأول',
+  'الثاني',
+  'الثالث',
+  'الرابع',
+  'الخامس',
+  'السادس',
+  'السابع',
+  'الثامن',
+  'التاسع',
+  'العاشر',
+] as const;
+
+export const partLabel = (position: number): string =>
+  `الجزء ${ORDINALS[position - 1] ?? arabicNumber(position)}`;

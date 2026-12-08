@@ -15,29 +15,24 @@
 :root {
   color-scheme: light;
 
-  --color-page: #f4f4f0;
-  --color-surface: #f4f4f0;
-  --color-fill: #e4e2dc;
-  --color-line: #0a0a0a;
-  --color-card-edge: #0a0a0a;
-  --color-edge: #0a0a0a;
-  --color-ink: #0a0a0a;
-  --color-ink-soft: #55544f;
-  --color-action: #c41212;
-  --color-action-fill: #d41414;
-  --color-action-fill-pressed: #0a0a0a;
+  --color-page: #fbfaf7;
+  --color-surface: #ffffff;
+  --color-fill: #f2f0eb;
+  --color-line: #e7e4de;
+  --color-edge: #8c877e;
+  --color-ink: #1c1b19;
+  --color-ink-soft: #6b6862;
+  --color-action: #1d7356;
+  --color-action-fill: #1d7356;
+  --color-action-fill-pressed: #155a43;
+  --color-action-tint: #e9f3ef;
+  --color-action-tint-pressed: #d9ebe3;
   --color-on-action: #ffffff;
-  --color-on-action-soft: #ffdede;
-  --color-done: #0a0a0a;
-  --color-done-fill: #0a0a0a;
-  --color-done-tint: #e4e2dc;
-  --color-on-done: #f4f4f0;
-  --color-press: rgb(10 10 10 / 0.16);
-  --color-hover: rgb(10 10 10 / 0.07);
-  --color-slab: #0a0a0a;
-  --color-on-slab: #f4f4f0;
-  --color-on-slab-soft: #a9a8a2;
-  --color-action-on-slab: #ff5a4f;
+  --color-done: #1d7356;
+  --color-done-fill: #1d7356;
+  --color-on-done: #ffffff;
+  --color-press: rgb(28 27 25 / 0.08);
+  --color-hover: rgb(28 27 25 / 0.04);
 
   --font-reading: "KFGQPC Naskh", "Geeza Pro", serif;
 
@@ -45,14 +40,12 @@
   --weight-medium: 600;
   --weight-bold: 700;
 
-  --text-mega: min(clamp(3.25rem, 16vw, 9.5rem), 17vw, 162px);
-  --text-hero: min(clamp(2.25rem, 9vw, 4.75rem), 12vw, 81px);
-  --text-numeral: min(clamp(4rem, 22vw, 8rem), 24vw, 136px);
+  --text-mega: min(2rem, 60px);
+  --text-hero: min(1.875rem, 56px);
   --leading-mega: 1.2;
 
   --type-mega: var(--weight-bold) var(--text-mega) / var(--leading-mega) var(--font-ui);
   --type-hero: var(--weight-bold) var(--text-hero) / var(--leading-mega) var(--font-ui);
-  --type-numeral: var(--weight-bold) var(--text-numeral) / 1 var(--font-ui);
 
   --text-caption: min(0.8125rem, 22px);
   --text-small: min(0.9375rem, 26px);
@@ -101,28 +94,20 @@
   --list-indent: 1.1em;
   --bullet-indent: -0.85em;
 
-  --radius-small: 0;
-  --radius-medium: 0;
-  --radius: 0;
-  --radius-large: 0;
-  --radius-full: 0;
+  --radius-small: 8px;
+  --radius-medium: 12px;
+  --radius: 14px;
+  --radius-large: 16px;
+  --radius-full: 999px;
 
   --line-width: 1px;
   --line-medium: 2px;
   --line-heavy: 3px;
   --border-hairline: var(--line-width) solid var(--color-line);
-  --border-card: var(--line-medium) solid var(--color-card-edge);
-  --border-control: var(--line-medium) solid var(--color-edge);
-  --border-heavy: var(--line-heavy) solid var(--color-ink);
-  --border-alert: var(--line-heavy) solid var(--color-action-fill);
+  --border-card: var(--line-width) solid var(--color-line);
+  --border-control: var(--line-width) solid var(--color-edge);
+  --border-quote: var(--line-heavy) solid var(--color-line);
 
-  --stripe-hazard: repeating-linear-gradient(
-    -45deg,
-    var(--color-ink) 0 10px,
-    var(--color-page) 10px 20px
-  );
-  --texture-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --size-stripe: 14px;
   --focus-width: 3px;
   --focus-offset: 2px;
   --focus-room: calc(var(--focus-width) + var(--focus-offset));
@@ -130,15 +115,15 @@
   --target: 44px;
   --size-row: 52px;
   --size-large-control: 56px;
-  --size-stop: clamp(32px, 2rem, 48px);
-  --size-stop-compact: clamp(28px, 1.7rem, 40px);
+  --size-stop: clamp(28px, 1.75rem, 44px);
+  --size-stop-compact: clamp(24px, 1.5rem, 36px);
   --size-chip: clamp(24px, 1.5rem, 40px);
   --size-ring: min(1.75rem, 40px);
   --size-chevron: min(1.25rem, 28px);
-  --size-meter: 6px;
+  --size-meter: 4px;
   --size-path-line: 2px;
   --size-bullet: 6px;
-  --size-strip: 12px;
+  --size-strip: 3px;
   --size-strip-bar: 3px;
   --size-empty-dash: var(--space-3);
   --empty-dash-gap: 0.75em;
@@ -194,9 +179,12 @@ html {
   :root {
     --color-page: #ffffff;
     --color-surface: #ffffff;
-    --color-ink-soft: #2e2d2a;
-    --color-action: #9e0c0c;
-    --color-action-fill: #9e0c0c;
+    --color-line: #bdb8ae;
+    --color-ink-soft: #45433e;
+    --color-action: #145440;
+    --color-action-fill: #145440;
+    --color-done: #145440;
+    --color-done-fill: #145440;
   }
 }
 
@@ -206,18 +194,17 @@ html {
     --color-surface: #ffffff;
     --color-fill: #ffffff;
     --color-line: #999999;
-    --color-card-edge: #999999;
     --color-edge: #666666;
     --color-ink: #000000;
     --color-ink-soft: #333333;
     --color-action: #000000;
     --color-action-fill: #ffffff;
     --color-action-fill-pressed: #ffffff;
+    --color-action-tint: #ffffff;
+    --color-action-tint-pressed: #ffffff;
     --color-on-action: #000000;
-    --color-on-action-soft: #333333;
     --color-done: #000000;
     --color-done-fill: #ffffff;
-    --color-done-tint: #ffffff;
     --color-on-done: #000000;
   }
 }

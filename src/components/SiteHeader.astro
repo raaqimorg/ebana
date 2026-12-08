@@ -34,7 +34,6 @@ const isBook = Astro.url.pathname === '/';
   }
 
   .site-header-inner {
-    border-block-end: var(--border-heavy);
     display: flex;
     flex-wrap: wrap;
     gap: 0 var(--space-4);
@@ -57,10 +56,7 @@ const isBook = Astro.url.pathname === '/';
   }
 
   .index {
-    margin-inline: 0;
-    padding-inline: var(--space-3);
-    border: var(--border-card);
-    color: var(--color-ink);
+    color: var(--color-ink-soft);
   }
 
   @media (width >= 60rem) {

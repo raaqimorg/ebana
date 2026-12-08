@@ -14,7 +14,7 @@ body {
   --width-frame: var(--width-reading);
 
   margin: 0;
-  background: var(--texture-noise) var(--color-page);
+  background: var(--color-page);
   color: var(--color-ink);
   font: var(--type-body);
   overflow-wrap: break-word;
@@ -54,6 +54,7 @@ h1 {
 :where(a, button, summary) {
   border-radius: var(--radius-small);
   -webkit-tap-highlight-color: var(--color-press);
+  touch-action: manipulation;
 }
 
 :where(button) {
@@ -101,8 +102,11 @@ em {
   inset-inline: 0;
   z-index: var(--layer-strip);
   block-size: var(--size-strip);
-  background: var(--color-slab);
   pointer-events: none;
+}
+
+.top-strip:not(.reading) {
+  display: none;
 }
 
 .top-strip.reading::after {
