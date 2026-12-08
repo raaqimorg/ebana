@@ -20,6 +20,7 @@ type Props = {
   reading?: boolean;
   frame?: 'column' | 'book' | 'sidebar' | 'lesson';
   lesson?: number | undefined;
+  noindex?: boolean;
 };
 
 const {
@@ -31,6 +32,7 @@ const {
   reading = false,
   frame = 'column',
   lesson,
+  noindex = false,
 } = Astro.props;
 const fullTitle = title === undefined ? `${SITE.name}: ${SITE.tagline}` : `${title} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -44,6 +46,7 @@ const imageUrl = new URL(image, Astro.site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <Font cssVariable="--font-ui" preload={[{ weight: 700 }]} />
