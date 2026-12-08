@@ -95,4 +95,4 @@ Use the Markdown the reading style covers: `##` and `###` headings, paragraphs, 
 - Set a rule apart with a block quote (`>`), not by bolding a sentence, so no sentence in the body is as loud as a heading.
 - The site prints a reading time from the page's word count. Nothing in the frontmatter sets it.
 
-A table with two columns stays a grid. On a narrow screen a wider table is drawn as stacked rows: the first cell is the row's title, and every other cell carries its column's header. A worked table is drawn word by word, with each sentence as a group heading. Nothing scrolls sideways. Leave a first-column cell empty to continue the group above it.
+A table with two columns stays a grid. On a narrow screen a wider table is drawn as stacked rows: the first cell is the row's title, and every other cell carries its column's header, beside its value or, when large text leaves no room, above it. A worked table is drawn word by word, with each sentence as a group heading. Nothing scrolls sideways. Leave a first-column cell empty to continue the group above it.

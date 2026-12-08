@@ -276,6 +276,14 @@
   }
 }
 
+@container table (width < 14rem) {
+  .table-frame.stack tbody tr,
+  .table-frame.stack tbody :is(th, td),
+  .table-frame.stack td[data-label]::before {
+    display: block;
+  }
+}
+
 @container table (width < 17rem) {
   .table-frame.grid :is(table, tbody, tbody th, td) {
     display: block;
