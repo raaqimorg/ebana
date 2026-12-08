@@ -7,6 +7,7 @@ import LessonMap from '../components/LessonMap.astro';
 import LessonPath from '../components/LessonPath.astro';
 import Book from '../layouts/Book.astro';
 import { loadBook, type Book as BookData } from '../lib/book';
+import { cardFile, pageCard } from '../lib/card';
 import { excerpt, questionTotal } from '../lib/markdown';
 import { allNodes, countLeaves, leaves, neighbours, trail, type OutlineNode } from '../lib/outline';
 import { SITE, lessonCount, lessonPosition, minuteCount } from '../lib/site';
@@ -45,6 +46,7 @@ const partLessons = leaves(node.children);
 const sections = headings.filter((heading) => heading.depth === 2);
 const questions = questionTotal(body);
 const note = book.notes.get(node.id);
+const image = cardFile(pageCard(book.outline, node));
 ---
 
 <Book
@@ -53,8 +55,9 @@ const note = book.notes.get(node.id);
   title={node.title}
   description={description}
   type={isPage ? 'article' : 'website'}
+  image={image}
   structuredData={[
-    ...(isPage ? [articleData(node.title, node.href, description)] : []),
+    ...(isPage ? [articleData(node.title, node.href, description, image)] : []),
     breadcrumbData(crumbs),
   ]}
   reading={isPage}

@@ -37,7 +37,9 @@ content/
 
 The number before each name sets the order, and the rest becomes the link: `2-al-kalam/2-al-jumlah-al-ismiyyah/` is `/al-kalam/al-jumlah-al-ismiyyah/`. The build refuses a folder with no title, two entries with one number, or a name it cannot turn into a link. [`docs/content.md`](docs/content.md) is the full standard.
 
-Astro builds the site to static HTML and CSS, with six small scripts on top: every page works with scripts off. It has no server.
+Astro builds the site to static HTML and CSS, with six small scripts on top: every page works with scripts off. It has no server: Cloudflare Pages serves the build.
+
+Every page has its own share card, the picture a chat app or a social site shows with a link: the page's title and its place in the book. `bun run opengraph` draws the cards into `public/opengraph/` with a local Chrome, and each file's name carries a fingerprint of what it shows. A page whose card is missing fails `bun run ci`, so a renamed lesson never shares an old title.
 
 | Path                                             | What it holds                                                                           |
 | ------------------------------------------------ | --------------------------------------------------------------------------------------- |
@@ -51,10 +53,13 @@ Astro builds the site to static HTML and CSS, with six small scripts on top: eve
 | [`src/lib/reading.ts`](src/lib/reading.ts)       | Remembers the last lesson, the finished ones, the practice marks, and the theme         |
 | [`src/lib/blocks.ts`](src/lib/blocks.ts)         | Marks the recap, practice, sources, and example blocks at build time                    |
 | [`src/lib/icons.ts`](src/lib/icons.ts)           | The site's icons, from Lucide, as build-time data                                       |
+| [`src/lib/card.ts`](src/lib/card.ts)             | Each page's share card: what it shows, and its fingerprinted file                       |
 | [`src/fonts/`](src/fonts)                        | KFGQPC Naskh, unchanged, under its own license ([`NOTICE`](NOTICE))                     |
 | [`src/components/`](src/components)              | The lesson path, the hero card, the lesson's sections, the lesson's end, and so on      |
 | [`src/pages/`](src/pages)                        | The book's page, a page per part, chapter, and lesson, `404`, robots, sitemap           |
 | [`scripts/check/`](scripts/check)                | The git guards for the commit email and forbidden terms                                 |
+| [`scripts/opengraph/`](scripts/opengraph)        | Draws the share cards                                                                   |
+| [`scripts/urls/`](scripts/urls)                  | Checks, after a deploy, that every page and card answers                                |
 
 ## Develop
 
@@ -66,6 +71,10 @@ cd ebana
 bun install      # also turns on the git hooks
 bun run dev      # http://localhost:4321
 ```
+
+After you add, rename, move, or reorder a page, run `bun run opengraph` and commit the cards it draws. It needs Chrome, Brave, or Chromium, or `CHROME` set to one.
+
+`bun run deploy` runs CI, publishes `dist` to Cloudflare Pages with Wrangler, and checks that every URL answers.
 
 ## Contributing
 
@@ -82,7 +91,7 @@ Report a mistake on a page (a wrong rule, a missing case, a typo) with the [Cont
 <summary><b>What <code>bun run ci</code> checks</b></summary>
 <br>
 
-It runs the format check (oxfmt, and Prettier for `.astro`), the lint (oxlint with type information), the CSS lint (Stylelint, which refuses a raw value outside the tokens), the type check (`astro check`), the unit tests (Vitest), the script tests (Bun), and the build.
+It runs the format check (oxfmt, and Prettier for `.astro`), the lint (oxlint with type information), the CSS lint (Stylelint, which refuses a raw value outside the tokens), the type check (`astro check`), the unit tests (Vitest), the script tests (Bun), the build, and the build test (every page points at a share card the build ships, and no card is left unused).
 
 The pre-commit hook checks the commit identity, the forbidden terms, and the format. The pre-push hook runs the lint and the tests. GitHub Actions runs `bun run ci` and gitleaks on every push and pull request.
 

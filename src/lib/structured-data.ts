@@ -13,13 +13,19 @@ export const siteData = (description: string): object => ({
   inLanguage: 'ar',
 });
 
-export const articleData = (title: string, href: string, description: string): object => ({
+export const articleData = (
+  title: string,
+  href: string,
+  description: string,
+  image: string
+): object => ({
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: title,
   description,
   inLanguage: 'ar',
   url: absolute(href),
+  image: absolute(image),
   isPartOf: website,
 });
 

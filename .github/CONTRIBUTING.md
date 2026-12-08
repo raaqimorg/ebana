@@ -22,8 +22,9 @@ Keep each pull request small, with one concern.
 2. Run `bun install`. It also turns on the git hooks in `.githooks/`.
 3. Run `bun run dev`, and open `http://localhost:4321`.
 4. Add a test for every behavior change in `src/lib/`.
-5. Run `bun run ci` before you open a pull request: format, lint, the CSS lint, types, tests, the script tests, and the build. GitHub Actions runs the same.
-6. Open the pull request into `main`, with `Closes #<issue>` in its description, and fill in the template.
+5. If you added, renamed, moved, or reordered a page, run `bun run opengraph` to draw its share card, and commit the card.
+6. Run `bun run ci` before you open a pull request: format, lint, the CSS lint, types, tests, the script tests, the build, and the build test. GitHub Actions runs the same.
+7. Open the pull request into `main`, with `Closes #<issue>` in its description, and fill in the template.
 
 ## Working with an AI agent
 

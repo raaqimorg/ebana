@@ -23,6 +23,7 @@ A folder in `content/` is a part (or a chapter, or a section: any level that hol
 - Siblings never share a number or a link **(build)**.
 - Every folder has an `index.md` with its `title` **(build)**, and holds at least one page **(build)**.
 - A folder's `index.md` may have a body. Its page shows the body above the outline of what it holds.
+- Every folder and page has a share card in `public/opengraph/`, named by a fingerprint of its title and its place in the book. After you add, rename, move, or reorder one, run `bun run opengraph` and commit the cards it writes **(build)**. It needs Chrome, Brave, or Chromium, or `CHROME` set to one.
 
 A page's frontmatter has a `title` and an optional `description` for search engines, and nothing else **(build)**. Without a `description`, the page's opening paragraph is its description:
 
