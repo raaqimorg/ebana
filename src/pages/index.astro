@@ -17,11 +17,11 @@ const span =
     : `في ${lessonCount(lessons.length)}.`;
 const description = `${SITE.tagline} ${span}`;
 const minutes = lessons.reduce((sum, lesson) => sum + (book.notes.get(lesson.id)?.minutes ?? 0), 0);
-const facts = [
-  lessonCount(lessons.length),
-  partCount(book.outline.length),
-  minuteCount(minutes),
-].join(' · ');
+const figures = [
+  { name: 'الدروس', value: lessonCount(lessons.length) },
+  { name: 'الأجزاء', value: partCount(book.outline.length) },
+  { name: 'وقت القراءة', value: minuteCount(minutes) },
+];
 ---
 
 <Book
@@ -33,18 +33,25 @@ const facts = [
   <header class="page-head">
     <p class="source">على ترتيب «{book.entry.data.title}»</p>
     <h1>{SITE.tagline}</h1>
-    <p class="facts">{facts}</p>
   </header>
-  <HeroCard
-    lessons={lessons}
-    all={lessons}
-    notes={book.notes}
-    doneLabel="أتممت الدروس كلها"
-    progress
-  />
+  <div class="overview stagger">
+    <HeroCard
+      lessons={lessons}
+      all={lessons}
+      notes={book.notes}
+      doneLabel="أتممت الدروس كلها"
+      progress
+    />
+    {figures.map((figure, index) => (
+      <p class="figure" style={`--index: ${String(index + 1)}`}>
+        <span class="name">{figure.name}</span>
+        <span class="value">{figure.value}</span>
+      </p>
+    ))}
+  </div>
   {book.outline.map((part, index) => (
     <section
-      class="part"
+      class="part rise"
       data-part
       aria-labelledby={part.children.length > 0 ? `part-${part.id}` : undefined}
       aria-label={part.children.length > 0 ? undefined : part.title}
@@ -67,7 +74,7 @@ const facts = [
 
 <style>
   .page-head {
-    margin-block: var(--space-6);
+    margin-block: var(--space-12) var(--space-8);
   }
 
   .source {
@@ -80,14 +87,59 @@ const facts = [
     font: var(--type-mega);
   }
 
-  .facts {
-    margin: var(--space-2) 0 0;
+  .overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .overview > :global(.hero-card) {
+    grid-column: 1 / -1;
+  }
+
+  .figure {
+    display: grid;
+    align-content: space-between;
+    gap: var(--space-2);
+    margin: 0;
+    padding: var(--space-4);
+    border: var(--border-card);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+
+  .figure .name {
     color: var(--color-ink-soft);
-    font: var(--type-small);
+    font: var(--type-label);
+  }
+
+  .figure .value {
+    color: var(--color-ink-strong);
+    font: var(--type-title);
   }
 
   .part {
-    margin-block-start: var(--space-10);
+    margin-block-start: var(--space-16);
+  }
+
+  @media (width >= 36rem) {
+    .overview {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+
+    .overview > :global(.hero-card) {
+      grid-row: 1 / span 3;
+      grid-column: 1;
+    }
+
+    .figure {
+      padding: var(--space-5) var(--space-6);
+    }
+
+    .part {
+      margin-block-start: var(--space-24);
+    }
   }
 
   .part-head {

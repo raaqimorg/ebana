@@ -33,7 +33,7 @@ const total = lessonCount(lessons.length);
       data-done-label={doneLabel}
       data-done-meta={`${arabicNumber(lessons.length)} من ${total}`}
     >
-      <span class="soft label">ابدأ من هنا</span>
+      <span class="badge blue label">ابدأ من هنا</span>
       <strong class="heading">{first.title}</strong>
       <span class="soft meta">{meta}</span>
       <span class="go button filled large" aria-hidden="true">
@@ -107,10 +107,19 @@ const total = lessonCount(lessons.length);
 </script>
 
 <style>
+  .hero-card {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
   .hero {
+    grid-template-rows: auto auto auto minmax(0, 1fr);
     grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--space-1);
-    padding: var(--space-5);
+    row-gap: var(--space-2);
+  }
+
+  .hero .go {
+    align-self: end;
   }
 
   .hero :global(.heading) {
@@ -123,8 +132,8 @@ const total = lessonCount(lessons.length);
     grid-column: 1;
     inline-size: auto;
     block-size: auto;
-    margin-block-start: var(--space-3);
-    border-radius: var(--radius-medium);
+    margin-block-start: var(--space-4);
+    border-radius: var(--radius-control);
   }
 
   .go :global(svg.icon:last-of-type),

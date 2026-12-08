@@ -1,22 +1,11 @@
 ---
-import { ICONS, type IconName } from '../lib/icons';
+import { ICON_VIEWBOX, iconPath, type IconName } from '../lib/icons';
 
 type Props = { name: IconName; class?: string | undefined };
 
 const { name, class: extra } = Astro.props;
 ---
 
-<svg
-  class:list={['icon', extra]}
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width={name === 'check' ? 2.5 : 2}
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  aria-hidden="true"
->
-  {ICONS[name].map(([Tag, attributes]) => (
-    <Tag {...attributes} />
-  ))}
+<svg class:list={['icon', extra]} viewBox={ICON_VIEWBOX} fill="currentColor" aria-hidden="true">
+  <path d={iconPath(name)}></path>
 </svg>

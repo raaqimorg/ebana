@@ -67,9 +67,9 @@ const rows = leaves([part]).map((lesson) => {
           <span class="stop">{arabicNumber(number)}</span>
           <span class="text">
             <span class="title">{lesson.title}</span>
-            <span class="review" />
+            <span class="review badge yellow" />
           </span>
-          <span class="state" />
+          <span class="state badge blue" />
         </a>
       </li>
     </>
@@ -183,14 +183,8 @@ const rows = leaves([part]).map((lesson) => {
     display: grid;
   }
 
-  .state {
-    color: var(--color-action);
-    font: var(--type-label);
-  }
-
   .review {
-    color: var(--color-ink-soft);
-    font: var(--type-caption);
+    margin-block-start: var(--space-1);
   }
 
   .state:empty,

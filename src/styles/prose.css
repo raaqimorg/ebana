@@ -18,8 +18,13 @@
 }
 
 .prose em {
-  color: var(--color-action);
+  padding-inline: var(--mark-pad);
+  border-radius: var(--radius-mark);
+  background: var(--pastel-yellow);
+  color: var(--color-ink-strong);
   font-weight: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .prose :is(h2, h3) {
@@ -92,9 +97,10 @@
 }
 
 .prose p.example {
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border: var(--border-card);
   border-radius: var(--radius-medium);
-  background: var(--color-fill);
+  background: var(--color-surface);
 }
 
 .prose strong.lead {
@@ -326,10 +332,8 @@
 }
 
 .prose .block.recap {
-  margin-block: var(--space-8) 0;
-  padding: var(--space-4) var(--space-5);
-  border-color: transparent;
-  background: var(--color-fill);
+  margin-block: var(--space-10) 0;
+  padding: var(--space-6);
 }
 
 .prose .block.recap h2 {
@@ -359,8 +363,11 @@
 
 .prose .question {
   counter-increment: question;
-  margin-block-end: var(--space-2);
-  overflow: hidden;
+  border-block-end: var(--border-hairline);
+}
+
+.prose .question:first-of-type {
+  border-block-start: var(--border-hairline);
 }
 
 .prose .question > summary {
@@ -368,7 +375,7 @@
   display: block;
   padding: var(--space-3) var(--space-4);
   padding-inline-start: calc(var(--space-4) + var(--size-ring) + var(--space-3));
-  border-radius: calc(var(--radius) - var(--line-width));
+  border-radius: var(--radius-medium);
   list-style: none;
 }
 
@@ -442,8 +449,8 @@
 }
 
 .prose .question .answer {
-  padding: var(--space-3) var(--space-4) var(--space-4);
-  border-block-start: var(--border-hairline);
+  padding: 0 var(--space-4) var(--space-5);
+  padding-inline-start: calc(var(--space-4) + var(--size-ring) + var(--space-3));
 }
 
 .prose .question .answer > :first-child {

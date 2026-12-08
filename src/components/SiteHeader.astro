@@ -1,7 +1,5 @@
 ---
 import { SITE } from '../lib/site';
-import Emblem from './Emblem.astro';
-import Icon from './Icon.astro';
 
 type Props = { lesson?: number | undefined };
 
@@ -12,13 +10,11 @@ const isBook = Astro.url.pathname === '/';
 <header class="site-header">
   <div class="site-header-inner">
     <a class="brand link plain" href="/" aria-current={isBook ? 'page' : undefined}>
-      <Emblem size={28} />
       {SITE.name}
     </a>
     <div class="tools">
       {!isBook && (
         <a class="index link" href={lesson === undefined ? '/' : `/#lesson-${String(lesson)}`}>
-          <Icon name="index" />
           الفهرس
         </a>
       )}
@@ -45,7 +41,7 @@ const isBook = Astro.url.pathname === '/';
 
   .brand {
     margin-inline-end: 0;
-    font: var(--type-title);
+    font: var(--type-heading);
   }
 
   .tools {

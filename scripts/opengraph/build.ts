@@ -12,7 +12,6 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { allCards, CARD_COLORS, CARD_SIZE, cardFile, type Card } from '../../src/lib/card.ts';
-import { EMBLEM } from '../../src/lib/emblem.ts';
 import { buildOutline, type Page } from '../../src/lib/outline.ts';
 import { SITE } from '../../src/lib/site.ts';
 
@@ -59,23 +58,24 @@ const font = (subset: string, weight: number, range = '') => {
   return `@font-face{font-family:"Plex";font-weight:${String(weight)};${range}src:url("${pathToFileURL(file).href}") format("woff2")}`;
 };
 
+const naskh = pathToFileURL(join(ROOT, 'src/fonts/kfgqpc-naskh-bold.ttf')).href;
+
 const html = ({ eyebrow, title }: Card) => `<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>
 ${font('arabic', 600)}
-${font('arabic', 700)}
 ${font('latin', 600, 'unicode-range:U+0000-00FF;')}
+@font-face{font-family:"Naskh";font-weight:700;src:url("${naskh}") format("truetype")}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:${String(WIDTH)}px;height:${String(HEIGHT)}px;overflow:hidden}
-body{display:flex;flex-direction:column;padding:72px 80px 64px;background:${CARD_COLORS.page};color:${CARD_COLORS.ink};font-family:"Plex",sans-serif;border-top:12px solid ${CARD_COLORS.actionFill}}
-header{display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:20px;font-size:44px;font-weight:700;line-height:1}
-.brand svg{width:72px;height:72px}
-.domain{direction:ltr;font-size:26px;font-weight:600;color:${CARD_COLORS.inkSoft}}
+body{display:flex;flex-direction:column;padding:80px 96px 88px;background:${CARD_COLORS.page};color:${CARD_COLORS.ink};font-family:"Plex",sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding-bottom:40px;border-bottom:2px solid ${CARD_COLORS.line}}
+.brand{font-family:"Naskh",serif;font-size:64px;font-weight:700;line-height:1.2}
+.domain{direction:ltr;font-size:28px;font-weight:600;color:${CARD_COLORS.inkSoft}}
 main{margin-top:auto}
-.eyebrow{font-size:30px;font-weight:600;line-height:1.4;color:${CARD_COLORS.inkSoft};margin-bottom:16px}
-h1{font-size:${title.length > 24 ? '76' : '92'}px;font-weight:700;line-height:1.25;text-wrap:balance}
+.eyebrow{font-size:32px;font-weight:600;line-height:1.4;color:${CARD_COLORS.inkSoft};margin-bottom:24px}
+h1{font-family:"Naskh",serif;font-size:${title.length > 24 ? '96' : '120'}px;font-weight:700;line-height:1.3;text-wrap:balance}
 </style></head><body>
-<header><span class="brand"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="${CARD_COLORS.actionFill}"/><path fill="${CARD_COLORS.onAction}" transform="${EMBLEM.transform}" d="${EMBLEM.path}"/></svg>${SITE.name}</span><span class="domain">${new URL(SITE.url).host}</span></header>
+<header><span class="brand">${SITE.name}</span><span class="domain">${new URL(SITE.url).host}</span></header>
 <main>${eyebrow === '' ? '' : `<p class="eyebrow">${eyebrow}</p>`}<h1>${title}</h1></main>
 </body></html>`;
 
