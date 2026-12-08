@@ -88,16 +88,17 @@ const figures = [
   }
 
   .overview {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: var(--space-3);
   }
 
   .overview > :global(.hero-card) {
-    grid-column: 1 / -1;
+    flex: 1 1 100%;
   }
 
   .figure {
+    flex: 1 1 0;
     display: grid;
     align-content: space-between;
     gap: var(--space-2);
@@ -124,6 +125,7 @@ const figures = [
 
   @media (width >= 36rem) {
     .overview {
+      display: grid;
       grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
       gap: var(--space-4);
     }
