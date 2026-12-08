@@ -11,7 +11,7 @@ export const CARD_COLORS = {
   page: '#fbf7ef',
   ink: '#1c1a17',
   inkSoft: '#676053',
-  actionFill: '#3447c9',
+  actionFill: '#6b2d8f',
   onAction: '#ffffff',
 } as const;
 
