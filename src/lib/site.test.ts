@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { THEME, arabicNumber, lessonCount, lessonPosition, minuteCount } from './site';
+import { THEME_COLOR, arabicNumber, lessonCount, lessonPosition, minuteCount } from './site';
 
 describe('arabicNumber', () => {
   it('writes a number in Arabic-Indic digits', () => {
@@ -40,9 +40,9 @@ describe('minuteCount', () => {
   });
 });
 
-describe('THEME', () => {
+describe('THEME_COLOR', () => {
   it('matches the page color in the stylesheet', () => {
     const css = readFileSync(new URL('../styles/tokens.css', import.meta.url), 'utf8');
-    expect(css).toContain(`--color-page: light-dark(${THEME.light}, ${THEME.dark});`);
+    expect(css).toContain(`--color-page: ${THEME_COLOR};`);
   });
 });

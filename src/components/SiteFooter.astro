@@ -19,9 +19,15 @@ const { title, author } = book.entry.data;
 
 <style>
   .site-footer {
-    border-block-start: var(--border-hairline);
     color: var(--color-ink-soft);
     font: var(--type-small);
+  }
+
+  .site-footer::before {
+    content: '';
+    display: block;
+    block-size: var(--size-stripe);
+    background: var(--stripe-hazard);
   }
 
   .site-footer-inner {

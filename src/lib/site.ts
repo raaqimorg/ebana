@@ -6,7 +6,7 @@ export const SITE = {
   locale: 'ar_SA',
 } as const;
 
-export const THEME = { light: '#fbf7ef', dark: '#131210' } as const;
+export const THEME_COLOR = '#f4f4f0';
 
 const ARABIC_DIGITS = new Intl.NumberFormat('ar-u-nu-arab');
 

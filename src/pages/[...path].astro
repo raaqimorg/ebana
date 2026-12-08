@@ -191,7 +191,13 @@ const image = cardFile(pageCard(book.outline, node));
 
 <style>
   .page-head {
-    margin-block: 0 var(--space-4);
+    margin-block: 0 var(--space-6);
+    padding-block-end: var(--space-4);
+    border-block-end: var(--border-heavy);
+  }
+
+  .page-head h1 {
+    font: var(--type-hero);
   }
 
   .contents {

@@ -30,8 +30,13 @@
   display: flex;
   gap: var(--space-2);
   align-items: baseline;
-  margin-block: var(--space-10) var(--space-2);
+  margin-block: var(--space-12) var(--space-3);
   font: var(--type-heading);
+}
+
+.prose h2:not([data-block]) {
+  padding-block-start: var(--space-3);
+  border-block-start: var(--border-heavy);
 }
 
 .prose h3 {
@@ -45,9 +50,9 @@
 
 .prose h2:not([data-block])::before {
   counter-increment: step;
-  content: counter(step, arabic-indic);
+  content: counter(step, arabic-indic) " /";
   flex: none;
-  color: var(--color-ink-soft);
+  color: var(--color-action);
 }
 
 .prose :is(ul, ol) {
@@ -73,8 +78,8 @@
   inset-inline-start: var(--bullet-indent);
   inline-size: var(--size-bullet);
   block-size: var(--size-bullet);
-  border-radius: 50%;
-  background: var(--color-edge);
+  border-radius: 0;
+  background: var(--color-action-fill);
 }
 
 .prose ol {
@@ -82,18 +87,19 @@
 }
 
 .prose ol > li::marker {
-  color: var(--color-ink-soft);
+  color: var(--color-action);
 }
 
 .prose blockquote {
   margin-inline: 0;
   padding-inline-start: var(--space-4);
-  border-inline-start: var(--border-hairline);
+  border-inline-start: var(--border-alert);
 }
 
 .prose p.example {
   padding: var(--space-2) var(--space-3);
   border: var(--border-hairline);
+  border-inline-start: var(--border-alert);
   border-radius: var(--radius-medium);
 }
 
@@ -135,7 +141,8 @@
 
 .prose thead th {
   border-block-end: var(--border-hairline);
-  color: var(--color-ink-soft);
+  background: var(--color-slab);
+  color: var(--color-on-slab);
   vertical-align: bottom;
 }
 
@@ -368,13 +375,13 @@
   place-items: center;
   inline-size: var(--size-ring);
   block-size: var(--size-ring);
-  border-radius: 50%;
+  border-radius: 0;
 }
 
 .prose .question > summary::before {
   content: counter(question, arabic-indic);
-  background: var(--color-fill);
-  color: var(--color-ink-soft);
+  background: var(--color-slab);
+  color: var(--color-on-slab);
   font: var(--type-label);
 }
 

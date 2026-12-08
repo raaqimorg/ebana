@@ -9,13 +9,13 @@
 
 [ebana.raaqim.org](https://ebana.raaqim.org) is a study site for Arabic grammar. It takes its outline from النحو الصغير by سليمان العيوني, a short book of Arabic grammar, and lays it out as one numbered path of 16 lessons in two parts, الكلمة and الكلام. A label on the path names the chapter where it changes, so a student always sees where a lesson sits in the book.
 
-The book is the map, not the subject. Each page explains its topic beyond the book, with examples and a worked إعراب, and every fact on it is confirmed by two independent sources, which the page lists. It has no accounts and no tracking, and it makes no third-party request. It keeps four values in your browser's local storage: the last lesson you opened, so the book's page can offer to continue, the lessons you marked as finished, so the outline can show your progress, how you marked each practice question, so a lesson can show what you wanted to review, and the theme you picked, if you picked one. None of them leaves your device.
+The book is the map, not the subject. Each page explains its topic beyond the book, with examples and a worked إعراب, and every fact on it is confirmed by two independent sources, which the page lists. It has no accounts and no tracking, and it makes no third-party request. It keeps three values in your browser's local storage: the last lesson you opened, so the book's page can offer to continue, the lessons you marked as finished, so the outline can show your progress, and how you marked each practice question, so a lesson can show what you wanted to review. None of them leaves your device.
 
 ## What it does
 
 - **Gets out of the way.** No landing page: the site opens on the book's page, a headline, one card that offers the lesson to read now (the first one, the one you stopped at, or the next one) with its reading time, and the book's contents as one numbered path. A part's page opens the same way for its own lessons. Nothing is fixed to the edges of the screen: a lesson links back to its row in the contents from its header, and its sections fold open under its title (on a wide screen they sit beside it).
-- **Teaches in order.** Each lesson says where it sits in the book ("الدرس ٦ من ١٦"), lists its sections, explains its topic with examples and a worked إعراب, marks in plum what to take away (a defined term, a ruling, the word an example is about, an answer), and ends with a recap, practice questions whose answers open on a tap, and its sources. Under an open answer you can mark the question as answered or as one to review, and the path tags a lesson that holds a question to review. At a lesson's end one button marks it finished: a stamp confirms it, and names the part or the book when that lesson completes one, the next lesson's card takes the lead, and you can undo it. The path shows what you finished and where you are. Under the card, links lead to the lesson before and to the lesson's row in the book's contents. It works with scripts off.
-- **Reads in Arabic.** Every page is right to left, with Arabic-Indic digits. The interface is set in IBM Plex Sans Arabic and follows your device's text size, and the text you read is set in KFGQPC Uthman Taha Naskh. The site serves both fonts itself. It follows your device's light or dark setting, and a button in the header switches between automatic, light, and dark.
+- **Teaches in order.** Each lesson says where it sits in the book ("الدرس ٦ من ١٦"), lists its sections, explains its topic with examples and a worked إعراب, marks in red what to take away (a defined term, a ruling, the word an example is about, an answer), and ends with a recap, practice questions whose answers open on a tap, and its sources. Under an open answer you can mark the question as answered or as one to review, and the path tags a lesson that holds a question to review. At a lesson's end one button marks it finished: a stamp confirms it, and names the part or the book when that lesson completes one, the next lesson's card takes the lead, and you can undo it. The path shows what you finished and where you are. Under the card, links lead to the lesson before and to the lesson's row in the book's contents. It works with scripts off.
+- **Reads in Arabic.** Every page is right to left, with Arabic-Indic digits. The interface is set in IBM Plex Sans Arabic and follows your device's text size, and the text you read is set in KFGQPC Uthman Taha Naskh. The site serves both fonts itself. It is set like an industrial print: black ink on matte paper, one red, square corners, and ruled zones.
 
 ## How it works
 
@@ -37,7 +37,7 @@ content/
 
 The number before each name sets the order, and the rest becomes the link: `2-al-kalam/2-al-jumlah-al-ismiyyah/` is `/al-kalam/al-jumlah-al-ismiyyah/`. The build refuses a folder with no title, two entries with one number, or a name it cannot turn into a link. [`docs/content.md`](docs/content.md) is the full standard.
 
-Astro builds the site to static HTML and CSS, with six small scripts on top: every page works with scripts off. It has no server: Cloudflare Pages serves the build.
+Astro builds the site to static HTML and CSS, with five small scripts on top: every page works with scripts off. It has no server: Cloudflare Pages serves the build.
 
 Every page has its own share card, the picture a chat app or a social site shows with a link: the page's title and its place in the book. `bun run opengraph` draws the cards into `public/opengraph/` with a local Chrome, and each file's name carries a fingerprint of what it shows. A page whose card is missing fails `bun run ci`, so a renamed lesson never shares an old title.
 
@@ -50,7 +50,7 @@ Every page has its own share card, the picture a chat app or a social site shows
 | [`src/lib/site.ts`](src/lib/site.ts)             | The site's name, tagline, address, and repository, and the Arabic count labels          |
 | [`src/styles/`](src/styles)                      | The design system: tokens, primitives, lesson text ([`docs/design.md`](docs/design.md)) |
 | [`src/lib/tables.ts`](src/lib/tables.ts)         | Picks each table's form (grid, stacked rows, or worked إعراب) at build time             |
-| [`src/lib/reading.ts`](src/lib/reading.ts)       | Remembers the last lesson, the finished ones, the practice marks, and the theme         |
+| [`src/lib/reading.ts`](src/lib/reading.ts)       | Remembers the last lesson, the finished ones, and the practice marks                    |
 | [`src/lib/blocks.ts`](src/lib/blocks.ts)         | Marks the recap, practice, sources, and example blocks at build time                    |
 | [`src/lib/icons.ts`](src/lib/icons.ts)           | The site's icons, from Lucide, as build-time data                                       |
 | [`src/lib/card.ts`](src/lib/card.ts)             | Each page's share card: what it shows, and its fingerprinted file                       |

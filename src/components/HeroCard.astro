@@ -104,8 +104,18 @@ const total = lessonCount(lessons.length);
 </script>
 
 <style>
+  .hero {
+    row-gap: var(--space-2);
+    padding: var(--space-5);
+  }
+
   .hero > :not(.go) {
     grid-column: 1;
+  }
+
+  .hero :global(.heading) {
+    font: var(--type-hero);
+    line-height: var(--leading-tight);
   }
 
   .go :global(.icon:last-child),

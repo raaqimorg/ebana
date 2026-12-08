@@ -3,7 +3,6 @@ import {
   FINISHED_KEY,
   LESSON_KEY,
   PRACTICE_KEY,
-  THEME_KEY,
   finishedEvery,
   finishedLessons,
   lastLesson,
@@ -13,8 +12,6 @@ import {
   reviewLessons,
   setFinished,
   setPracticeMark,
-  storeTheme,
-  storedTheme,
 } from './reading';
 
 class MemoryStorage implements Storage {
@@ -299,47 +296,5 @@ describe('reviewLessons', () => {
     storage.setItem(PRACTICE_KEY, '{');
     expect(reviewLessons(() => storage)).toEqual([]);
     expect(reviewLessons(blocked)).toEqual([]);
-  });
-});
-
-describe('storedTheme', () => {
-  it('returns nothing when no theme is stored', () => {
-    const storage = new MemoryStorage();
-    expect(storedTheme(() => storage)).toBeUndefined();
-  });
-
-  it.each(['light', 'dark'] as const)('returns the stored %s theme', (theme) => {
-    const storage = new MemoryStorage();
-    storage.setItem(THEME_KEY, theme);
-    expect(storedTheme(() => storage)).toBe(theme);
-  });
-
-  it('treats an unknown value as no theme', () => {
-    const storage = new MemoryStorage();
-    storage.setItem(THEME_KEY, 'sepia');
-    expect(storedTheme(() => storage)).toBeUndefined();
-  });
-
-  it('returns nothing when storage throws', () => {
-    expect(storedTheme(blocked)).toBeUndefined();
-  });
-});
-
-describe('storeTheme', () => {
-  it.each(['light', 'dark'] as const)('stores the %s theme', (theme) => {
-    const storage = new MemoryStorage();
-    expect(storeTheme(() => storage, theme)).toBe(true);
-    expect(storage.getItem(THEME_KEY)).toBe(theme);
-  });
-
-  it('removes the value when the theme follows the system', () => {
-    const storage = new MemoryStorage();
-    storage.setItem(THEME_KEY, 'dark');
-    expect(storeTheme(() => storage)).toBe(true);
-    expect(storage.getItem(THEME_KEY)).toBeNull();
-  });
-
-  it('reports a failure when storage throws', () => {
-    expect(storeTheme(blocked, 'dark')).toBe(false);
   });
 });

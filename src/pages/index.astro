@@ -4,7 +4,7 @@ import LessonPath from '../components/LessonPath.astro';
 import Book from '../layouts/Book.astro';
 import { loadBook } from '../lib/book';
 import { countLeaves, leaves } from '../lib/outline';
-import { lessonCount, SITE } from '../lib/site';
+import { arabicNumber, lessonCount, SITE } from '../lib/site';
 import { siteData } from '../lib/structured-data';
 
 const book = await loadBook();
@@ -16,6 +16,14 @@ const span =
     ? `من ${firstPart.title} إلى ${lastPart.title}، في ${lessonCount(lessons.length)}.`
     : `في ${lessonCount(lessons.length)}.`;
 const description = `${SITE.tagline} ${span}`;
+const minutes = lessons.reduce((sum, lesson) => sum + (book.notes.get(lesson.id)?.minutes ?? 0), 0);
+const figures = [
+  { label: 'الدروس', value: lessons.length },
+  { label: 'الأجزاء', value: book.outline.length },
+  { label: 'دقائق القراءة', value: minutes },
+];
+const numeral = (value: number): string =>
+  [...String(value).padStart(2, '0')].map((digit) => arabicNumber(Number(digit))).join('');
 ---
 
 <Book
@@ -26,6 +34,14 @@ const description = `${SITE.tagline} ${span}`;
 >
   <header class="page-head">
     <h1>{SITE.tagline}</h1>
+    <dl class="figures">
+      {figures.map(({ label, value }) => (
+        <div>
+          <dt>{label}</dt>
+          <dd>{arabicNumber(value)}</dd>
+        </div>
+      ))}
+    </dl>
   </header>
   <HeroCard
     lessons={lessons}
@@ -34,7 +50,7 @@ const description = `${SITE.tagline} ${span}`;
     doneLabel="أتممت الدروس كلها"
     progress
   />
-  {book.outline.map((part) => (
+  {book.outline.map((part, index) => (
     <section
       class="part"
       data-part
@@ -43,6 +59,9 @@ const description = `${SITE.tagline} ${span}`;
     >
       {part.children.length > 0 && (
         <div class="part-head">
+          <span class="numeral" aria-hidden="true">
+            {numeral(index + 1)}
+          </span>
           <h2 id={`part-${part.id}`}>
             <a class="link plain" href={part.href}>
               {part.title}
@@ -58,31 +77,79 @@ const description = `${SITE.tagline} ${span}`;
 
 <style>
   .page-head {
-    margin-block: var(--space-2) var(--space-5);
+    margin-block: var(--space-8) var(--space-8);
+  }
+
+  h1 {
+    font: var(--type-mega);
+  }
+
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--line-medium);
+    margin: var(--space-12) 0 0;
+    border: var(--border-card);
+    background: var(--color-ink);
+  }
+
+  .figures div {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    background: var(--color-page);
+  }
+
+  .figures dt {
+    color: var(--color-ink-soft);
+    font: var(--type-label);
+  }
+
+  .figures dd {
+    margin: 0;
+    font: var(--type-hero);
+    font-variant-numeric: tabular-nums;
   }
 
   .part {
-    margin-block-start: var(--space-6);
+    margin-block-start: var(--space-12);
   }
 
   .part-head {
     display: flex;
     flex-wrap: wrap;
     gap: 0 var(--space-4);
-    align-items: baseline;
-    justify-content: space-between;
+    align-items: last baseline;
+    padding-block-end: var(--space-3);
+    border-block-end: var(--border-heavy);
+  }
+
+  .numeral {
+    flex: none;
+    color: var(--color-action);
+    font: var(--type-numeral);
   }
 
   .part-head h2 {
-    font: var(--type-subheading);
+    flex: 1 1 auto;
+    font: var(--type-hero);
   }
 
   .part-head .link {
     font: inherit;
   }
 
-  .part-head span {
+  .part-head [data-count] {
+    margin-inline-start: auto;
     color: var(--color-ink-soft);
-    font: var(--type-caption);
+    font: var(--type-label);
+  }
+
+  .part-head [data-count]::before {
+    content: '[ ';
+  }
+
+  .part-head [data-count]::after {
+    content: ' ]';
   }
 </style>

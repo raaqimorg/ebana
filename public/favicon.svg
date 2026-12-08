@@ -1,8 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <style>
-    rect { fill: #6b2d8f; }
-    @media (prefers-color-scheme: dark) { rect { fill: #7a3aa2; } }
-  </style>
-  <rect width="64" height="64" rx="16" />
+  <rect width="64" height="64" fill="#d41414" />
   <path fill="#fff" transform="translate(27.29 40.48) scale(0.0358)" d="M60 0L60-740L180-740L180 0L60 0M13 266L13 185L55 185L56 180Q36 158 36 127Q36 85 66.5 57.5Q97 30 145 30Q174 30 201 42Q228 54 248 75L200 142Q176 118 145 118Q128 118 117.5 126Q107 134 107 145Q107 178 176 178L250 178L250 266Z" />
 </svg>

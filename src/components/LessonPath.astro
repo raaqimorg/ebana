@@ -130,6 +130,7 @@ const rows = leaves([part]).map((lesson) => {
   }
 
   .lesson-path::before {
+    display: none;
     content: '';
     position: absolute;
     inset-block: var(--space-5);
@@ -155,9 +156,21 @@ const rows = leaves([part]).map((lesson) => {
     flex-wrap: wrap;
     align-items: baseline;
     min-block-size: var(--target);
-    padding-inline-start: calc(var(--stop-size) + var(--space-3));
+    padding-block-start: var(--space-4);
+    border-block-end: var(--border-hairline);
     color: var(--color-ink-soft);
     font: var(--type-label);
+  }
+
+  .group::before {
+    content: '///';
+    padding-inline-end: var(--space-2);
+    color: var(--color-action);
+  }
+
+  .compact .group {
+    padding-block-start: var(--space-2);
+    border-block-end: 0;
   }
 
   .separator {
@@ -177,6 +190,14 @@ const rows = leaves([part]).map((lesson) => {
   .state {
     color: var(--color-action);
     font: var(--type-label);
+  }
+
+  .state::before {
+    content: '[ ';
+  }
+
+  .state::after {
+    content: ' ]';
   }
 
   .review {

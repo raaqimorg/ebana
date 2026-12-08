@@ -10,7 +10,7 @@ describe('ICONS', () => {
     expect(icon.length).toBeGreaterThan(0);
   });
 
-  it('holds the twelve icons the site uses', () => {
+  it('holds the nine icons the site uses', () => {
     expect(Object.keys(ICONS)).toEqual([
       'forward',
       'back',
@@ -21,9 +21,6 @@ describe('ICONS', () => {
       'recap',
       'practice',
       'sources',
-      'themeAuto',
-      'themeLight',
-      'themeDark',
     ]);
   });
 });

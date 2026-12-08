@@ -6,11 +6,8 @@ import {
   ChevronRight,
   Library,
   List,
-  Moon,
   PencilLine,
   RotateCcw,
-  Sun,
-  SunMoon,
 } from 'lucide';
 import type { HastContent } from 'satteri';
 
@@ -24,9 +21,6 @@ export const ICONS = {
   recap: Bookmark,
   practice: PencilLine,
   sources: Library,
-  themeAuto: SunMoon,
-  themeLight: Sun,
-  themeDark: Moon,
 } as const;
 
 export type IconName = keyof typeof ICONS;

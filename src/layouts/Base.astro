@@ -9,8 +9,7 @@ import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SkipLink from '../components/SkipLink.astro';
 import { CARD_SIZE, cardFile, homeCard } from '../lib/card';
-import { THEME_KEY } from '../lib/reading';
-import { SITE, THEME } from '../lib/site';
+import { SITE, THEME_COLOR } from '../lib/site';
 
 type Props = {
   title?: string;
@@ -48,19 +47,7 @@ const imageUrl = new URL(image, Astro.site).href;
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <Font cssVariable="--font-ui" preload={[{ weight: 700 }]} />
-    <meta name="theme-color" content={THEME.light} media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content={THEME.dark} media="(prefers-color-scheme: dark)" />
-    <script is:inline define:vars={{ key: THEME_KEY, colors: THEME }}>
-      try {
-        const theme = localStorage.getItem(key);
-        if (theme === 'light' || theme === 'dark') {
-          document.documentElement.dataset.theme = theme;
-          for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
-            meta.content = colors[theme];
-          }
-        }
-      } catch {}
-    </script>
+    <meta name="theme-color" content={THEME_COLOR} />
     <meta name="google" content="notranslate" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

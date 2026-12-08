@@ -14,7 +14,7 @@ body {
   --width-frame: var(--width-reading);
 
   margin: 0;
-  background: var(--color-page);
+  background: var(--texture-noise) var(--color-page);
   color: var(--color-ink);
   font: var(--type-body);
   overflow-wrap: break-word;
@@ -101,7 +101,7 @@ em {
   inset-inline: 0;
   z-index: var(--layer-strip);
   block-size: var(--size-strip);
-  background: var(--color-page);
+  background: var(--color-slab);
   pointer-events: none;
 }
 
@@ -110,8 +110,8 @@ em {
   position: absolute;
   inset-block-start: 0;
   inset-inline: 0 100%;
-  block-size: var(--size-strip-bar);
-  background: var(--color-edge);
+  block-size: 100%;
+  background: var(--color-action-fill);
 }
 
 @supports (animation-timeline: scroll()) {

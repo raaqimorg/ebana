@@ -140,27 +140,3 @@ export const reviewLessons = (open: () => Storage): readonly string[] => {
     return [];
   }
 };
-
-export const THEME_KEY = 'ebana:theme';
-
-export type Theme = 'light' | 'dark';
-
-export const storedTheme = (open: () => Storage): Theme | undefined => {
-  try {
-    const value = open().getItem(THEME_KEY);
-    return value === 'light' || value === 'dark' ? value : undefined;
-  } catch {
-    return undefined;
-  }
-};
-
-export const storeTheme = (open: () => Storage, theme?: Theme): boolean => {
-  try {
-    const storage = open();
-    if (theme === undefined) storage.removeItem(THEME_KEY);
-    else storage.setItem(THEME_KEY, theme);
-    return true;
-  } catch {
-    return false;
-  }
-};

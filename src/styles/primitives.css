@@ -1,7 +1,6 @@
 :is(
   .row,
   .link,
-  .icon-button,
   .button,
   .card-link,
   .disclosure,
@@ -15,7 +14,6 @@
   :is(
     .row,
     .link,
-    .icon-button,
     .button,
     .card-link,
     .disclosure,
@@ -30,25 +28,32 @@
   :is(
       .row,
       .link,
-      .icon-button,
       .button.outline,
       .card-link.quiet,
       .disclosure,
       .prose .question > summary,
-      .prose .block.sources > summary
+      .prose .block.sources > summary,
+      .prose a
     ):where(:not(:disabled, [aria-disabled="true"])):hover {
     background: var(--color-hover);
   }
 
-  :is(.button.filled, .card-link.filled):where(:not(:disabled, [aria-disabled="true"])):hover {
+  .button.filled:where(:not(:disabled, [aria-disabled="true"])):hover {
     background: var(--color-action-fill-pressed);
+  }
+
+  .card-link.filled:where(:not(:disabled, [aria-disabled="true"])):hover {
+    background: var(--color-action-fill);
+  }
+
+  .card-link.filled:where(:not(:disabled, [aria-disabled="true"])):hover .go {
+    background: var(--color-slab);
   }
 }
 
 :is(
     .row,
     .link,
-    .icon-button,
     .button.outline,
     .card-link.quiet,
     .disclosure,
@@ -59,8 +64,12 @@
   background: var(--color-press);
 }
 
-:is(.button.filled, .card-link.filled):where(:not(:disabled, [aria-disabled="true"])):active {
+.button.filled:where(:not(:disabled, [aria-disabled="true"])):active {
   background: var(--color-action-fill-pressed);
+}
+
+.card-link.filled:where(:not(:disabled, [aria-disabled="true"])):active {
+  background: var(--color-action-fill);
 }
 
 .prose .question > summary:focus-visible {
@@ -74,9 +83,10 @@
   gap: var(--space-3);
   align-items: center;
   min-block-size: var(--size-row);
-  margin-inline: calc(-1 * var(--space-2));
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-medium);
+  margin-inline: 0;
+  padding: var(--space-2) 0;
+  border-block-end: var(--border-hairline);
+  border-radius: 0;
   color: var(--color-ink);
   font: var(--type-body);
   text-decoration: none;
@@ -85,12 +95,15 @@
 .row.compact {
   --stop-size: var(--size-stop-compact);
 
+  padding-block: var(--space-1);
+  border-block-end: 0;
   min-block-size: var(--target);
   font: var(--type-small);
 }
 
 .row:is(.here, [aria-current="page"]) .title {
-  font-weight: var(--weight-medium);
+  color: var(--color-action);
+  font-weight: var(--weight-bold);
 }
 
 .stop {
@@ -100,14 +113,16 @@
   place-items: center;
   inline-size: var(--stop-size, var(--size-stop));
   block-size: var(--stop-size, var(--size-stop));
-  border-radius: 50%;
-  background: var(--color-fill);
-  color: var(--color-ink-soft);
+  border: var(--border-card);
+  border-radius: 0;
+  background: none;
+  color: var(--color-ink);
   font: var(--type-label);
   font-variant-numeric: tabular-nums;
 }
 
 .row:is(.here, [aria-current="page"]):not(.done) .stop {
+  border-color: var(--color-action-fill);
   background: var(--color-action-fill);
   color: var(--color-on-action);
 }
@@ -186,38 +201,20 @@
   cursor: default;
 }
 
-.icon-button {
-  display: grid;
-  flex: none;
-  place-items: center;
-  inline-size: var(--target);
-  block-size: var(--target);
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: none;
-  color: var(--color-ink-soft);
-}
-
-.icon-button .icon {
-  inline-size: var(--icon-size-large);
-  block-size: var(--icon-size-large);
-}
-
 .card-link {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 0 var(--space-3);
   align-items: center;
   padding: var(--space-4) var(--space-5);
-  border: var(--line-width) solid transparent;
-  border-radius: var(--radius-large);
+  border: var(--border-card);
+  border-radius: 0;
   text-decoration: none;
 }
 
 .card-link.filled {
-  background: var(--color-action-fill);
-  color: var(--color-on-action);
+  background: var(--color-slab);
+  color: var(--color-on-slab);
 }
 
 .card-link.quiet {
@@ -227,8 +224,20 @@
 }
 
 .card-link .soft {
-  color: var(--color-on-action-soft);
+  color: var(--color-on-slab-soft);
   font: var(--type-caption);
+}
+
+.card-link.filled .soft.label {
+  color: var(--color-action-on-slab);
+}
+
+.card-link .soft.label::before {
+  content: "[ ";
+}
+
+.card-link .soft.label::after {
+  content: " ]";
 }
 
 .card-link.quiet .soft {
@@ -249,19 +258,19 @@
   grid-row: 1 / span 3;
   grid-column: 2;
   place-items: center;
-  inline-size: var(--target);
-  block-size: var(--target);
-  border-radius: 50%;
+  inline-size: var(--size-large-control);
+  block-size: var(--size-large-control);
+  border-radius: 0;
 }
 
 .card-link.filled .go {
-  background: var(--color-on-action);
-  color: var(--color-action-fill);
+  background: var(--color-action-fill);
+  color: var(--color-on-action);
 }
 
 .card-link.quiet .go {
-  background: var(--color-fill);
-  color: var(--color-ink-soft);
+  border: var(--border-card);
+  color: var(--color-ink);
 }
 
 .card-link .go .icon {
@@ -363,21 +372,24 @@ button.link {
   font: var(--type-small);
 }
 
-.eyebrow > span + span::before {
-  content: "·";
+.eyebrow > * + *::before {
+  content: "/";
+  color: var(--color-action);
   margin-inline-end: var(--space-2);
 }
 
 .meter {
   display: flex;
-  gap: var(--space-1);
+  gap: var(--line-medium);
+  padding: var(--line-medium);
+  border: var(--border-card);
 }
 
 .meter > span {
   flex: 1;
   block-size: var(--size-meter);
-  border-radius: var(--radius-full);
-  background: var(--color-line);
+  border-radius: 0;
+  background: var(--color-fill);
 }
 
 .meter > .done {

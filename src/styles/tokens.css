@@ -13,33 +13,46 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  --color-page: light-dark(#fbf7ef, #131210);
-  --color-surface: light-dark(#ffffff, #201e1a);
-  --color-fill: light-dark(#f1eadc, #2a2721);
-  --color-line: light-dark(#e6ddcc, #35312a);
-  --color-card-edge: light-dark(#e6ddcc, transparent);
-  --color-edge: light-dark(#8c8576, #8a8272);
-  --color-ink: light-dark(#1c1a17, #f4efe4);
-  --color-ink-soft: light-dark(#676053, #aba393);
-  --color-action: light-dark(#6b2d8f, #d4a8ef);
-  --color-action-fill: light-dark(#6b2d8f, #7a3aa2);
-  --color-action-fill-pressed: light-dark(#55226f, #66308a);
+  --color-page: #f4f4f0;
+  --color-surface: #f4f4f0;
+  --color-fill: #e4e2dc;
+  --color-line: #0a0a0a;
+  --color-card-edge: #0a0a0a;
+  --color-edge: #0a0a0a;
+  --color-ink: #0a0a0a;
+  --color-ink-soft: #55544f;
+  --color-action: #c41212;
+  --color-action-fill: #d41414;
+  --color-action-fill-pressed: #0a0a0a;
   --color-on-action: #ffffff;
-  --color-on-action-soft: #efdff8;
-  --color-done: light-dark(#1a7a4c, #6fd6a0);
-  --color-done-fill: #1a7a4c;
-  --color-done-tint: light-dark(#dff3e7, #12351f);
-  --color-on-done: #ffffff;
-  --color-press: light-dark(rgb(28 26 23 / 0.1), rgb(244 239 228 / 0.14));
-  --color-hover: light-dark(rgb(28 26 23 / 0.05), rgb(244 239 228 / 0.07));
+  --color-on-action-soft: #ffdede;
+  --color-done: #0a0a0a;
+  --color-done-fill: #0a0a0a;
+  --color-done-tint: #e4e2dc;
+  --color-on-done: #f4f4f0;
+  --color-press: rgb(10 10 10 / 0.16);
+  --color-hover: rgb(10 10 10 / 0.07);
+  --color-slab: #0a0a0a;
+  --color-on-slab: #f4f4f0;
+  --color-on-slab-soft: #a9a8a2;
+  --color-action-on-slab: #ff5a4f;
 
   --font-reading: "KFGQPC Naskh", "Geeza Pro", serif;
 
   --weight-regular: 400;
   --weight-medium: 600;
   --weight-bold: 700;
+
+  --text-mega: min(clamp(3.25rem, 16vw, 9.5rem), 17vw, 162px);
+  --text-hero: min(clamp(2.25rem, 9vw, 4.75rem), 12vw, 81px);
+  --text-numeral: min(clamp(4rem, 22vw, 8rem), 24vw, 136px);
+  --leading-mega: 1.2;
+
+  --type-mega: var(--weight-bold) var(--text-mega) / var(--leading-mega) var(--font-ui);
+  --type-hero: var(--weight-bold) var(--text-hero) / var(--leading-mega) var(--font-ui);
+  --type-numeral: var(--weight-bold) var(--text-numeral) / 1 var(--font-ui);
 
   --text-caption: min(0.8125rem, 22px);
   --text-small: min(0.9375rem, 26px);
@@ -59,9 +72,8 @@
 
   --type-display: var(--weight-bold) var(--text-title-1) / var(--leading-title) var(--font-ui);
   --type-title: var(--weight-bold) var(--text-title-3) / var(--leading-title) var(--font-ui);
-  --type-heading: var(--weight-medium) var(--text-title-2) / var(--leading-tight) var(--font-ui);
-  --type-subheading: var(--weight-medium) var(--text-title-3) / var(--leading-caption)
-    var(--font-ui);
+  --type-heading: var(--weight-bold) var(--text-title-2) / var(--leading-tight) var(--font-ui);
+  --type-subheading: var(--weight-bold) var(--text-title-3) / var(--leading-caption) var(--font-ui);
   --type-body: var(--weight-regular) var(--text-body) / var(--leading-ui) var(--font-ui);
   --type-body-strong: var(--weight-medium) var(--text-body) / var(--leading-tight) var(--font-ui);
   --type-small: var(--weight-regular) var(--text-small) / var(--leading-ui) var(--font-ui);
@@ -89,16 +101,28 @@
   --list-indent: 1.1em;
   --bullet-indent: -0.85em;
 
-  --radius-small: 8px;
-  --radius-medium: 12px;
-  --radius: 16px;
-  --radius-large: 20px;
-  --radius-full: 999px;
+  --radius-small: 0;
+  --radius-medium: 0;
+  --radius: 0;
+  --radius-large: 0;
+  --radius-full: 0;
 
   --line-width: 1px;
+  --line-medium: 2px;
+  --line-heavy: 3px;
   --border-hairline: var(--line-width) solid var(--color-line);
-  --border-card: var(--line-width) solid var(--color-card-edge);
-  --border-control: var(--line-width) solid var(--color-edge);
+  --border-card: var(--line-medium) solid var(--color-card-edge);
+  --border-control: var(--line-medium) solid var(--color-edge);
+  --border-heavy: var(--line-heavy) solid var(--color-ink);
+  --border-alert: var(--line-heavy) solid var(--color-action-fill);
+
+  --stripe-hazard: repeating-linear-gradient(
+    -45deg,
+    var(--color-ink) 0 10px,
+    var(--color-page) 10px 20px
+  );
+  --texture-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --size-stripe: 14px;
   --focus-width: 3px;
   --focus-offset: 2px;
   --focus-room: calc(var(--focus-width) + var(--focus-offset));
@@ -124,7 +148,7 @@
   --icon-size-large: 24px;
 
   --width-reading: 36rem;
-  --width-book: 40rem;
+  --width-book: 64rem;
   --width-nav: 16rem;
   --width-aside: 12rem;
 
@@ -142,14 +166,6 @@
 
   --icon-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
-}
-
-:root[data-theme="light"] {
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
 }
 
 html {
@@ -176,90 +192,16 @@ html {
 
 @media (prefers-contrast: more) {
   :root {
-    --color-page: light-dark(#ffffff, #000000);
-    --color-surface: light-dark(#ffffff, #141310);
-    --color-fill: light-dark(#efe9dc, #1c1a16);
-    --color-line: light-dark(#8c8576, #8a8272);
-    --color-card-edge: light-dark(#8c8576, #8a8272);
-    --color-edge: light-dark(#4a4336, #bdb5a4);
-    --color-ink: light-dark(#000000, #ffffff);
-    --color-ink-soft: light-dark(#3a352b, #dad3c4);
-    --color-action: light-dark(#4a1866, #ecd5ff);
-    --color-action-fill: light-dark(#4a1866, #ecd5ff);
-    --color-action-fill-pressed: light-dark(#34104a, #f6ebff);
-    --color-on-action: light-dark(#ffffff, #000000);
-    --color-on-action-soft: light-dark(#ffffff, #000000);
-    --color-done: light-dark(#0d5434, #9be8bf);
-    --color-done-fill: light-dark(#0d5434, #9be8bf);
-    --color-done-tint: light-dark(#d4efde, #0b2a17);
-    --color-on-done: light-dark(#ffffff, #000000);
-    --color-press: light-dark(rgb(0 0 0 / 0.16), rgb(255 255 255 / 0.22));
-  }
-}
-
-@supports not (color: light-dark(#000, #fff)) {
-  :root {
-    --color-page: #fbf7ef;
+    --color-page: #ffffff;
     --color-surface: #ffffff;
-    --color-fill: #f1eadc;
-    --color-line: #e6ddcc;
-    --color-card-edge: #e6ddcc;
-    --color-edge: #8c8576;
-    --color-ink: #1c1a17;
-    --color-ink-soft: #676053;
-    --color-action: #6b2d8f;
-    --color-action-fill: #6b2d8f;
-    --color-action-fill-pressed: #55226f;
-    --color-done: #1a7a4c;
-    --color-done-tint: #dff3e7;
-    --color-press: rgb(28 26 23 / 0.1);
-    --color-hover: rgb(28 26 23 / 0.05);
-  }
-
-  :root[data-theme="dark"] {
-    --color-page: #131210;
-    --color-surface: #201e1a;
-    --color-fill: #2a2721;
-    --color-line: #35312a;
-    --color-card-edge: transparent;
-    --color-edge: #8a8272;
-    --color-ink: #f4efe4;
-    --color-ink-soft: #aba393;
-    --color-action: #d4a8ef;
-    --color-action-fill: #7a3aa2;
-    --color-action-fill-pressed: #66308a;
-    --color-done: #6fd6a0;
-    --color-done-tint: #12351f;
-    --color-press: rgb(244 239 228 / 0.14);
-    --color-hover: rgb(244 239 228 / 0.07);
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --color-page: #131210;
-      --color-surface: #201e1a;
-      --color-fill: #2a2721;
-      --color-line: #35312a;
-      --color-card-edge: transparent;
-      --color-edge: #8a8272;
-      --color-ink: #f4efe4;
-      --color-ink-soft: #aba393;
-      --color-action: #d4a8ef;
-      --color-action-fill: #7a3aa2;
-      --color-action-fill-pressed: #66308a;
-      --color-done: #6fd6a0;
-      --color-done-tint: #12351f;
-      --color-press: rgb(244 239 228 / 0.14);
-      --color-hover: rgb(244 239 228 / 0.07);
-    }
+    --color-ink-soft: #2e2d2a;
+    --color-action: #9e0c0c;
+    --color-action-fill: #9e0c0c;
   }
 }
 
 @media print {
-  :root,
-  :root[data-theme] {
-    color-scheme: light;
-
+  :root {
     --color-page: #ffffff;
     --color-surface: #ffffff;
     --color-fill: #ffffff;
