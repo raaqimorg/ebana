@@ -1,5 +1,6 @@
 <h1 align="center">Ebana <sub dir="rtl">إبانة</sub></h1>
 
+<p align="center" dir="rtl"><b>تعلم النحو العربي</b></p>
 <p align="center">Learn Arabic grammar lesson by lesson, on the outline of the book النحو الصغير</p>
 
 <p align="center">
@@ -7,9 +8,7 @@
   <a href="LICENSE"><img alt="Code: MIT" src="https://img.shields.io/badge/code-MIT-blue.svg"></a>
 </p>
 
-[ebana.raaqim.org](https://ebana.raaqim.org) is a study site for Arabic grammar. It takes its outline from النحو الصغير by سليمان العيوني, a short book of Arabic grammar, and lays it out as one numbered path of 16 lessons in two parts, الكلمة and الكلام. A label on the path names the chapter where it changes, so a student always sees where a lesson sits in the book.
-
-The book is the map, not the subject. Each page explains its topic beyond the book, with examples and a worked إعراب, and every fact on it is confirmed by two independent sources, which the page lists. It has no accounts and no tracking, and it makes no third-party request. It keeps three values in your browser's local storage: the last lesson you opened, so the book's page can offer to continue, the lessons you marked as finished, so the outline can show your progress, and how you marked each practice question, so a lesson can show what you wanted to review. None of them leaves your device.
+Ebana is a study site for Arabic grammar. It follows the outline of النحو الصغير by سليمان العيوني as one numbered path of 16 lessons, and explains each topic beyond the book, with examples, a worked إعراب, and two independent sources for every fact. Use it at [ebana.raaqim.org](https://ebana.raaqim.org). It has no accounts, no tracking, and no third-party requests.
 
 ## What it does
 
@@ -41,7 +40,7 @@ Astro builds the site to static HTML and CSS, with five small scripts on top: ev
 
 Every page has its own share card, the picture a chat app or a social site shows with a link: the page's title and its place in the book. `bun run opengraph` draws the cards into `public/opengraph/` with a local Chrome, and each file's name carries a fingerprint of what it shows. A page whose card is missing fails `bun run ci`, so a renamed lesson never shares an old title.
 
-| Path                                             | What it holds                                                                           |
+| Part                                             | Role                                                                                    |
 | ------------------------------------------------ | --------------------------------------------------------------------------------------- |
 | [`content/`](content)                            | The book, one folder per part, one Markdown file per page                               |
 | [`src/content.config.ts`](src/content.config.ts) | The collections and their frontmatter schemas                                           |
@@ -79,36 +78,31 @@ After you add, rename, move, or reorder a page, run `bun run opengraph` and comm
 
 ## Contributing
 
-Report a mistake on a page (a wrong rule, a missing case, a typo) with the [Content correction](https://github.com/raaqimorg/ebana/issues/new?template=content-correction.yml) form, and a problem with the site with the [Bug report](https://github.com/raaqimorg/ebana/issues/new?template=bug-report.yml) form. To change the site or a page:
+Report a problem or suggest a change with the [issue forms](https://github.com/raaqimorg/ebana/issues/new/choose). To change code:
 
 1. Open an issue.
 2. Fork the repo, and branch off `main`.
 3. Run `bun run ci`.
 4. Open a pull request into `main`, with `Closes #<issue>` in its description.
 
-[`CONTRIBUTING.md`](.github/CONTRIBUTING.md) gives the full steps. An AI agent follows [`AGENTS.md`](AGENTS.md), and never writes a page from memory.
-
-<details>
-<summary><b>What <code>bun run ci</code> checks</b></summary>
-<br>
-
-It runs the format check (oxfmt, and Prettier for `.astro`), the lint (oxlint with type information), the CSS lint (Stylelint, which refuses a raw value outside the tokens), the type check (`astro check`), the unit tests (Vitest), the script tests (Bun), the build, and the build test (every page points at a share card the build ships, and no card is left unused).
-
-The pre-commit hook checks the commit identity, the forbidden terms, and the format. The pre-push hook runs the lint and the tests. GitHub Actions runs `bun run ci` and gitleaks on every push and pull request.
-
-</details>
+[`CONTRIBUTING.md`](.github/CONTRIBUTING.md) gives the full steps. [`AGENTS.md`](AGENTS.md) gives the layout and the rules, written for AI agents and useful to anyone.
 
 ## Contact
 
-[Raaqim](https://raaqim.org) maintains Ebana. Raaqim builds Arabic and Islamic digital projects.
+[Raaqim](https://raaqim.org) maintains Ebana.
 
-| For                                                             | Use                                                                                                          |
-| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| A mistake on a page                                             | The [Content correction](https://github.com/raaqimorg/ebana/issues/new?template=content-correction.yml) form |
-| A problem with the site                                         | The [Bug report](https://github.com/raaqimorg/ebana/issues/new?template=bug-report.yml) form                 |
-| A security report, kept private ([policy](.github/SECURITY.md)) | **Report a vulnerability** on the repository's Security tab                                                  |
-| Anything else                                                   | contact@raaqim.org                                                                                           |
+| For                                                             | Use                                                                     |
+| --------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| A problem or an idea                                            | The [issue forms](https://github.com/raaqimorg/ebana/issues/new/choose) |
+| A security report, kept private ([policy](.github/SECURITY.md)) | **Report a vulnerability** on the repository's Security tab             |
+| Anything else                                                   | contact@raaqim.org                                                      |
 
 ## License
 
-The code is [MIT](LICENSE). The book belongs to its author, and the pages here are study notes that follow its outline. The reading font is KFGQPC Uthman Taha Naskh, under its own license, the interface font is IBM Plex Sans Arabic, under the SIL Open Font License, and the icons are from Phosphor, under the MIT license ([`NOTICE`](NOTICE)). The code of conduct is in [`.github/CODE_OF_CONDUCT.md`](.github/CODE_OF_CONDUCT.md).
+The code is [MIT](LICENSE). [`NOTICE`](NOTICE) lists any third-party material and its terms. The code of conduct is adapted from the [Contributor Covenant](https://www.contributor-covenant.org) 2.1.
+
+The book النحو الصغير belongs to its author, and the pages here are study notes that follow its outline. The KFGQPC Uthman Taha Naskh font is the King Fahd Glorious Quran Printing Complex's, used unchanged under its license.
+
+<br>
+
+<p align="center" dir="rtl">قَالَ رَسُولُ اللَّهِ ﷺ: «مَنْ يُرِدِ اللَّهُ بِهِ خَيْرًا يُفَقِّهْهُ فِي الدِّينِ»<br><sub>رواه البخاري (٧١)</sub></p>
