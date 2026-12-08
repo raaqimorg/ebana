@@ -2,7 +2,7 @@
   "name": "ebana",
   "version": "0.1.0",
   "private": true,
-  "description": "Arabic grammar as a tree, on the outline of النحو الصغير.",
+  "description": "Learn Arabic grammar lesson by lesson, on the outline of النحو الصغير.",
   "license": "MIT",
   "author": "Raaqim (https://raaqim.org)",
   "homepage": "https://ebana.raaqim.org",
@@ -27,7 +27,11 @@
     "format:check": "oxfmt --check && prettier --check \"src/**/*.astro\"",
     "test": "vitest run",
     "test:scripts": "bun test ./scripts/",
-    "ci": "astro sync && bun run format:check && bun run lint && bun run lint:css && bun run check && bun run test && bun run test:scripts && bun run build"
+    "test:build": "vitest run --config vitest.build.config.ts",
+    "opengraph": "bun scripts/opengraph/build.ts",
+    "urls:check": "bun scripts/urls/check.ts",
+    "ci": "astro sync && bun run format:check && bun run lint && bun run lint:css && bun run check && bun run test && bun run test:scripts && bun run build && bun run test:build",
+    "deploy": "bun run ci && env -u CLOUDFLARE_API_TOKEN -u CLOUDFLARE_ZONE_ID wrangler pages deploy --env-file=/dev/null && bun run urls:check https://ebana.raaqim.org"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",
@@ -50,7 +54,8 @@
     "stylelint-config-html": "2.0.0",
     "stylelint-declaration-strict-value": "1.13.0",
     "typescript": "6.0.3",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.0"
   },
   "packageManager": "bun@1.4.4",
   "engines": {

@@ -1,5 +1,6 @@
 export const SITE = {
   name: 'إبانة',
+  tagline: 'تعلم النحو العربي',
   url: 'https://ebana.raaqim.org',
   repository: 'https://github.com/raaqimorg/ebana',
   locale: 'ar_SA',

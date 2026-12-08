@@ -101,9 +101,20 @@
       }
     },
     {
-      "files": ["astro.config.ts", "vitest.config.ts", "stylelint.config.js"],
+      "files": [
+        "astro.config.ts",
+        "vitest.config.ts",
+        "vitest.build.config.ts",
+        "stylelint.config.js"
+      ],
       "rules": {
         "import/no-default-export": "off"
+      }
+    },
+    {
+      "files": ["scripts/**/*.ts"],
+      "rules": {
+        "no-console": "off"
       }
     }
   ]
