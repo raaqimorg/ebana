@@ -69,10 +69,9 @@ describe('CARD_COLORS', () => {
       new RegExp(`--${token}: (?:light-dark\\()?(#[0-9a-f]{6})`, 'u').exec(tokens)?.[1];
     expect(CARD_COLORS).toEqual({
       page: light('color-page'),
-      ink: light('color-ink'),
+      ink: light('color-ink-strong'),
       inkSoft: light('color-ink-soft'),
-      actionFill: light('color-action-fill'),
-      onAction: light('color-on-action'),
+      line: light('color-line'),
     });
   });
 });

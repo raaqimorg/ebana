@@ -1,18 +1,16 @@
 import { createHash } from 'node:crypto';
-import { EMBLEM } from './emblem';
 import { allNodes, countLeaves, leaves, trail, type OutlineNode } from './outline';
 import { lessonCount, lessonPosition, SITE } from './site';
 
-const TEMPLATE = 3;
+const TEMPLATE = 4;
 
 export const CARD_SIZE = { width: 2400, height: 1260 } as const;
 
 export const CARD_COLORS = {
-  page: '#fbfaf7',
-  ink: '#1c1b19',
-  inkSoft: '#6b6862',
-  actionFill: '#1d7356',
-  onAction: '#ffffff',
+  page: '#f7f6f3',
+  ink: '#111111',
+  inkSoft: '#6b6a66',
+  line: '#eaeaea',
 } as const;
 
 export type Card = {
@@ -47,7 +45,7 @@ export const allCards = (outline: readonly OutlineNode[]): Card[] => [
 
 export const cardFile = (card: Card): string => {
   const print = createHash('sha256')
-    .update(JSON.stringify([TEMPLATE, card, SITE.name, SITE.url, EMBLEM, CARD_COLORS, CARD_SIZE]))
+    .update(JSON.stringify([TEMPLATE, card, SITE.name, SITE.url, CARD_COLORS, CARD_SIZE]))
     .digest('hex')
     .slice(0, 8);
   return `/opengraph/${card.name}-${print}.png`;
